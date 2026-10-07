@@ -5,8 +5,7 @@ import type { PublicPrinter } from './types'
  * online flag, how fresh the data is, and the staff-set maintenance status.
  */
 export type Phase =
-  | 'open' //          idle and ready
-  | 'check-plate' //   finished or stopped: free, but a print may still be on the plate
+  | 'open' //          idle, finished or stopped: free to use
   | 'preparing' //     heating, levelling, about to print
   | 'printing'
   | 'paused'
@@ -22,13 +21,11 @@ export interface PrinterView {
   finishAt: Date | null
   progress: number | null // 0-100
   lastSeen: Date | null
-  /** The last print ended because someone cancelled it (FAILED + error 0300-400C). */
-  cancelled: boolean
 }
 
 /** The relay re-sends every printer at least every 30 s, so older than this means trouble. */
 export const STALE_AFTER_MS = 3 * 60 * 1000
-const CANCELLED_ERROR = 0x0300400c
+const CANCELLED_ERROR = 0x0300400c // a cancelled print, not a fault
 const ACTIVE = new Set(['PREPARE', 'SLICING', 'RUNNING'])
 
 export function describe(printer: PublicPrinter, now: Date): PrinterView {
@@ -41,7 +38,6 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
     finishAt: null,
     progress: null,
     lastSeen,
-    cancelled: false,
   }
 
   if (printer.maintenance_status !== 'operational') return { ...base, phase: 'maintenance' }
@@ -66,20 +62,17 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
     return { ...base, phase, minutesLeft, finishAt, progress }
   }
 
-  if (state === 'FINISH' || state === 'FAILED') {
-    return { ...base, phase: 'check-plate', cancelled: state === 'FAILED' && error === CANCELLED_ERROR }
-  }
+  // Idle, finished, failed and cancelled all mean the machine is free.
   return { ...base, phase: 'open' }
 }
 
-/** Free to walk up to and use (open, or finished with the plate possibly still occupied). */
-export const isAvailable = (v: PrinterView) => v.phase === 'open' || v.phase === 'check-plate'
+/** Free to walk up to and use. */
+export const isAvailable = (v: PrinterView) => v.phase === 'open'
 export const isBusy = (v: PrinterView) => v.phase === 'printing' || v.phase === 'preparing' || v.phase === 'paused'
 export const isOut = (v: PrinterView) => v.phase === 'offline' || v.phase === 'maintenance' || v.phase === 'error'
 
 const PHASE_ORDER: Record<Phase, number> = {
   open: 0,
-  'check-plate': 1,
   preparing: 2,
   printing: 2,
   paused: 3,
@@ -110,7 +103,6 @@ export function sortViews(views: PrinterView[], mode: SortMode): PrinterView[] {
 export interface FleetSummary {
   total: number
   available: number
-  checkPlate: number
   busy: number
   out: number
   /** The busy printer expected to free up first (when none are available). */
@@ -132,7 +124,6 @@ export function summarize(views: PrinterView[]): FleetSummary {
   return {
     total: views.length,
     available: views.filter(isAvailable).length,
-    checkPlate: views.filter((v) => v.phase === 'check-plate').length,
     busy: busy.length,
     out: views.filter(isOut).length,
     nextFree,

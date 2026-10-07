@@ -47,9 +47,8 @@ STORY: A student scans the door code and reads "11 open" before the page settles
 machines are free and which colours they hold, spots the print finishing soonest, and walks
 over or comes back at the time shown.
 
-FIRST VIEWPORT: On a phone, a compact header with a live dot and the last update time. A
-counter panel where the open count is the largest thing on the screen, with "next free" when
-none are open. Filter chips (Open, Printing, All, plus filament colours). Then the machine
+FIRST VIEWPORT: On a phone, no title bar: the console band starts with a counter panel where the open count is the largest thing on the screen, with "next free" when
+none are open. A live dot with the last update at the end of the fleet lights. Filter chips (Open, Printing, All, plus filament colours on one scrolling row). Then the machine
 tiles, two per row on a phone and four to five on desktop. Open machines come first, then
 those finishing soonest. Tapping a tile opens its detail sheet.
 
@@ -61,8 +60,8 @@ the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Unresolved
 
-- Whether finished printers count as open is shown honestly: they're listed as open with
-  "check the plate".
+- Finished, failed and cancelled printers show as plain open (user decision 2026-10-06: no
+  plate check).
 - The H2C may join later.
 - Accessibility target is assumed to be WCAG 2.1 AA.
 

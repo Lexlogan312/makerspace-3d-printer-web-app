@@ -3,6 +3,14 @@ import type { Phase, PrinterView } from './printers'
 
 export type Tone = 'green' | 'amber' | 'red' | 'dim'
 
+/** The light a readout throws onto its glass (the --spill variable). Dim displays throw none. */
+export const SPILL: Record<Tone, string> = {
+  green: 'var(--led-green)',
+  amber: 'var(--led)',
+  red: 'var(--led-red)',
+  dim: 'transparent',
+}
+
 export interface PhaseLook {
   /** What a screen reader says for the state. */
   name: string
@@ -19,15 +27,6 @@ export function look(v: PrinterView, now: Date): PhaseLook {
   switch (v.phase) {
     case 'open':
       return { name: 'Open', window: { kind: 'word', text: 'OPEN' }, tone: 'green', detail: 'Ready to print' }
-    case 'check-plate': {
-      const state = v.printer.status?.gcode_state
-      const detail = v.cancelled
-        ? 'Last print was cancelled. Check the plate.'
-        : state === 'FAILED'
-          ? 'Last print stopped early. Check the plate.'
-          : 'Finished. Check the plate is clear.'
-      return { name: 'Open, check the plate', window: { kind: 'word', text: 'OPEN' }, tone: 'green', detail }
-    }
     case 'preparing':
       return {
         name: 'Starting a print',
@@ -84,7 +83,6 @@ export function filamentText(v: PrinterView): string | null {
 
 export const PHASE_FILTER_LABEL: Record<Phase, string> = {
   open: 'Open',
-  'check-plate': 'Open',
   preparing: 'Printing',
   printing: 'Printing',
   paused: 'Paused',

@@ -1,8 +1,9 @@
 import { ChartBarIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { SiteHeader, ThemeButton } from '../../components/SiteHeader'
+import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
 import { Button } from '../../components/ui'
 import { signOut, useIsAdmin, useSession } from '../../data/auth'
+import { SHOW_DEMO_NOTICE } from '../../lib/env'
 
 const NAV = [
   { to: '/staff', label: 'Printers', icon: PrinterIcon, end: true },
@@ -47,41 +48,42 @@ export default function StaffLayout() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <SiteHeader
-        home="/staff"
-        right={
-          <>
-            <span className="hidden max-w-[18ch] truncate px-2 text-sm text-ink-3 md:inline">{staff.email}</span>
+      <ConsoleTop>
+        <nav aria-label="Staff" className="mx-auto flex w-full max-w-[1400px] items-center gap-2 px-4 pb-3 sm:gap-3 sm:px-6 sm:pb-5">
+          <ul className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-[18px] bg-white/[0.05] p-1 ring-1 ring-inset ring-white/[0.07] sm:inline-flex sm:flex-none sm:rounded-full">
+            {NAV.map(({ to, label, icon: Icon, end }) => (
+              <li key={to} className="min-w-0">
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    `flex h-14 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 text-xs font-medium transition-colors sm:h-10 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm ${
+                      isActive
+                        ? 'bg-white/[0.14] text-console-ink ring-1 ring-inset ring-white/10'
+                        : 'text-console-ink-2 hover:text-console-ink'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon size={18} weight={isActive ? 'fill' : 'regular'} className={isActive ? 'text-led' : ''} />
+                      {label}
+                    </>
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <div className="flex shrink-0 items-center sm:ml-auto sm:gap-1">
+            <span className="hidden max-w-[22ch] truncate px-2 text-sm text-console-ink-2 lg:inline">{staff.email}</span>
             <ThemeButton />
-            <Button variant="quiet" onClick={() => void doSignOut()} icon={<SignOutIcon size={16} />} className="px-3">
+            <Button variant="glass" onClick={() => void doSignOut()} icon={<SignOutIcon size={18} />} className="w-10 px-0! sm:w-auto sm:px-3!" aria-label="Sign out">
               <span className="hidden sm:inline">Sign out</span>
             </Button>
-          </>
-        }
-      />
-      <nav aria-label="Staff" className="mx-auto w-full print:hidden max-w-[1400px] px-4 sm:px-6">
-        <ul className="grid grid-cols-4 border-b border-line pb-px sm:-mx-1 sm:flex sm:gap-1">
-          {NAV.map(({ to, label, icon: Icon, end }) => (
-            <li key={to} className="min-w-0 sm:shrink-0">
-              <NavLink
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-t-lg px-1 text-xs font-medium transition-colors sm:h-11 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm ${
-                    isActive
-                      ? 'text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-[2px] after:rounded-full after:bg-led'
-                      : 'text-ink-3 hover:text-ink'
-                  }`
-                }
-              >
-                <Icon size={18} />
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {staff.demo && (
+          </div>
+        </nav>
+      </ConsoleTop>
+      {staff.demo && SHOW_DEMO_NOTICE && (
         <p className="mx-auto mt-4 w-full max-w-[1400px] px-4 text-sm text-ink-2 sm:px-6 print:hidden">
           <span className="block rounded-xl border border-dashed border-busy/60 px-4 py-2.5">
             <strong className="font-semibold text-ink">Demo data.</strong> Nothing here is real and changes aren't saved.

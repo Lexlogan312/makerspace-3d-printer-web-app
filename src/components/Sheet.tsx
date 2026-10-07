@@ -35,7 +35,7 @@ export function Sheet({
         if (e.target === e.currentTarget) onClose() // backdrop click
       }}
     >
-      <div tabIndex={-1} autoFocus className="sheet-body flex max-h-[88dvh] outline-none flex-col rounded-t-[20px] bg-panel shadow-2xl md:h-full md:max-h-none md:rounded-none md:rounded-l-[20px]">
+      <div tabIndex={-1} autoFocus className="sheet-body flex max-h-[88dvh] outline-none flex-col rounded-t-[28px] bg-panel shadow-2xl md:h-full md:max-h-none md:rounded-none md:rounded-l-[28px]">
         <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-line-strong md:hidden" aria-hidden="true" />
         <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-4 md:pt-6">
           <h2 id="sheet-title" className="min-w-0 text-xl font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]">

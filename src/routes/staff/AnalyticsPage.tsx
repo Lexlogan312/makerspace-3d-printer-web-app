@@ -98,7 +98,7 @@ export default function AnalyticsPage() {
     <>
       {/* One filter row, above everything it scopes. */}
       <PageTitle title="Analytics">
-        <div role="radiogroup" aria-label="Date range" className="grid grid-cols-3 rounded-full bg-panel p-1 shadow-tile ring-1 ring-line">
+        <div role="radiogroup" aria-label="Date range" className="on-glass grid grid-cols-3 rounded-full bg-console p-1 shadow-tile ring-1 ring-inset ring-white/[0.06]">
           {RANGES.map((r) => (
             <button
               key={r.days}
@@ -106,7 +106,9 @@ export default function AnalyticsPage() {
               role="radio"
               aria-checked={range === r.days}
               onClick={() => setRange(r.days)}
-              className={`h-8 rounded-full px-3.5 text-sm font-medium transition-colors ${range === r.days ? 'bg-select text-select-ink' : 'text-ink-2 hover:text-ink'}`}
+              className={`h-9 rounded-full px-4 text-sm font-medium transition-colors ${
+                range === r.days ? 'bg-white/[0.14] text-console-ink ring-1 ring-inset ring-white/10' : 'text-console-ink-2 hover:text-console-ink'
+              }`}
             >
               {r.label}
             </button>

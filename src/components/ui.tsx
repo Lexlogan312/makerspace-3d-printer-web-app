@@ -2,16 +2,18 @@ import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon } from '@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 /*
-  Staff-area controls. Corner rule: containers 14px, inner windows 8px, inputs 10px,
+  Staff-area controls. Corner rule: containers 18px, inner windows and inputs 10px,
   buttons and chips fully round. One vocabulary everywhere.
 */
 
-type Variant = 'primary' | 'secondary' | 'quiet' | 'danger'
+type Variant = 'primary' | 'secondary' | 'quiet' | 'glass' | 'danger'
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-select text-select-ink hover:opacity-90',
   secondary: 'bg-panel text-ink ring-1 ring-line-strong hover:bg-panel-2',
   quiet: 'text-ink-2 hover:bg-panel-2 hover:text-ink',
+  // Quiet controls on the dark console band.
+  glass: 'text-console-ink-2 hover:bg-white/10 hover:text-console-ink',
   // Destructive actions stay outlined until someone means it.
   danger: 'text-alert ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
 }
@@ -31,7 +33,7 @@ export function Button({
       disabled={rest.disabled || loading}
       className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT[variant]} ${className}`}
     >
-      {loading ? <CircleNotchIcon size={16} className="animate-spin" /> : icon}
+      {loading ? <CircleNotchIcon size={16} className="shrink-0 animate-spin" /> : icon ? <span className="flex shrink-0">{icon}</span> : null}
       {children}
     </button>
   )

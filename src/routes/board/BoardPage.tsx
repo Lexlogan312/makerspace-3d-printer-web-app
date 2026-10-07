@@ -3,9 +3,9 @@ import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
-import { SiteHeader, ThemeButton } from '../../components/SiteHeader'
+import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
 import { useFleet, useNow, type LiveState } from '../../data/fleet'
-import { env } from '../../lib/env'
+import { env, SHOW_DEMO_NOTICE } from '../../lib/env'
 import { ago } from '../../lib/format'
 import {
   describe,
@@ -30,15 +30,15 @@ const LIVE_TEXT: Record<LiveState, string> = {
 }
 
 function LiveBadge({ live, updated, now }: { live: LiveState; updated: Date | null; now: Date }) {
-  const dot = live === 'live' ? 'bg-open live-pulse' : live === 'demo' ? 'bg-busy' : 'bg-idle'
+  const dot = live === 'live' ? 'bg-open text-open lamp-glow live-pulse' : live === 'demo' ? 'bg-busy' : 'bg-idle'
   return (
-    <span className="mr-1 flex items-center gap-2 rounded-full px-1 text-xs text-ink-2 sm:px-2" role="status">
+    <span className="flex shrink-0 items-center gap-2 text-xs" role="status">
       <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
       {/* Phones stack state over age so the site name keeps its width. */}
-      <span className="flex flex-col leading-tight sm:block">
+      <span className="flex flex-col leading-tight font-medium text-console-ink sm:block">
         {LIVE_TEXT[live]}
         {updated && (
-          <span className="text-ink-3">
+          <span className="font-normal text-console-ink-2">
             <span className="sm:hidden">{ago(updated, now)}</span>
             <span className="hidden sm:inline">, updated {ago(updated, now)}</span>
           </span>
@@ -73,12 +73,22 @@ export default function BoardPage() {
     }
   }, [sort])
 
+  // The displays power on once, when the first data arrives.
+  const hasData = Boolean(data)
+  const [booted, setBooted] = useState(false)
+  useEffect(() => {
+    if (!hasData) return
+    const t = setTimeout(() => setBooted(true), 2200)
+    return () => clearTimeout(t)
+  }, [hasData])
+
   const views = useMemo(() => (data ?? []).map((p) => describe(p, now)), [data, now])
   const summary = useMemo(() => summarize(views), [views])
   const colors = useMemo(() => loadedColors(views), [views])
   // A filament colour that's no longer loaded anywhere drops out of the filter.
   const color = chosenColor && colors.some((c) => c.name === chosenColor) ? chosenColor : null
   const shown = useMemo(() => sortViews(filterViews(views, status, color), sort), [views, status, color, sort])
+  const fleetOrder = useMemo(() => sortViews(views, 'available'), [views])
   const counts = { all: views.length, available: views.filter(isAvailable).length, busy: views.filter(isBusy).length }
 
   const selectedId = params.get('printer')
@@ -105,34 +115,42 @@ export default function BoardPage() {
 
   const demo = live === 'demo'
 
+  const ready = !(error && !data) && !isPending && views.length > 0
+
   return (
-    <div className="flex min-h-[100dvh] flex-col">
-      <SiteHeader
-        right={
-          <>
-            <LiveBadge live={live} updated={summary.latestUpdate} now={now} />
-            <ThemeButton />
-          </>
-        }
-      />
+    <div className={`flex min-h-[100dvh] flex-col ${booted ? '' : 'boot'}`}>
+      <ConsoleTop>
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-4 px-4 pb-6 sm:px-6 sm:pb-8">
+          {demo && SHOW_DEMO_NOTICE && (
+            <p className="rounded-[14px] border border-dashed border-led/50 px-3.5 py-2.5 text-sm text-console-ink-2">
+              <strong className="font-semibold text-console-ink">Demo data.</strong> These aren't the printers' real states.
+              {env.configured && (
+                <>
+                  {' '}
+                  <a href="/" className="font-medium text-console-ink underline">
+                    Show live printers
+                  </a>
+                </>
+              )}
+            </p>
+          )}
+          {ready ? (
+            <ConsoleBand summary={summary} views={fleetOrder} now={now} status={<LiveBadge live={live} updated={summary.latestUpdate} now={now} />} />
+          ) : isPending ? (
+            <div className="flex items-center gap-5" aria-hidden="true">
+              <div className="window-lit h-[5.4rem] w-[6.5rem] rounded-[16px] sm:h-[7.4rem] sm:w-[9.5rem]" />
+              <div className="flex flex-1 flex-col gap-2.5">
+                <div className="h-7 w-1/2 animate-pulse rounded-lg bg-white/[0.08]" />
+                <div className="h-4 w-2/3 animate-pulse rounded bg-white/[0.06]" />
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </ConsoleTop>
 
-      <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-4 px-4 pb-10 sm:gap-5 sm:px-6">
-        {demo && (
-          <p className="rounded-xl border border-dashed border-busy/60 px-4 py-2.5 text-sm text-ink-2">
-            <strong className="font-semibold text-ink">Demo data.</strong> These aren't the printers' real states.
-            {env.configured && (
-              <>
-                {' '}
-                <a href="/" className="font-medium text-ink underline">
-                  Show live printers
-                </a>
-              </>
-            )}
-          </p>
-        )}
-
+      <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-4 px-4 pb-10 pt-3 sm:gap-5 sm:px-6 sm:pt-4">
         {error && !data ? (
-          <section className="flex flex-col items-start gap-3 rounded-[var(--radius-tile)] border border-line bg-panel p-6 shadow-tile">
+          <section className="mt-2 flex flex-col items-start gap-3 rounded-[var(--radius-tile)] bg-panel p-6 shadow-tile">
             <h1 className="text-xl font-semibold">Can't load the printers right now</h1>
             <p className="max-w-[60ch] text-ink-2">
               The status service didn't answer. This usually clears up on its own; the page keeps trying.
@@ -148,18 +166,17 @@ export default function BoardPage() {
           </section>
         ) : isPending ? (
           <>
-            <div className="h-[118px] rounded-[var(--radius-tile)] bg-console/90" aria-hidden="true" />
             <span className="sr-only" role="status">
               Loading printers
             </span>
-            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5" aria-hidden="true">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5" aria-hidden="true">
               {Array.from({ length: 10 }, (_, i) => (
                 <TileSkeleton key={i} />
               ))}
             </ul>
           </>
         ) : views.length === 0 ? (
-          <section className="rounded-[var(--radius-tile)] border border-line bg-panel p-6 shadow-tile">
+          <section className="mt-2 rounded-[var(--radius-tile)] bg-panel p-6 shadow-tile">
             <h1 className="text-xl font-semibold">No printers yet</h1>
             <p className="mt-2 max-w-[60ch] text-ink-2">
               Printers appear here once staff add them. If you work in the makerspace, add them from the staff area.
@@ -167,7 +184,6 @@ export default function BoardPage() {
           </section>
         ) : (
           <>
-            <ConsoleBand summary={summary} now={now} />
             <Filters
               status={status}
               onStatus={setStatus}
@@ -192,16 +208,16 @@ export default function BoardPage() {
                     setStatus('all')
                     setColor(null)
                   }}
-                  className="h-9 rounded-full bg-panel px-4 text-sm font-medium ring-1 ring-line hover:text-ink"
+                  className="h-10 rounded-full bg-panel px-4 text-sm font-medium shadow-tile ring-1 ring-inset ring-line hover:text-ink"
                 >
                   Show all printers
                 </button>
               </div>
             ) : (
               <LayoutGroup>
-                <ul aria-label="Printers" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
-                  {shown.map((v) => (
-                    <PrinterTile key={v.printer.id} view={v} now={now} onOpen={openPrinter} />
+                <ul aria-label="Printers" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+                  {shown.map((v, i) => (
+                    <PrinterTile key={v.printer.id} view={v} now={now} index={i} onOpen={openPrinter} />
                   ))}
                 </ul>
               </LayoutGroup>
@@ -211,11 +227,14 @@ export default function BoardPage() {
       </main>
 
       <footer className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 pb-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>Status comes straight from the printers and updates within a few seconds.</p>
-        <Link to="/staff" className="inline-flex items-center gap-1.5 rounded text-ink-2 hover:text-ink">
-          <LockSimpleIcon size={14} />
-          Staff sign in
-        </Link>
+        <p>Makerspace Printers, Ohio Northern University. Status comes straight from the printers.</p>
+        <div className="-ml-3 flex items-center gap-1 sm:ml-0 sm:-mr-3">
+          <ThemeButton tone="ground" label />
+          <Link to="/staff" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-ink-2 hover:bg-panel hover:text-ink">
+            <LockSimpleIcon size={14} />
+            Staff sign in
+          </Link>
+        </div>
       </footer>
 
       <PrinterSheet view={selected} now={now} onClose={closePrinter} />

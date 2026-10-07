@@ -32,13 +32,24 @@ export function Readout({
   return (
     <span aria-hidden="true" className={`relative inline-block ${face} ${className}`}>
       <span className="absolute inset-0 text-[var(--led-ghost)] [text-shadow:none]">{ghostOf(kind, text)}</span>
-      <span className={`relative ${TONE[tone]}`}>{text}</span>
+      <span className={`led-lit relative ${TONE[tone]}`}>{text}</span>
     </span>
   )
 }
 
 /** A strip of LED segments showing print progress (unlit when nothing is printing). */
-export function SegmentBar({ value, tone, segments = 20 }: { value: number | null; tone: Tone; segments?: number }) {
+export function SegmentBar({
+  value,
+  tone,
+  segments = 20,
+  running = false,
+}: {
+  value: number | null
+  tone: Tone
+  segments?: number
+  /** The print is moving: the leading segment breathes. */
+  running?: boolean
+}) {
   const lit = value == null ? 0 : Math.round((value / 100) * segments)
   const on = tone === 'amber' ? 'bg-led' : tone === 'green' ? 'bg-led-green' : tone === 'red' ? 'bg-led-red' : 'bg-white/25'
   return (
@@ -49,7 +60,10 @@ export function SegmentBar({ value, tone, segments = 20 }: { value: number | nul
         : { 'aria-hidden': true })}
     >
       {Array.from({ length: segments }, (_, i) => (
-        <span key={i} className={`h-[5px] flex-1 rounded-[1px] ${i < lit ? on : 'bg-white/[0.07]'}`} />
+        <span
+          key={i}
+          className={`h-[5px] flex-1 rounded-[1px] ${i < lit ? on : 'bg-white/[0.07]'} ${running && i === lit - 1 ? 'seg-lead' : ''}`}
+        />
       ))}
     </span>
   )

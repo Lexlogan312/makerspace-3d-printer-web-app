@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-06T01:13:27+00:00",
+  "generatedAt": "2026-10-07T01:35:43+00:00",
   "title": "Design System: Makerspace Printers",
   "extensions": {
     "colorMeta": {
@@ -19,7 +19,7 @@
           "#eef0eb"
         ],
         "dark": "#ff9233",
-        "note": "Ramp is the shipped heatmap scale (--heat-7 to --heat-0, light theme)."
+        "note": "Ramp is the shipped heatmap scale (--heat-7 to --heat-0, light theme); dark runs #22262b to #ffc88a."
       },
       "led-green": {
         "role": "primary",
@@ -56,88 +56,120 @@
       "led-ghost": {
         "role": "neutral",
         "displayName": "Unlit Segment",
-        "canonical": "rgb(255 255 255 / 0.05)",
-        "dark": "rgb(255 255 255 / 0.045)"
+        "canonical": "rgb(255 255 255 / 0.055)",
+        "dark": "rgb(255 255 255 / 0.05)"
       },
       "window": {
         "role": "neutral",
         "displayName": "Display Window",
-        "canonical": "#121518",
+        "canonical": "#0b0d0f",
         "tonalRamp": [
-          "oklch(15.0% 0.008 248.2)",
-          "oklch(26.0% 0.008 248.2)",
-          "oklch(37.0% 0.008 248.2)",
-          "oklch(48.0% 0.008 248.2)",
-          "oklch(59.0% 0.008 248.2)",
-          "oklch(70.0% 0.008 248.2)",
-          "oklch(82.0% 0.008 248.2)",
-          "oklch(95.0% 0.008 248.2)"
+          "oklch(15.0% 0.005 248.2)",
+          "oklch(26.0% 0.005 248.2)",
+          "oklch(37.0% 0.005 248.2)",
+          "oklch(48.0% 0.005 248.2)",
+          "oklch(59.0% 0.005 248.2)",
+          "oklch(70.0% 0.005 248.2)",
+          "oklch(82.0% 0.005 248.2)",
+          "oklch(95.0% 0.005 248.2)"
         ],
-        "dark": "#08090a"
+        "dark": "#050607"
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Glass",
+        "canonical": "#171b1f",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 248.3)",
+          "oklch(26.0% 0.010 248.3)",
+          "oklch(37.0% 0.010 248.3)",
+          "oklch(48.0% 0.010 248.3)",
+          "oklch(59.0% 0.010 248.3)",
+          "oklch(70.0% 0.010 248.3)",
+          "oklch(82.0% 0.010 248.3)",
+          "oklch(95.0% 0.010 248.3)"
+        ],
+        "dark": "#0f1215"
+      },
+      "glass-2": {
+        "role": "neutral",
+        "displayName": "Glass Top",
+        "canonical": "#232930",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 252.4)",
+          "oklch(26.0% 0.016 252.4)",
+          "oklch(37.0% 0.016 252.4)",
+          "oklch(48.0% 0.016 252.4)",
+          "oklch(59.0% 0.016 252.4)",
+          "oklch(70.0% 0.016 252.4)",
+          "oklch(82.0% 0.016 252.4)",
+          "oklch(95.0% 0.016 252.4)"
+        ],
+        "dark": "#1a1f24"
       },
       "console": {
         "role": "neutral",
         "displayName": "Steel Console",
-        "canonical": "#262b30",
+        "canonical": "#1d2227",
         "tonalRamp": [
-          "oklch(15.0% 0.012 248.2)",
-          "oklch(26.0% 0.012 248.2)",
-          "oklch(37.0% 0.012 248.2)",
-          "oklch(48.0% 0.012 248.2)",
-          "oklch(59.0% 0.012 248.2)",
-          "oklch(70.0% 0.012 248.2)",
-          "oklch(82.0% 0.012 248.2)",
-          "oklch(95.0% 0.012 248.2)"
+          "oklch(15.0% 0.012 248.3)",
+          "oklch(26.0% 0.012 248.3)",
+          "oklch(37.0% 0.012 248.3)",
+          "oklch(48.0% 0.012 248.3)",
+          "oklch(59.0% 0.012 248.3)",
+          "oklch(70.0% 0.012 248.3)",
+          "oklch(82.0% 0.012 248.3)",
+          "oklch(95.0% 0.012 248.3)"
         ],
-        "dark": "#2a3036"
+        "dark": "#16191d"
       },
       "console-2": {
         "role": "neutral",
         "displayName": "Console Raised",
-        "canonical": "#343a40",
+        "canonical": "#2b3137",
         "tonalRamp": [
-          "oklch(15.0% 0.013 248.2)",
-          "oklch(26.0% 0.013 248.2)",
-          "oklch(37.0% 0.013 248.2)",
-          "oklch(48.0% 0.013 248.2)",
-          "oklch(59.0% 0.013 248.2)",
-          "oklch(70.0% 0.013 248.2)",
-          "oklch(82.0% 0.013 248.2)",
-          "oklch(95.0% 0.013 248.2)"
+          "oklch(15.0% 0.014 248.3)",
+          "oklch(26.0% 0.014 248.3)",
+          "oklch(37.0% 0.014 248.3)",
+          "oklch(48.0% 0.014 248.3)",
+          "oklch(59.0% 0.014 248.3)",
+          "oklch(70.0% 0.014 248.3)",
+          "oklch(82.0% 0.014 248.3)",
+          "oklch(95.0% 0.014 248.3)"
         ],
-        "dark": "#343b42"
+        "dark": "#242a30"
       },
       "console-ink": {
         "role": "neutral",
         "displayName": "Console Ink",
-        "canonical": "#f3f4f0",
+        "canonical": "#f1f3ef",
         "tonalRamp": [
-          "oklch(15.0% 0.005 117.9)",
-          "oklch(26.0% 0.005 117.9)",
-          "oklch(37.0% 0.005 117.9)",
-          "oklch(48.0% 0.005 117.9)",
-          "oklch(59.0% 0.005 117.9)",
-          "oklch(70.0% 0.005 117.9)",
-          "oklch(82.0% 0.005 117.9)",
-          "oklch(95.0% 0.005 117.9)"
+          "oklch(15.0% 0.006 128.5)",
+          "oklch(26.0% 0.006 128.5)",
+          "oklch(37.0% 0.006 128.5)",
+          "oklch(48.0% 0.006 128.5)",
+          "oklch(59.0% 0.006 128.5)",
+          "oklch(70.0% 0.006 128.5)",
+          "oklch(82.0% 0.006 128.5)",
+          "oklch(95.0% 0.006 128.5)"
         ],
         "dark": "#eef0ec"
       },
       "console-ink-2": {
         "role": "neutral",
         "displayName": "Console Ink 2",
-        "canonical": "#b4bbc1",
+        "canonical": "#a9b1b8",
         "tonalRamp": [
-          "oklch(15.0% 0.012 243.7)",
-          "oklch(26.0% 0.012 243.7)",
-          "oklch(37.0% 0.012 243.7)",
-          "oklch(48.0% 0.012 243.7)",
-          "oklch(59.0% 0.012 243.7)",
-          "oklch(70.0% 0.012 243.7)",
-          "oklch(82.0% 0.012 243.7)",
-          "oklch(95.0% 0.012 243.7)"
+          "oklch(15.0% 0.013 244.3)",
+          "oklch(26.0% 0.013 244.3)",
+          "oklch(37.0% 0.013 244.3)",
+          "oklch(48.0% 0.013 244.3)",
+          "oklch(59.0% 0.013 244.3)",
+          "oklch(70.0% 0.013 244.3)",
+          "oklch(82.0% 0.013 244.3)",
+          "oklch(95.0% 0.013 244.3)"
         ],
-        "dark": "#a7aeb4"
+        "dark": "#a3aab1"
       },
       "open": {
         "role": "secondary",
@@ -153,7 +185,8 @@
           "oklch(82.0% 0.107 156.3)",
           "oklch(95.0% 0.092 156.3)"
         ],
-        "dark": "#34c27e"
+        "dark": "#34c27e",
+        "onGlass": "var(--led-green)"
       },
       "busy": {
         "role": "secondary",
@@ -169,7 +202,8 @@
           "oklch(82.0% 0.152 53.3)",
           "oklch(95.0% 0.131 53.3)"
         ],
-        "dark": "#ff9a3c"
+        "dark": "#ff9a3c",
+        "onGlass": "var(--led)"
       },
       "alert": {
         "role": "secondary",
@@ -185,12 +219,13 @@
           "oklch(82.0% 0.149 25.5)",
           "oklch(95.0% 0.126 25.5)"
         ],
-        "dark": "#ef5b5b"
+        "dark": "#ef5b5b",
+        "onGlass": "var(--led-red)"
       },
       "idle": {
         "role": "secondary",
         "displayName": "Lamp Steel",
-        "canonical": "#8b9197",
+        "canonical": "#868c92",
         "tonalRamp": [
           "oklch(15.0% 0.011 248.0)",
           "oklch(26.0% 0.011 248.0)",
@@ -201,60 +236,61 @@
           "oklch(82.0% 0.011 248.0)",
           "oklch(95.0% 0.011 248.0)"
         ],
-        "dark": "#737a81"
+        "dark": "#737a81",
+        "onGlass": "#7d858c"
       },
       "ground": {
         "role": "neutral",
-        "displayName": "Room Wall",
-        "canonical": "#e9ebe6",
+        "displayName": "Steel Floor",
+        "canonical": "#dfe3de",
         "tonalRamp": [
-          "oklch(15.0% 0.007 124.5)",
-          "oklch(26.0% 0.007 124.5)",
-          "oklch(37.0% 0.007 124.5)",
-          "oklch(48.0% 0.007 124.5)",
-          "oklch(59.0% 0.007 124.5)",
-          "oklch(70.0% 0.007 124.5)",
-          "oklch(82.0% 0.007 124.5)",
-          "oklch(95.0% 0.007 124.5)"
+          "oklch(15.0% 0.008 139.4)",
+          "oklch(26.0% 0.008 139.4)",
+          "oklch(37.0% 0.008 139.4)",
+          "oklch(48.0% 0.008 139.4)",
+          "oklch(59.0% 0.008 139.4)",
+          "oklch(70.0% 0.008 139.4)",
+          "oklch(82.0% 0.008 139.4)",
+          "oklch(95.0% 0.008 139.4)"
         ],
-        "dark": "#15181b"
+        "dark": "#0e1012"
       },
       "panel": {
         "role": "neutral",
         "displayName": "Enamel",
-        "canonical": "#fbfbf8",
+        "canonical": "#f8f9f6",
         "tonalRamp": [
-          "oklch(15.0% 0.004 106.5)",
-          "oklch(26.0% 0.004 106.5)",
-          "oklch(37.0% 0.004 106.5)",
-          "oklch(48.0% 0.004 106.5)",
-          "oklch(59.0% 0.004 106.5)",
-          "oklch(70.0% 0.004 106.5)",
-          "oklch(82.0% 0.004 106.5)",
-          "oklch(95.0% 0.004 106.5)"
+          "oklch(15.0% 0.004 121.6)",
+          "oklch(26.0% 0.004 121.6)",
+          "oklch(37.0% 0.004 121.6)",
+          "oklch(48.0% 0.004 121.6)",
+          "oklch(59.0% 0.004 121.6)",
+          "oklch(70.0% 0.004 121.6)",
+          "oklch(82.0% 0.004 121.6)",
+          "oklch(95.0% 0.004 121.6)"
         ],
-        "dark": "#1d2125"
+        "dark": "#1a1d21"
       },
       "panel-2": {
         "role": "neutral",
         "displayName": "Recessed Enamel",
-        "canonical": "#f2f3ef",
+        "canonical": "#eef0eb",
         "tonalRamp": [
-          "oklch(15.0% 0.005 117.9)",
-          "oklch(26.0% 0.005 117.9)",
-          "oklch(37.0% 0.005 117.9)",
-          "oklch(48.0% 0.005 117.9)",
-          "oklch(59.0% 0.005 117.9)",
-          "oklch(70.0% 0.005 117.9)",
-          "oklch(82.0% 0.005 117.9)",
-          "oklch(95.0% 0.005 117.9)"
+          "oklch(15.0% 0.007 124.4)",
+          "oklch(26.0% 0.007 124.4)",
+          "oklch(37.0% 0.007 124.4)",
+          "oklch(48.0% 0.007 124.4)",
+          "oklch(59.0% 0.007 124.4)",
+          "oklch(70.0% 0.007 124.4)",
+          "oklch(82.0% 0.007 124.4)",
+          "oklch(95.0% 0.007 124.4)"
         ],
-        "dark": "#24292e"
+        "dark": "#22262b"
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1b1f23",
+        "canonical": "#1a1e22",
         "tonalRamp": [
           "oklch(15.0% 0.010 248.2)",
           "oklch(26.0% 0.010 248.2)",
@@ -270,7 +306,7 @@
       "ink-2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "#4c535a",
+        "canonical": "#474e55",
         "tonalRamp": [
           "oklch(15.0% 0.015 248.2)",
           "oklch(26.0% 0.015 248.2)",
@@ -286,55 +322,55 @@
       "ink-3": {
         "role": "neutral",
         "displayName": "Ink 3 (steel series)",
-        "canonical": "#646b72",
+        "canonical": "#596066",
         "tonalRamp": [
-          "oklch(15.0% 0.014 248.1)",
-          "oklch(26.0% 0.014 248.1)",
-          "oklch(37.0% 0.014 248.1)",
-          "oklch(48.0% 0.014 248.1)",
-          "oklch(59.0% 0.014 248.1)",
-          "oklch(70.0% 0.014 248.1)",
-          "oklch(82.0% 0.014 248.1)",
-          "oklch(95.0% 0.014 248.1)"
+          "oklch(15.0% 0.013 243.8)",
+          "oklch(26.0% 0.013 243.8)",
+          "oklch(37.0% 0.013 243.8)",
+          "oklch(48.0% 0.013 243.8)",
+          "oklch(59.0% 0.013 243.8)",
+          "oklch(70.0% 0.013 243.8)",
+          "oklch(82.0% 0.013 243.8)",
+          "oklch(95.0% 0.013 243.8)"
         ],
         "dark": "#969da4"
       },
       "line": {
         "role": "neutral",
         "displayName": "Line",
-        "canonical": "#d6d9d3",
+        "canonical": "#d0d4ce",
         "tonalRamp": [
-          "oklch(15.0% 0.009 128.6)",
-          "oklch(26.0% 0.009 128.6)",
-          "oklch(37.0% 0.009 128.6)",
-          "oklch(48.0% 0.009 128.6)",
-          "oklch(59.0% 0.009 128.6)",
-          "oklch(70.0% 0.009 128.6)",
-          "oklch(82.0% 0.009 128.6)",
-          "oklch(95.0% 0.009 128.6)"
+          "oklch(15.0% 0.009 134.9)",
+          "oklch(26.0% 0.009 134.9)",
+          "oklch(37.0% 0.009 134.9)",
+          "oklch(48.0% 0.009 134.9)",
+          "oklch(59.0% 0.009 134.9)",
+          "oklch(70.0% 0.009 134.9)",
+          "oklch(82.0% 0.009 134.9)",
+          "oklch(95.0% 0.009 134.9)"
         ],
-        "dark": "#31373d"
+        "dark": "#2b3036"
       },
       "line-strong": {
         "role": "neutral",
         "displayName": "Line Strong",
-        "canonical": "#b9bdb6",
+        "canonical": "#b2b7b0",
         "tonalRamp": [
-          "oklch(15.0% 0.011 131.4)",
-          "oklch(26.0% 0.011 131.4)",
-          "oklch(37.0% 0.011 131.4)",
-          "oklch(48.0% 0.011 131.4)",
-          "oklch(59.0% 0.011 131.4)",
-          "oklch(70.0% 0.011 131.4)",
-          "oklch(82.0% 0.011 131.4)",
-          "oklch(95.0% 0.011 131.4)"
+          "oklch(15.0% 0.011 136.6)",
+          "oklch(26.0% 0.011 136.6)",
+          "oklch(37.0% 0.011 136.6)",
+          "oklch(48.0% 0.011 136.6)",
+          "oklch(59.0% 0.011 136.6)",
+          "oklch(70.0% 0.011 136.6)",
+          "oklch(82.0% 0.011 136.6)",
+          "oklch(95.0% 0.011 136.6)"
         ],
-        "dark": "#454c53"
+        "dark": "#3f464d"
       },
       "select": {
         "role": "neutral",
         "displayName": "Select",
-        "canonical": "#1b1f23",
+        "canonical": "#1a1e22",
         "tonalRamp": [
           "oklch(15.0% 0.010 248.2)",
           "oklch(26.0% 0.010 248.2)",
@@ -350,16 +386,16 @@
       "select-ink": {
         "role": "neutral",
         "displayName": "Select Ink",
-        "canonical": "#fbfbf8",
+        "canonical": "#f8f9f6",
         "tonalRamp": [
-          "oklch(15.0% 0.004 106.5)",
-          "oklch(26.0% 0.004 106.5)",
-          "oklch(37.0% 0.004 106.5)",
-          "oklch(48.0% 0.004 106.5)",
-          "oklch(59.0% 0.004 106.5)",
-          "oklch(70.0% 0.004 106.5)",
-          "oklch(82.0% 0.004 106.5)",
-          "oklch(95.0% 0.004 106.5)"
+          "oklch(15.0% 0.004 121.6)",
+          "oklch(26.0% 0.004 121.6)",
+          "oklch(37.0% 0.004 121.6)",
+          "oklch(48.0% 0.004 121.6)",
+          "oklch(59.0% 0.004 121.6)",
+          "oklch(70.0% 0.004 121.6)",
+          "oklch(82.0% 0.004 121.6)",
+          "oklch(95.0% 0.004 121.6)"
         ],
         "dark": "#121518"
       },
@@ -378,7 +414,7 @@
           "#eef0eb"
         ],
         "dark": "#ff9a3c",
-        "note": "Heatmap uses --heat-0..7; dark theme ramp runs #24292e to #ffc88a."
+        "note": "Ramp is the shipped heatmap scale (--heat-7 to --heat-0, light theme); dark runs #22262b to #ffc88a."
       },
       "series-1": {
         "role": "tertiary",
@@ -447,16 +483,16 @@
       "axis": {
         "role": "neutral",
         "displayName": "Axis",
-        "canonical": "#b9bdb6",
+        "canonical": "#b2b7b0",
         "tonalRamp": [
-          "oklch(15.0% 0.011 131.4)",
-          "oklch(26.0% 0.011 131.4)",
-          "oklch(37.0% 0.011 131.4)",
-          "oklch(48.0% 0.011 131.4)",
-          "oklch(59.0% 0.011 131.4)",
-          "oklch(70.0% 0.011 131.4)",
-          "oklch(82.0% 0.011 131.4)",
-          "oklch(95.0% 0.011 131.4)"
+          "oklch(15.0% 0.011 136.6)",
+          "oklch(26.0% 0.011 136.6)",
+          "oklch(37.0% 0.011 136.6)",
+          "oklch(48.0% 0.011 136.6)",
+          "oklch(59.0% 0.011 136.6)",
+          "oklch(70.0% 0.011 136.6)",
+          "oklch(82.0% 0.011 136.6)",
+          "oklch(95.0% 0.011 136.6)"
         ],
         "dark": "#3d444a"
       }
@@ -464,19 +500,23 @@
     "typographyMeta": {
       "counter": {
         "displayName": "Counter",
-        "purpose": "Open count in the console band; 3.5rem from 640px. DSEG7 inside a window only."
+        "purpose": "Open count in the console band; 4.75rem from 640px. DSEG7 inside a window only."
       },
       "readout-time": {
         "displayName": "Readout, time",
-        "purpose": "Minutes-left digits in tile windows; 2.15rem from 640px, 3rem in the sheet."
+        "purpose": "Minutes-left digits in tile windows; 2.6rem from 640px, 3.5rem in the sheet."
       },
       "readout-word": {
         "displayName": "Readout, word",
-        "purpose": "OPEN / BUSY / PREP / HOLD / OFF / OUT / ERR in tile windows; 1.6rem from 640px."
+        "purpose": "OPEN / BUSY / PREP / HOLD / OFF / OUT / ERR; 1.85rem from 640px, 2.6rem in the sheet."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Console \"printers open\"; 2.5rem from 640px."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Console \"printers open\" and staff page titles; 1.75rem from 640px."
+        "purpose": "Staff page titles; 1.75rem from 640px."
       },
       "title": {
         "displayName": "Title",
@@ -504,7 +544,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Chip counts, mobile nav labels, live badge."
+        "purpose": "Switch and chip counts, mobile tab labels, live badge."
       },
       "identifier": {
         "displayName": "Identifier",
@@ -514,18 +554,48 @@
     "shadows": [
       {
         "name": "panel",
-        "value": "0 1px 0 rgb(38 43 48 / 0.04), 0 8px 24px -12px rgb(38 43 48 / 0.18)",
-        "purpose": "Tiles, console band, cards, banners, segmented control (light)."
+        "value": "0 1px 2px rgb(29 35 40 / 0.07), 0 14px 30px -16px rgb(29 35 40 / 0.4)",
+        "purpose": "Tiles, cards, chips, switches, banners at rest (light)."
       },
       {
         "name": "panel-dark",
-        "value": "0 1px 0 rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7)",
+        "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 14px 32px -16px rgb(0 0 0 / 0.8)",
         "purpose": "Same role in dark mode."
+      },
+      {
+        "name": "panel-hover",
+        "value": "0 2px 4px rgb(29 35 40 / 0.08), 0 26px 44px -20px rgb(29 35 40 / 0.55)",
+        "purpose": "Tile lifted 2px on hover (dark: 0 2px 4px rgb(0 0 0 / 0.45), 0 26px 46px -20px rgb(0 0 0 / 0.9))."
+      },
+      {
+        "name": "console-band",
+        "value": "0 18px 40px -26px rgb(10 12 14 / 0.55)",
+        "purpose": "Console band over the floor; dark adds inset 0 -1px 0 rgb(255 255 255 / 0.05)."
+      },
+      {
+        "name": "window-recess",
+        "value": "inset 0 2px 5px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.04)",
+        "purpose": "Every display window."
+      },
+      {
+        "name": "spill-glass",
+        "value": "radial-gradient(70% 60% at 100% 0%, color-mix(in oklab, var(--spill) 13%, transparent), transparent 70%), linear-gradient(180deg, var(--glass-2), var(--glass))",
+        "purpose": "Glass control panel lit by its readout (.glass-panel)."
+      },
+      {
+        "name": "spill-window",
+        "value": "radial-gradient(90% 130% at 100% 55%, color-mix(in oklab, var(--spill) 22%, transparent), transparent 68%), var(--window)",
+        "purpose": "Window lit from behind by its digits (.window-lit)."
       },
       {
         "name": "led-glow",
         "value": "text-shadow: 0 0 10px color-mix(in oklab, currentColor 45%, transparent)",
         "purpose": "Lit LED digits only."
+      },
+      {
+        "name": "lamp-glow",
+        "value": "0 0 9px 1px color-mix(in oklab, currentColor 60%, transparent)",
+        "purpose": "Solid lamps and fleet lights, on glass only."
       },
       {
         "name": "just-changed",
@@ -536,13 +606,33 @@
         "name": "overlay-backdrop",
         "value": "rgb(10 12 14 / 0.42)",
         "purpose": "Sheet and dialog backdrop (sheet adds blur 2px)."
+      },
+      {
+        "name": "sticky-bar",
+        "value": "background: color-mix(ground 85%); backdrop-filter: blur(16px) saturate(1.5)",
+        "purpose": "Board filter bar while it sticks."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All entrances and the pulse/highlight animations."
+        "purpose": "Entrances, power-on, pulse and highlight."
+      },
+      {
+        "name": "power-on",
+        "value": "led-on 900ms ease-out-expo, delay calc(var(--i) * 40ms + 120ms); flicker 0 → 1 → 0.35 → 1 with brightness/blur",
+        "purpose": "Every lit LED flickers on once when the board first loads (.boot .led-lit); boot scope removed after 2.2s."
+      },
+      {
+        "name": "seg-breathe",
+        "value": "1.1s ease-in-out infinite alternate, opacity 1 → 0.3",
+        "purpose": "Leading progress segment while printing (.seg-lead)."
+      },
+      {
+        "name": "tile-hover",
+        "value": "translateY(-2px) + shadow-hover, 200ms ease-out",
+        "purpose": "Tile lift."
       },
       {
         "name": "sheet-enter",
@@ -561,7 +651,7 @@
       },
       {
         "name": "press",
-        "value": "scale(0.985) tiles, scale(0.98) buttons, 150ms",
+        "value": "scale(0.985) tiles, 0.98 buttons, 0.97 chips, 150ms",
         "purpose": "Press feedback."
       },
       {
@@ -576,7 +666,7 @@
       },
       {
         "name": "reduced-motion",
-        "value": "all animations and transitions 1ms; live pulse off",
+        "value": "all animations and transitions 1ms; live pulse and seg-breathe off",
         "purpose": "prefers-reduced-motion."
       }
     ],
@@ -599,7 +689,7 @@
       }
     ],
     "themes": {
-      "mechanism": "data-theme=\"light|dark\" on <html>; every color token remaps, see colorMeta.*.dark"
+      "mechanism": "data-theme=\"light|dark\" on <html>; every colour token remaps (colorMeta.*.dark). The .on-glass scope remaps open/busy/alert/idle and focus on dark glass (colorMeta.*.onGlass; focus becomes console-ink)."
     }
   },
   "components": [
@@ -607,24 +697,40 @@
       "name": "Printer Tile",
       "kind": "card",
       "refersTo": "printer-tile",
-      "description": "One machine: fixed 48px name row (plate + lamp), display window with segments, one detail line, filament.",
-      "html": "<button class=\"ds-tile\"><span class=\"ds-tile-strip\"><span class=\"ds-tile-name\"><span class=\"ds-plate\">Printosaurus Rex</span><span class=\"ds-lamp ds-lamp-busy\"></span></span><span class=\"ds-window\"><span class=\"ds-readout\"><span class=\"ds-ghost\">8:88</span><span class=\"ds-lit\">0:12</span></span><span class=\"ds-segs\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i><i></i><i></i></span></span></span><span class=\"ds-tile-body\"><span class=\"ds-detail\">Done around 9:20 PM</span><span class=\"ds-fil\"><span class=\"ds-swatch\" style=\"background:#3cc8e8\"></span>Sky Blue PLA</span></span></button>",
-      "css": ".ds-tile{display:flex;flex-direction:column;width:220px;overflow:hidden;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);cursor:pointer;padding:0;transition:transform 150ms ease-out}.ds-tile:hover{background:color-mix(in oklab,var(--panel),var(--ink) 3%)}.ds-tile:active{transform:scale(.985)}.ds-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-tile-strip{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--panel-2);border-bottom:1px solid var(--line)}.ds-tile-name{display:flex;height:48px;align-items:flex-start;justify-content:space-between;gap:8px}.ds-plate{display:inline-flex;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-weight:600;font-size:.9375rem;line-height:1.25;letter-spacing:-.01em}.ds-lamp{margin-top:8px;width:10px;height:10px;border-radius:9999px;flex-shrink:0}.ds-lamp-busy{background:var(--busy)}.ds-window{display:flex;flex-direction:column;gap:8px;padding:10px 10px 8px;border-radius:8px;background:var(--window)}.ds-readout{position:relative;align-self:flex-end;font-family:DSEG7,'Geist Mono Variable',monospace;font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:.02em}.ds-ghost{position:absolute;inset:0;color:var(--led-ghost)}.ds-lit{position:relative;color:var(--led);text-shadow:0 0 10px color-mix(in oklab,currentColor 45%,transparent)}.ds-segs{display:flex;gap:2px}.ds-segs i{flex:1;height:5px;border-radius:1px;background:rgb(255 255 255 / .07)}.ds-segs i.on{background:var(--led)}.ds-tile-body{display:flex;flex-direction:column;gap:10px;padding:12px}.ds-detail{font-size:.8125rem;line-height:1.375;color:var(--ink-2)}.ds-fil{display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--ink-2)}.ds-swatch{width:12px;height:12px;border-radius:9999px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}"
+      "description": "Glass control panel (48px name row, lamp, lit window) over an enamel body.",
+      "html": "<button class=\"ds-tile\"><span class=\"ds-panel ds-glass\" style=\"--spill:var(--led)\"><span class=\"ds-name\"><span class=\"ds-plate\">Printosaurus Rex</span><span class=\"ds-lamp\"></span></span><span class=\"ds-win\"><span class=\"ds-ro\"><span class=\"ds-gh\">8:88</span><span class=\"ds-lit\">0:12</span></span><span class=\"ds-segs\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on lead\"></i><i></i><i></i><i></i><i></i><i></i></span></span></span><span class=\"ds-body\"><span class=\"ds-detail\">Done around 9:43 PM</span><span class=\"ds-fil\"><span class=\"ds-sw\" style=\"background:#3cc8e8\"></span>Sky Blue PLA</span></span></button>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-tile{display:flex;flex-direction:column;width:230px;padding:0;overflow:hidden;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:0;border-radius:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform 200ms ease-out,box-shadow 200ms ease-out}.ds-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}.ds-tile:active{transform:scale(.985)}.ds-tile:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-panel{display:flex;flex-direction:column;gap:12px;padding:12px;color:var(--console-ink);background:radial-gradient(70% 60% at 100% 0%,color-mix(in oklab,var(--spill) 13%,transparent),transparent 70%),linear-gradient(180deg,var(--glass-2),var(--glass))}.ds-name{display:flex;height:48px;align-items:flex-start;justify-content:space-between;gap:8px}.ds-plate{padding:4px 8px;border-radius:8px;background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1);font-weight:600;font-size:.9375rem;line-height:1.25;letter-spacing:-.01em}.ds-lamp{margin:8px 2px 0 0;width:10px;height:10px;border-radius:9999px;background:var(--busy);color:var(--busy);box-shadow:0 0 9px 1px color-mix(in oklab,currentColor 60%,transparent)}.ds-win{display:flex;flex-direction:column;gap:10px;padding:12px 10px 10px;border-radius:10px;background:radial-gradient(90% 130% at 100% 55%,color-mix(in oklab,var(--spill) 22%,transparent),transparent 68%),var(--window);box-shadow:inset 0 2px 5px rgb(0 0 0 / .55),inset 0 0 0 1px rgb(255 255 255 / .04)}.ds-ro{position:relative;align-self:flex-end;font-family:DSEG7,'Geist Mono Variable',monospace;font-weight:700;font-size:2.15rem;line-height:1;letter-spacing:.02em}.ds-gh{position:absolute;inset:0;color:var(--led-ghost)}.ds-lit{position:relative;color:var(--led);text-shadow:0 0 10px color-mix(in oklab,currentColor 45%,transparent)}.ds-segs{display:flex;gap:2px}.ds-segs i{flex:1;height:5px;border-radius:1px;background:rgb(255 255 255 / .07)}.ds-segs i.on{background:var(--led)}.ds-segs i.lead{animation:ds-breathe 1.1s ease-in-out infinite alternate}@keyframes ds-breathe{to{opacity:.3}}@media (prefers-reduced-motion:reduce){.ds-segs i.lead{animation:none}}.ds-body{display:flex;flex-direction:column;gap:12px;padding:12px}.ds-detail{font-size:.8125rem;line-height:1.375;color:var(--ink-2)}.ds-fil{display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:500}.ds-sw{width:14px;height:14px;border-radius:9999px;box-shadow:inset 0 -1px 2px rgb(0 0 0 / .18),inset 0 0 0 1px rgb(0 0 0 / .15)}"
     },
     {
-      "name": "Lamp forms",
+      "name": "Lamp forms and fleet lights",
       "kind": "custom",
-      "description": "Solid = steady, ring = yes-but, struck ring = unavailable.",
-      "html": "<span class=\"ds-lamps\"><span class=\"ds-l ds-l-open\"></span><span class=\"ds-l ds-l-ring\"></span><span class=\"ds-l ds-l-busy\"></span><span class=\"ds-l ds-l-alert\"></span><span class=\"ds-l ds-l-struck\"></span></span>",
-      "css": ".ds-lamps{display:inline-flex;gap:14px;align-items:center}.ds-l{position:relative;display:inline-block;width:12px;height:12px;border-radius:9999px}.ds-l-open{background:var(--open)}.ds-l-ring{border:2px solid var(--open)}.ds-l-busy{background:var(--busy)}.ds-l-alert{background:var(--alert)}.ds-l-struck{border:2px solid var(--idle)}.ds-l-struck::after{content:'';position:absolute;left:50%;top:50%;width:140%;height:2px;background:var(--idle);transform:translate(-50%,-50%) rotate(-45deg)}"
+      "description": "Solid = steady, ring = yes-but, struck = unavailable; on glass, solid forms glow. Fleet lights: solid, hollow, dark.",
+      "html": "<div class=\"ds-glass ds-lampbed\"><span class=\"ds-l s\" style=\"background:var(--open);color:var(--open)\"></span><span class=\"ds-l\" style=\"border:2px solid var(--open)\"></span><span class=\"ds-l s\" style=\"background:var(--busy);color:var(--busy)\"></span><span class=\"ds-l\" style=\"border:2px solid var(--busy)\"></span><span class=\"ds-l s\" style=\"background:var(--alert);color:var(--alert)\"></span><span class=\"ds-l x\"></span><span class=\"ds-fleet\"><i class=\"s\" style=\"background:var(--open);color:var(--open)\"></i><i style=\"box-shadow:inset 0 0 0 1.5px var(--open)\"></i><i class=\"s\" style=\"background:var(--busy);color:var(--busy)\"></i><i style=\"box-shadow:inset 0 0 0 1.5px var(--busy)\"></i><i style=\"background:rgb(255 255 255 / .09)\"></i></span></div>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-lampbed{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:var(--console)}.ds-l{position:relative;width:12px;height:12px;border-radius:9999px;box-sizing:border-box}.s{box-shadow:0 0 9px 1px color-mix(in oklab,currentColor 60%,transparent)}.ds-l.x{border:2px solid var(--idle)}.ds-l.x::after{content:'';position:absolute;left:50%;top:50%;width:140%;height:2px;background:var(--idle);transform:translate(-50%,-50%) rotate(-45deg)}.ds-fleet{display:flex;gap:6px;width:200px;height:10px;margin-left:12px}.ds-fleet i{flex:1;border-radius:9999px}"
     },
     {
       "name": "Console Band",
       "kind": "custom",
       "refersTo": "console-band",
-      "description": "Fleet counter window, headline, breakdown and next-to-finish.",
-      "html": "<section class=\"ds-console\"><span class=\"ds-cwin\"><span class=\"ds-cnum\">07</span></span><div><h1 class=\"ds-ch\">printers open</h1><p class=\"ds-cs\">of 20, 11 printing, 2 unavailable.</p></div></section>",
-      "css": ".ds-console{display:flex;align-items:center;gap:20px;padding:20px;border-radius:14px;background:var(--console);color:var(--console-ink);box-shadow:var(--shadow)}.ds-cwin{display:grid;place-items:center;min-width:7rem;padding:12px;border-radius:8px;background:var(--window)}.ds-cnum{font-family:DSEG7,'Geist Mono Variable',monospace;font-weight:700;font-size:3.5rem;line-height:1;color:var(--led-green);text-shadow:0 0 10px color-mix(in oklab,currentColor 45%,transparent)}.ds-ch{margin:0;font-size:1.75rem;font-weight:600;line-height:1.25;letter-spacing:-.02em}.ds-cs{margin:4px 0 0;font-size:.875rem;color:var(--console-ink-2)}"
+      "description": "Full-bleed band with 28px lower corners: counter window, display line, breakdown, next-to-finish.",
+      "html": "<section class=\"ds-band ds-glass\"><span class=\"ds-cw\" style=\"--spill:var(--led-green)\"><span class=\"ds-cn\">07</span></span><div><h1 class=\"ds-ch\">printers open</h1><p class=\"ds-cs\">of 20, 11 printing, 2 unavailable.</p></div></section>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-band{display:flex;align-items:center;gap:24px;padding:24px;border-radius:0 0 28px 28px;color:var(--console-ink);background:radial-gradient(60% 90% at 0% 0%,color-mix(in oklab,var(--led-green) 9%,transparent),transparent 70%),radial-gradient(50% 80% at 100% 100%,color-mix(in oklab,var(--led) 8%,transparent),transparent 70%),linear-gradient(180deg,var(--console-2),var(--console) 55%);box-shadow:0 18px 40px -26px rgb(10 12 14 / .55)}.ds-cw{display:grid;place-items:center;min-width:9.5rem;padding:16px 20px;border-radius:16px;background:radial-gradient(90% 130% at 100% 55%,color-mix(in oklab,var(--spill) 22%,transparent),transparent 68%),var(--window);box-shadow:inset 0 2px 5px rgb(0 0 0 / .55),inset 0 0 0 1px rgb(255 255 255 / .04)}.ds-cn{font-family:DSEG7,'Geist Mono Variable',monospace;font-weight:700;font-size:4.75rem;line-height:1;color:var(--led-green);text-shadow:0 0 10px color-mix(in oklab,currentColor 45%,transparent)}.ds-ch{margin:0;font-size:2.5rem;font-weight:600;line-height:1.05;letter-spacing:-.03em}.ds-cs{margin:6px 0 0;font-size:.9375rem;color:var(--console-ink-2)}"
+    },
+    {
+      "name": "Console Switch",
+      "kind": "chip",
+      "refersTo": "console-switch",
+      "description": "Status filter and analytics range: steel pill, options wear their lamps.",
+      "html": "<div class=\"ds-sw2 ds-glass\" role=\"radiogroup\"><button class=\"ds-o\"><span class=\"ds-dot\" style=\"background:var(--open);color:var(--open)\"></span>Open <span class=\"ds-n\">7</span></button><button class=\"ds-o\"><span class=\"ds-dot\" style=\"background:var(--busy);color:var(--busy)\"></span>Printing <span class=\"ds-n\">11</span></button><button class=\"ds-o on\">All <span class=\"ds-n\">20</span></button></div>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-sw2{display:inline-grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:9999px;background:var(--console);box-shadow:var(--shadow),inset 0 0 0 1px rgb(255 255 255 / .06)}.ds-o{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:9999px;background:transparent;font:inherit;font-size:.875rem;font-weight:500;color:var(--console-ink-2);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-o:hover{color:var(--console-ink)}.ds-o.on{background:rgb(255 255 255 / .14);color:var(--console-ink);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}.ds-o:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-dot{width:8px;height:8px;border-radius:9999px;box-shadow:0 0 9px 1px color-mix(in oklab,currentColor 60%,transparent)}.ds-n{font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--console-ink-2)}"
+    },
+    {
+      "name": "Colour Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Enamel pills with a 26px swatch and count; selected turns console-dark with a clear mark.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-c\"><span class=\"ds-big\" style=\"background:#e3241b\"></span>Red <span class=\"ds-cn2\">3</span></button><button class=\"ds-c on\" aria-pressed=\"true\"><span class=\"ds-big\" style=\"background:#3cc8e8\"></span>Sky Blue <span class=\"ds-cn2\">3</span><span class=\"ds-x\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128 47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z\"/></svg></span></button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-c{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border:0;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:500;background:var(--panel);color:var(--ink-2);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);cursor:pointer;transition:background-color 150ms,color 150ms,transform 150ms}.ds-c:hover{color:var(--ink)}.ds-c:active{transform:scale(.97)}.ds-c:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-c.on{padding-right:8px;background:var(--console);color:var(--console-ink);box-shadow:var(--shadow)}.ds-big{width:26px;height:26px;border-radius:9999px;box-shadow:inset 0 -1px 2px rgb(0 0 0 / .18),inset 0 0 0 1px rgb(0 0 0 / .15)}.ds-cn2{font-size:.75rem;font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink-3)}.ds-c.on .ds-cn2{color:var(--console-ink-2)}.ds-x{display:grid;place-items:center;width:24px;height:24px;border-radius:9999px;background:rgb(255 255 255 / .1)}"
     },
     {
       "name": "Primary Button",
@@ -635,12 +741,12 @@
       "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:background-color 150ms,color 150ms,opacity 150ms,transform 150ms}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn-primary{background:var(--select);color:var(--select-ink)}.ds-btn-primary:hover{opacity:.9}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Glass Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Enamel with a strong ring.",
-      "html": "<button class=\"ds-btn2\">Add printer</button>",
-      "css": ".ds-btn2{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:500;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong);cursor:pointer;transition:background-color 150ms}.ds-btn2:hover{background:var(--panel-2)}.ds-btn2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+      "refersTo": "button-glass",
+      "description": "Quiet control on the console band.",
+      "html": "<div class=\"ds-glass ds-gbed\"><button class=\"ds-gbtn\">Sign out</button></div>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-gbed{padding:12px;border-radius:18px;background:var(--console)}.ds-gbtn{height:40px;padding:0 12px;border:0;border-radius:9999px;background:transparent;font:inherit;font-size:.875rem;font-weight:500;color:var(--console-ink-2);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-gbtn:hover{background:rgb(255 255 255 / .1);color:var(--console-ink)}.ds-gbtn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
     },
     {
       "name": "Danger Button",
@@ -651,49 +757,47 @@
       "css": ".ds-dzone{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px dashed color-mix(in oklab,var(--alert) 50%,transparent);border-radius:12px}.ds-dt{margin:0;font-size:.875rem;font-weight:600;color:var(--ink)}.ds-btn-danger{width:fit-content;height:40px;padding:0 16px;border:0;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:500;background:transparent;color:var(--alert);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--alert) 60%,transparent);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-btn-danger:hover,.ds-btn-danger:focus-visible{background:var(--alert);color:#fff}.ds-btn-danger:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
     },
     {
-      "name": "Filter Chips and Segmented Control",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Segmented status radio group plus colour chips with counts.",
-      "html": "<div class=\"ds-row\"><div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-so\">Open <span class=\"ds-n\">7</span></button><button class=\"ds-so\">Printing <span class=\"ds-n\">11</span></button><button class=\"ds-so on\">All <span class=\"ds-n\">20</span></button></div><button class=\"ds-chip\"><span class=\"ds-sw\" style=\"background:#111\"></span>Black <span class=\"ds-n\">3</span></button></div>",
-      "css": ".ds-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ds-seg{display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:9999px;background:var(--panel);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}.ds-so,.ds-chip{display:flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:500;background:transparent;color:var(--ink-2);cursor:pointer;transition:color 150ms,background-color 150ms}.ds-so:hover,.ds-chip:hover{color:var(--ink)}.ds-so.on{background:var(--select);color:var(--select-ink)}.ds-chip{padding:0 12px;font-weight:400;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}.ds-chip:focus-visible,.ds-so:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-n{font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--ink-3)}.ds-so.on .ds-n{color:inherit;opacity:.7}.ds-sw{width:12px;height:12px;border-radius:9999px}"
-    },
-    {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
       "description": "Recessed field with a strong ring; 2px focus ring.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-lab\">Serial number</span><input class=\"ds-input\" value=\"01P00A123456789\"></label>",
+      "html": "<label class=\"ds-field\"><span class=\"ds-lab\">Serial number</span><input class=\"ds-input\" value=\"03900D5C2519908\"></label>",
       "css": ".ds-field{display:flex;flex-direction:column;gap:8px;width:280px}.ds-lab{font-size:.875rem;font-weight:500;color:var(--ink)}.ds-input{height:44px;padding:0 12px;border:0;border-radius:10px;background:var(--panel-2);color:var(--ink);font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:.9375rem;box-shadow:inset 0 0 0 1px var(--line-strong);caret-color:var(--led)}.ds-input:focus{outline:none}.ds-input:focus-visible{box-shadow:inset 0 0 0 2px var(--focus)}"
     },
     {
-      "name": "Staff Navigation",
+      "name": "Staff Tabs",
       "kind": "nav",
-      "description": "Icon and label tabs; active tab gets a 2px amber underline.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-tab\">Printers</a><a class=\"ds-tab on\">Analytics</a><a class=\"ds-tab\">History</a><a class=\"ds-tab\">Poster</a></nav>",
-      "css": ".ds-nav{display:flex;gap:4px;border-bottom:1px solid var(--line)}.ds-tab{position:relative;display:flex;align-items:center;height:44px;padding:0 12px;font-size:.875rem;font-weight:500;color:var(--ink-3);text-decoration:none;cursor:pointer;transition:color 150ms}.ds-tab:hover{color:var(--ink)}.ds-tab.on{color:var(--ink)}.ds-tab.on::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:9999px;background:var(--led)}"
+      "description": "Pill tabs on the console band; active icon filled in readout amber.",
+      "html": "<div class=\"ds-glass ds-tbed\"><nav class=\"ds-tabs\"><a class=\"ds-tab on\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\"><rect x=\"40\" y=\"96\" width=\"176\" height=\"96\" rx=\"12\" fill=\"var(--led)\"/></svg>Printers</a><a class=\"ds-tab\">Analytics</a><a class=\"ds-tab\">History</a><a class=\"ds-tab\">Poster</a></nav></div>",
+      "css": ".ds-glass{--open:var(--led-green);--busy:var(--led);--alert:var(--led-red);--idle:#7d858c;--focus:var(--console-ink)}.ds-tbed{padding:12px;border-radius:0 0 28px 28px;background:var(--console)}.ds-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:9999px;background:rgb(255 255 255 / .05);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .07)}.ds-tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9999px;font-size:.875rem;font-weight:500;color:var(--console-ink-2);text-decoration:none;cursor:pointer;transition:color 150ms}.ds-tab:hover{color:var(--console-ink)}.ds-tab.on{background:rgb(255 255 255 / .14);color:var(--console-ink);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}"
     }
   ],
   "narrative": {
     "northStar": "The Laundry Room Board",
-    "overview": "Every printer is a named appliance on a wall of identical machines. Each machine has an enamel body, a recessed control strip and a dark display window with LED digits. Students already ask a washer one question, \"how many minutes left?\", and the board answers it the same way. A steel console band at the top is the room's \"machines available\" counter, and the open count is the largest thing on the screen. Daylight is a soft off-white wall. At night the wall turns graphite and the windows stay dark.\n\nThe world contributes four things only: type, palette, density, and one signature move, which is the LED display window. Layout, navigation and controls stay the standard web ones: segmented controls, chips, a select, native dialogs, tabs, tables. The appliance never becomes a costume. Nothing has a bezel, the knobs are not imitated, and the staff area keeps its plain controls. Density is high but calm. Twenty machines fit on one desktop viewport because every tile has the same anatomy at the same scale.\n\nThe palette does real work. Green means open and amber means time and busy, both in the lamp and in the LED. Red means attention. Steel grey means unavailable. That colour always has a second carrier: the lamp's form, the line's form, and words.",
+    "overview": "Every printer is a named appliance on a wall of identical machines. Each machine is an enamel body under a dark glass control panel. The panel holds the machine's name plate, its lamp and a recessed display window, and the lit LED readout throws a little of its own colour onto the glass around it. Students already ask a washer one question, \"how many minutes left?\", and the board answers it the same way. A full-bleed dark console band at the top of every page is the room's \"machines available\" sign. On the board it holds the open count in the largest LED on screen, a row of fleet lights (one per machine), and the next print to finish. In the staff area the same band holds the tabs. The floor is a cool steel grey in daylight and near-black at night. The glass and the windows stay dark in both themes.\n\nThe world contributes four things only: type, palette, density, and one signature move, which is the lit display window on dark glass. Layout, navigation and controls stay standard web controls: segmented radio groups, chips, a select, native dialogs, tabs, tables. The appliance never becomes a costume. Nothing has a bezel, the knobs are not imitated, and the staff area keeps its plain forms and tables. Density is high but calm. Twenty machines fit on one desktop viewport because every tile has the same anatomy at the same scale.\n\nLight in this world only ever comes from a lit LED. Green means open and amber means time and busy, in the lamp, the window, the fleet lights and the charts. Red means attention. Steel grey means unavailable. Colour always has a second carrier: lamp form, line form, and words.",
     "keyCharacteristics": [
-      "Identical machine tiles: name plate and lamp over a display window, then one detail line and the loaded filament.",
-      "Dark readout windows with seven-segment (time) or fourteen-segment (word) LED digits over their own unlit segments.",
-      "A steel console band holds the fleet counter and the next print to finish.",
-      "Enamel panels on a tinted ground, in full light and dark themes driven by `data-theme`.",
+      "Identical machine tiles: a dark glass control panel (name plate, lamp, lit window with progress segments) over an enamel body (one detail line, the loaded filament).",
+      "Recessed display windows with seven-segment (time) or fourteen-segment (word) LED digits over their own unlit segments. Their colour spills onto the window and the glass.",
+      "A full-bleed console band with rounded lower corners at the top of every page.",
+      "Enamel on a cool steel-grey floor, in full light and dark themes driven by `data-theme`.",
       "State is carried by lamp form, line form and text as well as colour.",
-      "Standard controls, fully round, with ink-filled selection."
+      "Standard controls, fully round. Board selections are console-dark and wear their lamps.",
+      "Motion with meaning: a one-time power-on flicker, a breathing lead segment while printing, a live-dot pulse."
     ],
     "rules": [
       {
         "name": "The Two LEDs Rule",
-        "body": "Green means open and amber means time or busy, everywhere the world shows state: the lamp, the window, the counter, the progress segments and the charts. Don't use either hue for decoration or for any other meaning.",
+        "body": "Green means open and amber means time or busy, everywhere the world shows state: lamp, window, fleet lights, progress segments and charts. Don't use either hue for decoration or for any other meaning.",
         "section": "colors"
       },
       {
         "name": "The Second Carrier Rule",
-        "body": "No state is shown by colour alone. Lamp form (solid for a steady state, ring for \"yes, but\" such as check the plate or paused, struck through for offline or out of service), line form (a dashed outline for out of service) and a text line always accompany the hue.",
+        "body": "No state is shown by colour alone. Lamp form (solid for a steady state, ring for paused, struck through for offline or out of service), line form (a dashed outline for out of service, a solid alert outline for error) and a text line always accompany the hue. Fleet lights repeat the form (solid, hollow, dark) and stay `aria-hidden` because the counts beside them say the same in words.",
+        "section": "colors"
+      },
+      {
+        "name": "The On-Glass Rule",
+        "body": "Anything set on dark glass or the console band sits inside the `on-glass` scope. There the lamp colours remap to the LED hues, the unavailable lamp lightens, and the focus ring turns light. The same Lamp works on enamel and on glass, and focus stays visible on both.",
         "section": "colors"
       },
       {
@@ -703,7 +807,7 @@
       },
       {
         "name": "The Window-Only Rule",
-        "body": "DSEG faces appear only inside a Display Window over their own unlit \"8\" or \"~\" ghost segments. They never appear on enamel, never set a printer's name, and never appear in staff tables.",
+        "body": "DSEG faces appear only inside a Display Window over their own unlit \"8\" or \"~\" ghost segments. They never appear on enamel or bare glass, never set a printer's name, and never appear in staff tables.",
         "section": "typography"
       },
       {
@@ -713,32 +817,41 @@
       },
       {
         "name": "The Same-Scale Rule",
-        "body": "Every machine tile has the same anatomy at the same size, and its name row is fixed at 48px (exactly two plate lines) so the windows across a row align whether a name takes one line or two. Never let the name row size to its content. No tile is featured, enlarged or reordered by anything other than the sort (open first, then soonest to finish).",
+        "body": "Every machine tile has the same anatomy at the same size, and its name row is fixed at 48px (exactly two plate lines), so the windows across a row align whether a name takes one line or two. Never let the name row size to its content. No tile is featured, enlarged or reordered by anything other than the sort (open first, then soonest to finish).",
         "section": "layout"
       },
       {
+        "name": "The Spill Rule",
+        "body": "Glow comes only from a lit LED, in that LED's colour: digits, solid lamps on glass, and the spill around a window. Enamel never glows. Lamps on enamel stay flat, and nothing else carries a coloured halo.",
+        "section": "elevation"
+      },
+      {
         "name": "The Recess Rule",
-        "body": "Inside a machine, depth is tone, not shadow. The control strip is recessed enamel and the window is darker still.",
+        "body": "Inside a machine, depth is material and tone: glass over enamel, and the window recessed into the glass. Panel shadows belong to the whole tile, not its parts.",
         "section": "elevation"
       },
       {
         "name": "The Line-Form Rule",
-        "body": "A dashed outline marks a container that is outside the live, normal state: an out-of-service or offline tile, a demo-data notice, an empty filter result, or the destructive zone. A solid hairline is everything else.",
+        "body": "A dashed line marks something outside the live, normal state: an out-of-service or offline tile (a 2px dashed inset outline), a demo-data notice, an empty filter result, or the destructive zone. A machine needing attention takes a 2px solid alert outline. Board surfaces otherwise have no border. Staff cards and tables keep a hairline.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** keep every machine tile on the same anatomy and scale: name plate and lamp, window and segments, one detail line, filament.",
-      "**Do** pair every state hue with a lamp form (solid, ring, struck), a line form (a dashed border for out of service) and a text line.",
+      "**Do** keep every machine tile on the same anatomy and scale: a glass panel with a fixed 48px name row and a lit window, over an enamel body with one detail line and the filament.",
+      "**Do** pair every state hue with a lamp form (solid, ring, struck), a line form (a dashed outline for out of service, a solid outline for error) and a text line.",
       "**Do** put LED digits only inside a Display Window, over their unlit ghost segments, with the accessible text supplied separately.",
+      "**Do** set the readout's tone as the window's and panel's `--spill`, so the glass takes its light from the LED it holds.",
+      "**Do** wrap anything on dark glass or the console band in the `on-glass` scope, so lamps become LEDs and focus rings turn light.",
       "**Do** use the readout amber for single-series charts and the heatmap, and steel grey (Ink 3) for downtime and offline.",
-      "**Do** say each thing once: the window shows the state, the detail line adds what the window can't, and counts live on the chips that filter by them.",
+      "**Do** say each thing once: the window shows the state, the detail line adds what the window can't, counts live on the controls that filter by them, and the fleet lights are hidden from assistive tech because the counter sentence already says it.",
       "**Do** isolate destructive staff actions in their own dashed-red zone, well apart from the save row, with an outlined danger button that fills only on hover or focus and a typed-name confirmation.",
+      "**Do** keep motion meaningful and one-shot: the power-on flicker runs once on first load, the lead segment breathes only while a print runs, the live dot pulses only while connected, and every one of them stops under reduced motion.",
       "**Do** use Geist Mono for machine identifiers (serials, IPs, codes, firmware) and tabular Geist numerals for counts and measurements."
     ],
     "donts": [
       "**Don't** show printer state with a coloured pill or by colour alone.",
       "**Don't** use DSEG faces outside a readout window, or set a printer's name in an LED face.",
+      "**Don't** add glow, gradients or coloured halos to enamel, or glow anywhere that isn't a lit LED.",
       "**Don't** use the blue, red and violet outcome set for anything except finished, failed and cancelled.",
       "**Don't** label anything twice: no caption that repeats the window, and no header that restates a chip.",
       "**Don't** fill a destructive button at rest, or place it beside a primary action.",

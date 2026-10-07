@@ -6,6 +6,9 @@ if (key?.startsWith('sb_secret_')) {
   throw new Error('VITE_SUPABASE_PUBLISHABLE_KEY is a secret key. Use the publishable (sb_publishable_) key.')
 }
 
+/** The "Demo data" notices. Hidden for now; the live badge still says "Demo". */
+export const SHOW_DEMO_NOTICE = false
+
 export const env = {
   supabaseUrl: url ?? '',
   supabaseKey: key ?? '',

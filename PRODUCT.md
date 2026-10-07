@@ -89,6 +89,9 @@ own names, matching the labels on the machines.
   - Job names are staff-only. The public view never shows what a printer is printing, and the
     job name is removed from the public `printer_status` table, not just hidden.
   - Staff on-duty hours are not part of this version.
+- **Decided (2026-10-06):**
+  - Finished, failed and cancelled printers show as plain open. No "check the plate" state.
+  - No title bar; the live status sits in the console band and the theme switch in the footer.
 - **Open decisions:**
   - Whether to include the H2C.
   - No wall display or kiosk is planned. If one is added, it's a new viewing context.
@@ -113,8 +116,8 @@ own names, matching the labels on the machines.
 ## Product Principles
 
 1. **Answer "can I print right now, and where?" in seconds, from a phone.** Everything else is secondary.
-2. **Show what's true, including what isn't known.** Show offline printers, stale data, and
-   finished printers whose plates may not be clear, rather than implying certainty.
+2. **Show what's true, including what isn't known.** Show offline printers and stale data
+   rather than implying certainty.
 3. **Public by default, private where it matters.** Students need no login. Access codes,
    print history and anything that could identify a student stay staff-only.
 4. **Handoff-ready.** Staff who aren't developers must be able to run and update the system

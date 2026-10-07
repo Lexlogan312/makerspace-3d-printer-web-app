@@ -51,11 +51,10 @@ suite('describe', () => {
     expect(v.progress).toBe(60)
   })
 
-  it('treats finished and failed printers as free but needing a plate check', () => {
-    expect(describe(printer('A', { gcode_state: 'FINISH' }), NOW).phase).toBe('check-plate')
-    const cancelled = describe(printer('A', { gcode_state: 'FAILED', print_error: 0x0300400c }), NOW)
-    expect(cancelled.phase).toBe('check-plate')
-    expect(cancelled.cancelled).toBe(true)
+  it('treats finished, failed and cancelled printers as open', () => {
+    expect(describe(printer('A', { gcode_state: 'FINISH' }), NOW).phase).toBe('open')
+    expect(describe(printer('A', { gcode_state: 'FAILED', print_error: 0x0300400c }), NOW).phase).toBe('open')
+    expect(describe(printer('A', { gcode_state: 'FAILED' }), NOW).phase).toBe('open')
   })
 
   it('marks stale or disconnected printers offline', () => {
@@ -92,7 +91,7 @@ suite('board ordering and counts', () => {
 
   it('summarizes availability and the next print to finish', () => {
     const s = summarize(views)
-    expect(s).toMatchObject({ total: 5, available: 2, checkPlate: 1, busy: 2, out: 1 })
+    expect(s).toMatchObject({ total: 5, available: 2, busy: 2, out: 1 })
     expect(s.nextFree?.printer.label).toBe('Amy')
   })
 
