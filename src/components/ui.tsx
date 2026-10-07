@@ -1,0 +1,135 @@
+import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+
+/*
+  Staff-area controls. Corner rule: containers 14px, inner windows 8px, inputs 10px,
+  buttons and chips fully round. One vocabulary everywhere.
+*/
+
+type Variant = 'primary' | 'secondary' | 'quiet' | 'danger'
+
+const VARIANT: Record<Variant, string> = {
+  primary: 'bg-select text-select-ink hover:opacity-90',
+  secondary: 'bg-panel text-ink ring-1 ring-line-strong hover:bg-panel-2',
+  quiet: 'text-ink-2 hover:bg-panel-2 hover:text-ink',
+  // Destructive actions stay outlined until someone means it.
+  danger: 'text-alert ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
+}
+
+export function Button({
+  variant = 'secondary',
+  loading = false,
+  icon,
+  children,
+  className = '',
+  ...rest
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; loading?: boolean; icon?: ReactNode }) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      disabled={rest.disabled || loading}
+      className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT[variant]} ${className}`}
+    >
+      {loading ? <CircleNotchIcon size={16} className="animate-spin" /> : icon}
+      {children}
+    </button>
+  )
+}
+
+export function Field({
+  label,
+  hint,
+  error,
+  children,
+}: {
+  label: string
+  hint?: ReactNode
+  error?: string | null
+  children: (props: { id: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean }) => ReactNode
+}) {
+  const id = useId()
+  const hintId = `${id}-hint`
+  const errorId = `${id}-error`
+  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
+        {label}
+      </label>
+      {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
+      {hint && !error && (
+        <p id={hintId} className="text-[0.8125rem] leading-snug text-ink-3">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={errorId} className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert">
+          <WarningCircleIcon size={16} weight="fill" className="mt-px shrink-0" />
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+const control =
+  'h-11 w-full rounded-[10px] bg-panel-2 px-3 text-[0.9375rem] text-ink ring-1 ring-line-strong placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-alert'
+
+export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  return <input {...props} className={`${control} ${props.className ?? ''}`} />
+}
+
+export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
+  return <select {...props} className={`${control} pr-8 ${props.className ?? ''}`} />
+}
+
+type BannerTone = 'info' | 'warning' | 'error' | 'success'
+
+export function Banner({ tone = 'info', title, children, action }: { tone?: BannerTone; title?: string; children?: ReactNode; action?: ReactNode }) {
+  const Icon = tone === 'success' ? CheckCircleIcon : tone === 'info' ? InfoIcon : WarningCircleIcon
+  const color = tone === 'error' ? 'text-alert' : tone === 'warning' ? 'text-busy' : tone === 'success' ? 'text-open' : 'text-ink-3'
+  return (
+    <div
+      role={tone === 'error' ? 'alert' : 'status'}
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 rounded-[var(--radius-tile)] border border-line bg-panel p-4 shadow-tile sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
+    >
+      <Icon size={22} weight="fill" className={`shrink-0 ${color}`} />
+      <div className="min-w-0 text-sm leading-relaxed text-ink-2">
+        {title && <p className="font-semibold text-ink">{title}</p>}
+        {children}
+      </div>
+      {action && <div className="col-start-2 sm:col-start-auto">{action}</div>}
+    </div>
+  )
+}
+
+/** Centered native dialog for staff forms (focus trap and Escape come from the browser). */
+export function Dialog({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
+  return (
+    <dialog ref={ref} className="panel-dialog" aria-labelledby="dialog-title" onClose={onClose}>
+      <div className="flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto rounded-[18px] bg-panel p-5 shadow-2xl sm:p-6">
+        <h2 id="dialog-title" className="mb-5 text-xl font-semibold tracking-[-0.02em]">
+          {title}
+        </h2>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+
+export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <h1 className="text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">{title}</h1>
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+    </div>
+  )
+}

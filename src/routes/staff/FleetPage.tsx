@@ -1,0 +1,399 @@
+import { EyeIcon, EyeSlashIcon, PencilSimpleIcon, PlusIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react'
+import { useMemo, useState, type FormEvent } from 'react'
+import { Lamp } from '../../components/Lamp'
+import { Swatch } from '../../components/Swatch'
+import { Banner, Button, Dialog, Field, PageTitle, Select, TextInput } from '../../components/ui'
+import { useNow } from '../../data/fleet'
+import { DemoWriteError, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useStaffFleet, useUpdatePrinter } from '../../data/staff'
+import { ago, clock, plural } from '../../lib/format'
+import { describe } from '../../lib/printers'
+import { look, PHASE_FILTER_LABEL } from '../../lib/phase'
+import { explain } from '../../lib/supabase'
+import type { DiscoveredPrinter, MaintenanceStatus, StaffPrinter } from '../../lib/types'
+
+const errorText = (e: unknown) => (e instanceof DemoWriteError ? e.message : explain(e as { message?: string; code?: string }))
+
+/* ---------- Relay health ---------- */
+
+function RelayHealth({ printers, now }: { printers: StaffPrinter[]; now: Date }) {
+  const hb = useHeartbeat()
+  const active = printers.filter((p) => p.maintenance_status !== 'offline_permanent')
+  const connected = active.filter((p) => describe(p, now).phase !== 'offline' && p.maintenance_status === 'operational').length
+  const operational = active.filter((p) => p.maintenance_status === 'operational').length
+  const last = hb.data ? new Date(hb.data.ts) : null
+  const stale = !last || now.getTime() - last.getTime() > 3 * 60_000
+
+  if (hb.isPending) return null
+  if (stale) {
+    return (
+      <Banner tone="error" title={last ? `The relay hasn't reported since ${clock(last, now)}` : "The relay hasn't reported yet"}>
+        The Raspberry Pi in the makerspace may be off, offline, or its service stopped. Student status won't update until
+        it's back. Check that the Pi has power and network, then restart it if needed.
+      </Banner>
+    )
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[var(--radius-tile)] border border-line bg-panel px-4 py-3 text-sm shadow-tile">
+      <span className="flex items-center gap-2 font-medium text-ink">
+        <span className="size-2 rounded-full bg-open live-pulse" aria-hidden="true" />
+        Relay running
+      </span>
+      <span className="text-ink-2">Last report {ago(last!, now)}</span>
+      <span className="text-ink-2">
+        <span className="tabular font-medium text-ink">{connected}</span> of {operational} printers connected
+      </span>
+      {hb.data?.max_push_latency_ms != null && (
+        <span className="text-ink-2">
+          Slowest update this minute <span className="tabular font-medium text-ink">{(hb.data.max_push_latency_ms / 1000).toFixed(1)} s</span>
+        </span>
+      )}
+    </div>
+  )
+}
+
+/* ---------- Add / edit ---------- */
+
+function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: () => void; prefill: DiscoveredPrinter | null }) {
+  const add = useAddPrinter()
+  const [serial, setSerial] = useState('')
+  const [label, setLabel] = useState('')
+  const [code, setCode] = useState('')
+  const [touched, setTouched] = useState(false)
+  const [lastPrefill, setLastPrefill] = useState<DiscoveredPrinter | null>(null)
+
+  // Fill the serial from a discovered printer each time the dialog opens for one.
+  if (open && prefill !== lastPrefill) {
+    setLastPrefill(prefill)
+    setSerial(prefill?.serial ?? '')
+    setLabel('')
+    setCode('')
+    setTouched(false)
+    add.reset()
+  }
+
+  const serialError = touched && !/^[0-9A-Z]{10,20}$/i.test(serial.trim()) ? 'Enter the full serial number (letters and digits, on the back of the printer).' : null
+  const labelError = touched && !label.trim() ? 'Give the printer the name on its label.' : null
+  const codeError = touched && !/^[0-9a-zA-Z]{8}$/.test(code.trim()) ? 'The access code is 8 characters, shown on the printer screen.' : null
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    setTouched(true)
+    if (!/^[0-9A-Z]{10,20}$/i.test(serial.trim()) || !label.trim() || !/^[0-9a-zA-Z]{8}$/.test(code.trim())) return
+    add.mutate({ serial: serial.trim().toUpperCase(), label, access_code: code }, { onSuccess: onClose })
+  }
+
+  return (
+    <Dialog open={open} onClose={onClose} title="Add a printer">
+      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        {prefill && (
+          <p className="rounded-xl bg-panel-2 p-3 text-sm text-ink-2">
+            Found on the printer network: {prefill.model ?? 'printer'} <span className="font-mono text-ink">{prefill.dev_name}</span> at{' '}
+            <span className="font-mono">{prefill.ip}</span>.
+          </p>
+        )}
+        <Field label="Serial number" error={serialError}>
+          {(p) => <TextInput {...p} value={serial} onChange={(e) => setSerial(e.target.value)} autoCapitalize="characters" spellCheck={false} className="font-mono" />}
+        </Field>
+        <Field label="Name" hint="Exactly as on the printer's label. Students see this name." error={labelError}>
+          {(p) => <TextInput {...p} value={label} onChange={(e) => setLabel(e.target.value)} maxLength={60} />}
+        </Field>
+        <Field label="Access code" hint="On the printer: Settings > WLAN. Needed for the relay to connect." error={codeError}>
+          {(p) => <TextInput {...p} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoComplete="off" className="font-mono" />}
+        </Field>
+        {add.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(add.error)}</p>}
+        <p className="text-[0.8125rem] text-ink-3">The relay connects within about 30 seconds and fills in the model, firmware and IP.</p>
+        <div className="mt-1 flex justify-end gap-2">
+          <Button variant="quiet" onClick={onClose}>Cancel</Button>
+          <Button type="submit" variant="primary" loading={add.isPending}>Add printer</Button>
+        </div>
+      </form>
+    </Dialog>
+  )
+}
+
+function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null; onClose: () => void }) {
+  const update = useUpdatePrinter()
+  const del = useDeletePrinter()
+  const [state, setState] = useState<{ for: string | null; label: string; status: MaintenanceStatus; code: string }>({ for: null, label: '', status: 'operational', code: '' })
+  const [showCode, setShowCode] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState('')
+
+  if (printer && state.for !== printer.id) {
+    setState({ for: printer.id, label: printer.label, status: printer.maintenance_status, code: printer.connection?.access_code ?? '' })
+    setShowCode(false)
+    setConfirmDelete('')
+    update.reset()
+    del.reset()
+  }
+
+  const labelError = !state.label.trim() ? 'The name can’t be empty.' : null
+  const codeError = state.code && !/^[0-9a-zA-Z]{8}$/.test(state.code.trim()) ? 'The access code is 8 characters.' : null
+
+  const save = (e: FormEvent) => {
+    e.preventDefault()
+    if (!printer || labelError || codeError) return
+    update.mutate(
+      {
+        id: printer.id,
+        label: state.label,
+        maintenance_status: state.status,
+        access_code: state.code !== (printer.connection?.access_code ?? '') ? state.code : undefined,
+      },
+      { onSuccess: onClose },
+    )
+  }
+
+  return (
+    <Dialog open={Boolean(printer)} onClose={onClose} title={printer ? `Edit ${printer.label}` : 'Edit printer'}>
+      {printer && (
+        <form onSubmit={save} className="flex flex-col gap-4" noValidate>
+          <Field label="Name" hint="Exactly as on the printer's label." error={labelError}>
+            {(p) => <TextInput {...p} value={state.label} onChange={(e) => setState({ ...state, label: e.target.value })} maxLength={60} />}
+          </Field>
+          <Field
+            label="Status"
+            hint={
+              state.status === 'maintenance'
+                ? 'Students see it as out of service. It stays connected.'
+                : state.status === 'offline_permanent'
+                  ? 'Hidden from students and disconnected. Its print history is kept.'
+                  : 'Shown to students with its live status.'
+            }
+          >
+            {(p) => (
+              <Select {...p} value={state.status} onChange={(e) => setState({ ...state, status: e.target.value as MaintenanceStatus })}>
+                <option value="operational">In service</option>
+                <option value="maintenance">Out of service (maintenance)</option>
+                <option value="offline_permanent">Retired</option>
+              </Select>
+            )}
+          </Field>
+          <Field label="Access code" hint="Change this only if the code on the printer screen changed." error={codeError}>
+            {(p) => (
+              <div className="relative">
+                <TextInput
+                  {...p}
+                  type={showCode ? 'text' : 'password'}
+                  value={state.code}
+                  onChange={(e) => setState({ ...state, code: e.target.value })}
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="pr-11 font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowCode(!showCode)}
+                  aria-label={showCode ? 'Hide access code' : 'Show access code'}
+                  className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-3 hover:text-ink"
+                >
+                  {showCode ? <EyeSlashIcon size={18} /> : <EyeIcon size={18} />}
+                </button>
+              </div>
+            )}
+          </Field>
+          {update.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(update.error)}</p>}
+          <div className="flex justify-end gap-2">
+            <Button variant="quiet" onClick={onClose}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={update.isPending}>Save changes</Button>
+          </div>
+
+          {/* Destructive action, set well apart from everything else. */}
+          <div className="mt-8 flex flex-col gap-3 rounded-xl border border-dashed border-alert/50 p-4">
+            <p className="text-sm font-semibold text-ink">Delete this printer</p>
+            <p className="text-[0.8125rem] leading-relaxed text-ink-2">
+              Deleting removes its status and event history for good. Its past print jobs stay in the totals. To take a
+              printer out of use but keep its history, set its status to <strong className="text-ink">Retired</strong> instead.
+            </p>
+            <Field label={`Type “${printer.label}” to confirm`}>
+              {(p) => <TextInput {...p} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} autoComplete="off" />}
+            </Field>
+            {del.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(del.error)}</p>}
+            <Button
+              variant="danger"
+              icon={<TrashIcon size={16} />}
+              disabled={confirmDelete !== printer.label}
+              loading={del.isPending}
+              onClick={() => del.mutate(printer.id, { onSuccess: onClose })}
+              className="w-fit"
+            >
+              Delete printer
+            </Button>
+          </div>
+        </form>
+      )}
+    </Dialog>
+  )
+}
+
+/* ---------- Page ---------- */
+
+function StatusCell({ p, now }: { p: StaffPrinter; now: Date }) {
+  const v = describe(p, now)
+  const l = look(v, now)
+  return (
+    <span className="flex items-center gap-2">
+      <Lamp phase={v.phase} />
+      <span className="min-w-0">
+        <span className="block text-sm font-medium text-ink">{PHASE_FILTER_LABEL[v.phase]}</span>
+        <span className="block truncate text-[0.8125rem] text-ink-3">{l.detail}</span>
+      </span>
+    </span>
+  )
+}
+
+function ConnectionCell({ p }: { p: StaffPrinter }) {
+  if (p.maintenance_status === 'offline_permanent') return <span className="text-sm text-ink-3">Retired</span>
+  const err = p.connection?.last_error
+  return (
+    <span className="min-w-0">
+      {err ? (
+        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert">
+          <WifiSlashIcon size={16} className="mt-px shrink-0" />
+          {err}
+        </span>
+      ) : (
+        <span className="text-sm text-ink">Connected</span>
+      )}
+      <span className="block font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'}</span>
+    </span>
+  )
+}
+
+export default function FleetPage() {
+  const now = useNow(10_000)
+  const fleet = useStaffFleet()
+  const discovered = useDiscovered()
+  const [editing, setEditing] = useState<StaffPrinter | null>(null)
+  const [adding, setAdding] = useState<{ prefill: DiscoveredPrinter | null } | null>(null)
+  const [showRetired, setShowRetired] = useState(false)
+
+  const printers = useMemo(() => fleet.data ?? [], [fleet.data])
+  const visible = useMemo(
+    () => printers.filter((p) => showRetired || p.maintenance_status !== 'offline_permanent'),
+    [printers, showRetired],
+  )
+  const retiredCount = printers.filter((p) => p.maintenance_status === 'offline_permanent').length
+  const problems = printers.filter((p) => p.maintenance_status === 'operational' && p.connection?.last_error).length
+  const recentDiscovered = (discovered.data ?? []).filter((d) => now.getTime() - new Date(d.last_seen).getTime() < 15 * 60_000)
+
+  return (
+    <>
+      <PageTitle title="Printers">
+        <Button variant="primary" icon={<PlusIcon size={16} weight="bold" />} onClick={() => setAdding({ prefill: null })}>
+          Add printer
+        </Button>
+      </PageTitle>
+
+      {fleet.data && <RelayHealth printers={printers} now={now} />}
+
+      {recentDiscovered.map((d) => (
+        <Banner
+          key={d.serial}
+          tone="info"
+          title={`New printer on the network: ${d.dev_name ?? d.serial}`}
+          action={<Button variant="primary" onClick={() => setAdding({ prefill: d })}>Add it</Button>}
+        >
+          {d.model ?? 'Printer'} <span className="font-mono">{d.serial}</span> at <span className="font-mono">{d.ip}</span>, seen {ago(new Date(d.last_seen), now)}.
+        </Banner>
+      ))}
+
+      {fleet.isError && !fleet.data && (
+        <Banner tone="error" title="Couldn't load the printers" action={<Button onClick={() => void fleet.refetch()}>Try again</Button>}>
+          {explain(fleet.error as { message?: string })}
+        </Banner>
+      )}
+
+      {fleet.data && (
+        <section aria-labelledby="fleet-heading" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="fleet-heading" className="text-sm text-ink-2">
+              {plural(printers.length - retiredCount, 'printer')} in use
+              {problems > 0 && <span className="font-medium text-alert">, {plural(problems, 'connection problem')}</span>}
+            </h2>
+            {retiredCount > 0 && (
+              <label className="flex items-center gap-2 text-sm text-ink-2">
+                <input type="checkbox" checked={showRetired} onChange={(e) => setShowRetired(e.target.checked)} className="size-4 accent-[var(--ink)]" />
+                Show {plural(retiredCount, 'retired printer')}
+              </label>
+            )}
+          </div>
+
+          {/* Phones: one card per printer. */}
+          <ul className="flex flex-col gap-2.5 md:hidden">
+            {visible.map((p) => (
+              <li key={p.id} className="flex flex-col gap-3 rounded-[var(--radius-tile)] border border-line bg-panel p-4 shadow-tile">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</p>
+                  <Button variant="quiet" className="-mr-2 -mt-2 px-3" onClick={() => setEditing(p)} icon={<PencilSimpleIcon size={16} />}>
+                    Edit
+                  </Button>
+                </div>
+                <StatusCell p={p} now={now} />
+                <ConnectionCell p={p} />
+                {p.current_job?.job_name && <p className="truncate text-[0.8125rem] text-ink-2">Printing {p.current_job.job_name}</p>}
+              </li>
+            ))}
+          </ul>
+
+          {/* Tablet and up: a table. */}
+          <div className="hidden overflow-x-auto rounded-[var(--radius-tile)] border border-line bg-panel shadow-tile md:block">
+            <table className="w-full min-w-[880px] text-left">
+              <thead className="border-b border-line bg-panel-2 text-xs font-medium text-ink-3">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-medium">Name</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Status</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Connection</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Current job</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Filament</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Firmware</th>
+                  <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {visible.map((p) => (
+                  <tr key={p.id} className={p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}>
+                    <th scope="row" className="max-w-[16rem] px-4 py-3 align-top">
+                      <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{p.label}</span>
+                      <span className="block font-mono text-xs font-normal text-ink-3">{p.serial}</span>
+                    </th>
+                    <td className="max-w-[16rem] px-4 py-3 align-top"><StatusCell p={p} now={now} /></td>
+                    <td className="max-w-[18rem] px-4 py-3 align-top"><ConnectionCell p={p} /></td>
+                    <td className="max-w-[14rem] px-4 py-3 align-top text-sm">
+                      {p.current_job?.job_name ? (
+                        <>
+                          <span className="block truncate text-ink" title={p.current_job.job_name}>{p.current_job.job_name}</span>
+                          <span className="block text-xs text-ink-3">started {ago(new Date(p.current_job.started_at), now)}</span>
+                        </>
+                      ) : (
+                        <span className="text-ink-3">None</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 align-top text-sm">
+                      <span className="flex items-center gap-2 whitespace-nowrap text-ink-2">
+                        <Swatch hex={p.filament_color} />
+                        {[p.filament_color_name, p.filament_type].filter(Boolean).join(' ') || 'Unknown'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 align-top font-mono text-xs text-ink-2">{p.firmware_version ?? 'Unknown'}</td>
+                    <td className="px-2 py-2 text-right align-top">
+                      <Button variant="quiet" className="px-3" onClick={() => setEditing(p)} icon={<PencilSimpleIcon size={16} />}>
+                        Edit<span className="sr-only"> {p.label}</span>
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {fleet.isPending && (
+        <div className="h-64 animate-pulse rounded-[var(--radius-tile)] border border-line bg-panel" aria-hidden="true" />
+      )}
+
+      <AddPrinterDialog open={adding !== null} prefill={adding?.prefill ?? null} onClose={() => setAdding(null)} />
+      <EditPrinterDialog printer={editing} onClose={() => setEditing(null)} />
+    </>
+  )
+}

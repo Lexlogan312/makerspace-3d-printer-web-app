@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Makerspace Printers · Ohio Northern University</title>
+    <meta name="description" content="See which 3D printers in the ONU Makerspace are open, when prints finish, and what filament is loaded, live." />
+    <meta name="theme-color" content="#e9ebe6" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Printers" />
+    <meta property="og:title" content="Makerspace Printers" />
+    <meta property="og:description" content="Which ONU Makerspace 3D printers are open right now." />
+    <meta property="og:image" content="/og.png" />
+    <!-- Apply the saved theme before first paint, so dark mode never flashes light. -->
+    <script>
+      ;(function () {
+        try {
+          var c = localStorage.getItem('theme')
+          var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#15181b')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>This page needs JavaScript to show live printer status.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
