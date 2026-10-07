@@ -57,7 +57,7 @@ export interface ChartCardProps {
 export function ChartCard({ title, subtitle, figure, legend, table, children, className = '', dimmed = false }: ChartCardProps) {
   const [asTable, setAsTable] = useState(false)
   return (
-    <section className={`flex min-w-0 flex-col gap-4 rounded-[var(--radius-tile)] border border-line bg-panel p-4 shadow-tile sm:p-5 ${className}`}>
+    <section className={`flex min-w-0 flex-col gap-4 glass rounded-[var(--radius-tile)] p-4 sm:p-5 ${className}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-[0.9375rem] font-semibold text-ink">{title}</h2>
@@ -124,7 +124,7 @@ function Tooltip({ x, y, width, children }: { x: number; y: number; width: numbe
   return (
     <div
       role="status"
-      className="pointer-events-none absolute z-10 w-40 rounded-lg bg-console px-3 py-2 text-[0.8125rem] text-console-ink shadow-lg"
+      className="pointer-events-none absolute z-10 w-40 glass glass-strong glass-blur rounded-xl px-3 py-2 text-[0.8125rem] text-ink"
       style={{ left, top: Math.max(0, y - 8), transform: 'translateY(-100%)' }}
     >
       {children}
@@ -242,10 +242,10 @@ export function Columns({
       )}
       {hover != null && data[hover] && (
         <Tooltip x={padL + slot * hover + slot / 2} y={y(totals[hover])} width={width}>
-          <p className="mb-1 text-console-ink-2">{xLabel(data[hover].x)}</p>
+          <p className="mb-1 text-ink-2">{xLabel(data[hover].x)}</p>
           {series.map((s) => (
             <p key={s.key} className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-1.5 text-console-ink-2">
+              <span className="flex items-center gap-1.5 text-ink-2">
                 <span className="h-0.5 w-3 rounded-full" style={{ background: s.color }} />
                 {s.label}
               </span>

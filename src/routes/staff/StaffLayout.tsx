@@ -49,8 +49,8 @@ export default function StaffLayout() {
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <ConsoleTop>
-        <nav aria-label="Staff" className="mx-auto flex w-full max-w-[1400px] items-center gap-2 px-4 pb-3 sm:gap-3 sm:px-6 sm:pb-5">
-          <ul className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-[18px] bg-white/[0.05] p-1 ring-1 ring-inset ring-white/[0.07] sm:inline-flex sm:flex-none sm:rounded-full">
+        <nav aria-label="Staff" className="flex items-center gap-2 p-2 sm:gap-3 sm:p-2.5">
+          <ul className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-[18px] bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:inline-flex sm:flex-none sm:rounded-full">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <li key={to} className="min-w-0">
                 <NavLink
@@ -59,8 +59,8 @@ export default function StaffLayout() {
                   className={({ isActive }) =>
                     `flex h-14 flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 text-xs font-medium transition-colors sm:h-10 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:text-sm ${
                       isActive
-                        ? 'bg-white/[0.14] text-console-ink ring-1 ring-inset ring-white/10'
-                        : 'text-console-ink-2 hover:text-console-ink'
+                        ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair'
+                        : 'text-ink-2 hover:text-ink'
                     }`
                   }
                 >
@@ -75,7 +75,7 @@ export default function StaffLayout() {
             ))}
           </ul>
           <div className="flex shrink-0 items-center sm:ml-auto sm:gap-1">
-            <span className="hidden max-w-[22ch] truncate px-2 text-sm text-console-ink-2 lg:inline">{staff.email}</span>
+            <span className="hidden max-w-[22ch] truncate px-2 text-sm text-ink-2 lg:inline">{staff.email}</span>
             <ThemeButton />
             <Button variant="glass" onClick={() => void doSignOut()} icon={<SignOutIcon size={18} />} className="w-10 px-0! sm:w-auto sm:px-3!" aria-label="Sign out">
               <span className="hidden sm:inline">Sign out</span>
@@ -90,7 +90,7 @@ export default function StaffLayout() {
           </span>
         </p>
       )}
-      <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
+      <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-3 py-6 sm:px-6">
         <Outlet />
       </main>
     </div>

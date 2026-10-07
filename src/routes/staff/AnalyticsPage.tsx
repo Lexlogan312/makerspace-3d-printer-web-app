@@ -98,7 +98,7 @@ export default function AnalyticsPage() {
     <>
       {/* One filter row, above everything it scopes. */}
       <PageTitle title="Analytics">
-        <div role="radiogroup" aria-label="Date range" className="on-glass grid grid-cols-3 rounded-full bg-console p-1 shadow-tile ring-1 ring-inset ring-white/[0.06]">
+        <div role="radiogroup" aria-label="Date range" className="glass grid grid-cols-3 rounded-full p-1">
           {RANGES.map((r) => (
             <button
               key={r.days}
@@ -107,7 +107,7 @@ export default function AnalyticsPage() {
               aria-checked={range === r.days}
               onClick={() => setRange(r.days)}
               className={`h-9 rounded-full px-4 text-sm font-medium transition-colors ${
-                range === r.days ? 'bg-white/[0.14] text-console-ink ring-1 ring-inset ring-white/10' : 'text-console-ink-2 hover:text-console-ink'
+                range === r.days ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair' : 'text-ink-2 hover:text-ink'
               }`}
             >
               {r.label}
@@ -120,7 +120,7 @@ export default function AnalyticsPage() {
       {q.isError && !q.data && (
         <Banner tone="error" title="Couldn't load analytics">{explain(q.error as { message?: string })}</Banner>
       )}
-      {q.isPending && <div className="h-96 animate-pulse rounded-[var(--radius-tile)] border border-line bg-panel" aria-hidden="true" />}
+      {q.isPending && <div className="h-96 glass animate-pulse rounded-[var(--radius-tile)]" aria-hidden="true" />}
 
       {d && q.data && (
         <div className={`flex flex-col gap-4 transition-opacity ${dimmed ? 'opacity-60' : ''}`}>

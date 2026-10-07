@@ -1,80 +1,79 @@
 ---
 name: Makerspace Printers
-description: Live 3D-printer availability for the ONU makerspace, read like a laundry-room board.
+description: Live 3D-printer availability for the ONU makerspace, read like a laundry-room board behind frosted glass.
 colors:
-  led: "#ff8a1e"
-  led-green: "#3ee088"
-  led-red: "#ff5c5c"
-  led-ghost: "rgb(255 255 255 / 0.055)"
-  window: "#0b0d0f"
-  glass: "#171b1f"
-  glass-2: "#232930"
-  console: "#1d2227"
-  console-2: "#2b3137"
-  console-ink: "#f1f3ef"
-  console-ink-2: "#a9b1b8"
-  open: "#17824f"
-  busy: "#d9711a"
-  alert: "#c23434"
-  idle: "#868c92"
-  ground: "#dfe3de"
-  panel: "#f8f9f6"
-  panel-2: "#eef0eb"
-  ink: "#1a1e22"
-  ink-2: "#474e55"
-  ink-3: "#596066"
-  line: "#d0d4ce"
-  line-strong: "#b2b7b0"
-  select: "#1a1e22"
-  select-ink: "#f8f9f6"
-  series-amber: "#d9711a"
+  led: "#cf5f08"
+  led-green: "#0b8a4f"
+  led-red: "#cc3030"
+  led-ghost: "rgb(20 30 38 / 0.065)"
+  led-dim: "rgb(20 30 38 / 0.3)"
+  window: "rgb(20 30 38 / 0.055)"
+  open: "#10a35d"
+  busy: "#e8720f"
+  alert: "#d43c3c"
+  idle: "#8a9198"
+  aurora-1: "rgb(62 224 136 / 0.32)"
+  aurora-2: "rgb(255 138 30 / 0.26)"
+  aurora-3: "rgb(90 165 255 / 0.26)"
+  ground: "#eef1f0"
+  panel: "rgb(255 255 255 / 0.6)"
+  panel-strong: "rgb(255 255 255 / 0.78)"
+  panel-solid: "#f8faf9"
+  panel-2: "rgb(20 30 38 / 0.045)"
+  glass-edge: "rgb(255 255 255 / 0.85)"
+  tint-1: "rgb(20 30 38 / 0.05)"
+  tint-2: "rgb(20 30 38 / 0.09)"
+  raise: "#ffffff"
+  hair: "rgb(20 30 38 / 0.08)"
+  ink: "#161b20"
+  ink-2: "#434b53"
+  ink-3: "#586068"
+  line: "rgb(20 30 38 / 0.1)"
+  line-strong: "rgb(20 30 38 / 0.2)"
+  select: "#161b20"
+  select-ink: "#f8faf9"
+  series-amber: "#e2700f"
   series-1: "#2a78d6"
   series-fail: "#d03b3b"
   series-cancel: "#9a6bd0"
-  grid: "#e3e5df"
-  axis: "#b2b7b0"
+  grid: "rgb(20 30 38 / 0.07)"
+  axis: "rgb(20 30 38 / 0.22)"
 typography:
   counter:
     fontFamily: "DSEG7, Geist Mono Variable, monospace"
-    fontSize: "3.4rem"
+    fontSize: "4.75rem"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.02em"
   readout-time:
     fontFamily: "DSEG7, Geist Mono Variable, monospace"
-    fontSize: "2.15rem"
+    fontSize: "min(2.6rem, 27.5cqw)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.02em"
   readout-word:
     fontFamily: "DSEG14, Geist Mono Variable, monospace"
-    fontSize: "2.15rem"
+    fontSize: "min(2.6rem, 27.5cqw)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.04em"
   display:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "2.5rem"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   headline:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.75rem"
     fontWeight: 600
-    lineHeight: 1.25
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
-  figure:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 600
-    lineHeight: 1
     letterSpacing: "-0.02em"
   plate:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
@@ -86,332 +85,333 @@ typography:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.43
+    lineHeight: 1.5
   detail:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.375
-  numeral:
-    fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    fontFeature: "tnum"
   label:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 500
-    lineHeight: 1.33
-  identifier:
-    fontFamily: "Geist Mono Variable, ui-monospace, SFMono-Regular, Menlo, monospace"
-    fontSize: "0.75rem"
+    lineHeight: 1.25
+  mono:
+    fontFamily: "Geist Mono Variable, ui-monospace, Menlo, monospace"
+    fontSize: "0.8125rem"
     fontWeight: 400
 rounded:
   segment: "1px"
   plate: "8px"
-  window: "10px"
-  notice: "14px"
-  window-lg: "16px"
-  tile: "18px"
-  band: "28px"
+  input: "10px"
+  window: "12px"
+  row: "14px"
+  hero-window: "16px"
+  list: "20px"
+  tile: "22px"
+  dialog: "24px"
+  filter-bar: "26px"
+  console: "28px"
   full: "9999px"
 spacing:
-  tile-pad: "12px"
-  tile-gap: "12px"
-  stack: "16px"
-  gutter: "16px"
-  sheet-pad: "20px"
-  max-width: "1400px"
+  hair: "2px"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "20px"
+  2xl: "24px"
+  3xl: "28px"
+  page-max: "1400px"
 components:
   printer-tile:
     backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
     rounded: "{rounded.tile}"
-  control-panel:
-    backgroundColor: "{colors.glass}"
-    textColor: "{colors.console-ink}"
-    padding: "{spacing.tile-pad}"
-  name-row:
-    height: "48px"
-  name-plate-glass:
-    textColor: "{colors.console-ink}"
-    typography: "{typography.plate}"
-    rounded: "{rounded.plate}"
-    padding: "4px 8px"
-  name-plate-enamel:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    typography: "{typography.plate}"
-    rounded: "{rounded.plate}"
-    padding: "4px 8px"
-  readout-window:
+    padding: "12px"
+  display-window:
     backgroundColor: "{colors.window}"
-    textColor: "{colors.led}"
-    typography: "{typography.readout-time}"
     rounded: "{rounded.window}"
     padding: "12px 10px 10px"
-  console-band:
-    backgroundColor: "{colors.console}"
-    textColor: "{colors.console-ink}"
-    rounded: "{rounded.band}"
-  counter-window:
-    backgroundColor: "{colors.window}"
-    textColor: "{colors.led-green}"
-    typography: "{typography.counter}"
-    rounded: "{rounded.window-lg}"
-    padding: "12px 14px"
-  console-switch:
-    backgroundColor: "{colors.console}"
-    textColor: "{colors.console-ink-2}"
-    rounded: "{rounded.full}"
+  name-plate:
+    backgroundColor: "{colors.tint-2}"
+    textColor: "{colors.ink}"
+    typography: "{typography.plate}"
+    rounded: "{rounded.plate}"
+    padding: "4px 8px"
     height: "48px"
+  console-top:
+    backgroundColor: "{colors.panel-strong}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.console}"
+    padding: "28px"
+  filter-bar:
+    backgroundColor: "{colors.panel-strong}"
+    rounded: "{rounded.filter-bar}"
+    padding: "8px"
+  segmented-switch:
+    backgroundColor: "{colors.tint-1}"
+    rounded: "{rounded.full}"
     padding: "4px"
+  segmented-switch-selected:
+    backgroundColor: "{colors.raise}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  colour-chip:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  colour-chip-selected:
+    backgroundColor: "{colors.raise}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
   button-primary:
     backgroundColor: "{colors.select}"
     textColor: "{colors.select-ink}"
+    typography: "{typography.body}"
     rounded: "{rounded.full}"
-    height: "40px"
     padding: "0 16px"
+    height: "40px"
   button-secondary:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
     rounded: "{rounded.full}"
-    height: "40px"
     padding: "0 16px"
+    height: "40px"
+  button-secondary-hover:
+    backgroundColor: "{colors.raise}"
   button-quiet:
     textColor: "{colors.ink-2}"
     rounded: "{rounded.full}"
-    height: "40px"
     padding: "0 16px"
-  button-glass:
-    textColor: "{colors.console-ink-2}"
-    rounded: "{rounded.full}"
     height: "40px"
-    padding: "0 12px"
+  button-quiet-hover:
+    backgroundColor: "{colors.tint-2}"
+    textColor: "{colors.ink}"
   button-danger:
     textColor: "{colors.alert}"
     rounded: "{rounded.full}"
-    height: "40px"
     padding: "0 16px"
+    height: "40px"
   button-danger-hover:
     backgroundColor: "{colors.alert}"
-    textColor: "#ffffff"
-  chip:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.full}"
-    height: "40px"
-    padding: "0 14px 0 6px"
-  chip-selected:
-    backgroundColor: "{colors.console}"
-    textColor: "{colors.console-ink}"
-    rounded: "{rounded.full}"
-    height: "40px"
-    padding: "0 8px 0 6px"
-  input:
+    textColor: "{colors.raise}"
+  text-input:
     backgroundColor: "{colors.panel-2}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.window}"
-    height: "44px"
+    rounded: "{rounded.input}"
     padding: "0 12px"
+    height: "44px"
   sheet:
-    backgroundColor: "{colors.panel}"
-    rounded: "{rounded.band}"
-    padding: "{spacing.sheet-pad}"
+    backgroundColor: "{colors.panel-strong}"
+    rounded: "{rounded.console}"
+    width: "440px"
+  dialog:
+    backgroundColor: "{colors.panel-strong}"
+    rounded: "{rounded.dialog}"
+    padding: "24px"
+    width: "520px"
   chart-card:
     backgroundColor: "{colors.panel}"
     rounded: "{rounded.tile}"
-    padding: "16px"
-  tooltip:
-    backgroundColor: "{colors.console}"
-    textColor: "{colors.console-ink}"
-    rounded: "{rounded.plate}"
-    padding: "8px 12px"
+    padding: "20px"
 ---
 
 # Design System: Makerspace Printers
 
 ## Overview
 
-**Creative North Star: "The Laundry Room Board"**
+**Creative North Star: "The Laundry Room Behind Frosted Glass"**
 
-Every printer is a named appliance on a wall of identical machines. Each machine is an enamel body under a dark glass control panel. The panel holds the machine's name plate, its lamp and a recessed display window, and the lit LED readout throws a little of its own colour onto the glass around it. Students already ask a washer one question, "how many minutes left?", and the board answers it the same way. A full-bleed dark console band at the top of every page is the room's "machines available" sign. On the board it holds the open count in the largest LED on screen, a row of fleet lights (one per machine), and the next print to finish. In the staff area the same band holds the tabs. The floor is a cool steel grey in daylight and near-black at night. The glass and the windows stay dark in both themes.
+The makerspace is read like a dorm laundry room: every printer is a named machine with one big display, and the question a student asks of a washer ("is it free, and when is it done?") is the question each tile answers first. The machines now sit behind frosted glass. Every surface is a translucent pane with a lit edge, floating over a fixed, soft field of the machines' own light: green, amber and daylight blue.
 
-The world contributes four things only: type, palette, density, and one signature move, which is the lit display window on dark glass. Layout, navigation and controls stay standard web controls: segmented radio groups, chips, a select, native dialogs, tabs, tables. The appliance never becomes a costume. Nothing has a bezel, the knobs are not imitated, and the staff area keeps its plain forms and tables. Density is high but calm. Twenty machines fit on one desktop viewport because every tile has the same anatomy at the same scale.
+Each pane carries a recessed display window. By day the window is a reflective LCD, deep amber and deep green digits on a pale recess; at night it is a glowing LED on a near-black recess. Light and dark are true opposites: the day theme is pale glass on a pale ground with nothing dark left in it, the night theme is smoked glass on near-black. Only the readout's character changes between them (reflective versus emissive); the state language does not.
 
-Light in this world only ever comes from a lit LED. Green means open and amber means time and busy, in the lamp, the window, the fleet lights and the charts. Red means attention. Steel grey means unavailable. Colour always has a second carrier: lamp form, line form, and words.
+Density is high and even: twenty machines on one board, all the same anatomy at the same scale, so the board is scanned rather than read. Motion is sparse and meaningful: a one-time power-on flicker, a breathing lead segment while a print runs, a live dot that pulses only while connected.
 
 **Key Characteristics:**
-- Identical machine tiles: a dark glass control panel (name plate, lamp, lit window with progress segments) over an enamel body (one detail line, the loaded filament).
-- Recessed display windows with seven-segment (time) or fourteen-segment (word) LED digits over their own unlit segments. Their colour spills onto the window and the glass.
-- A full-bleed console band with rounded lower corners at the top of every page.
-- Enamel on a cool steel-grey floor, in full light and dark themes driven by `data-theme`.
-- State is carried by lamp form, line form and text as well as colour.
-- Standard controls, fully round. Board selections are console-dark and wear their lamps.
-- Motion with meaning: a one-time power-on flicker, a breathing lead segment while printing, a live-dot pulse.
+- Frosted glass panes (translucent fill, inset lit edge, soft shadow) over a fixed aurora of green, amber and blue light.
+- One recessed display window per machine, with DSEG digits over their own unlit ghost segments.
+- Green means open, amber means time and busy, everywhere.
+- The readout's colour spills across its own pane from the lamp corner.
+- Light and dark are true opposites; the only solid accent in either is the ink-filled primary button.
+- Geist for everything outside the windows; DSEG only inside them.
 
 ## Colors
 
-An appliance palette: enamel bodies, dark glass and steel console, a near-black display window, and two LED hues that carry the whole state story.
+Two LED hues carry all state; everything else is glass, ink and soft light.
 
 ### Primary
-- **Readout Amber** (#ff8a1e): the LED colour for time and busy. It sets minutes-left digits, progress segments, the next-to-finish window, busy fleet lights, the staff tab's active icon, the stale-data ring, the just-changed tile ring, the caret and selection tint, and the glow it spills. This is ONU orange used as an appliance LED. In dark mode it lifts slightly (#ff9233).
-- **Readout Green** (#3ee088): the LED colour for open. It sets the "OPEN" word, the fleet counter when any machine is free, open fleet lights, and the band's faint green wash. In dark mode it is #45e690.
+- **Readout Amber** (led): Time and busy. Running prints' digits, progress segments, the "Next to finish" readouts, the active staff tab icon, caret and text selection. Day value is the reflective LCD amber, legible on a pale window; at night it becomes a bright glowing orange.
+- **Readout Green** (led-green): Open. The OPEN word, the available-count counter, and the hero's spill.
 
 ### Secondary
-- **Lamp Green** (#17824f), **Lamp Amber** (#d9711a), **Lamp Red** (#c23434), **Lamp Steel** (#868c92): the lamp and status colours on enamel (the detail sheet, staff tables, banners). They are deeper than the LED hues so they hold contrast on light panels. Lamp Red doubles as alert text and the error-tile outline.
-- **LED Red** (#ff5c5c): the window colour for the "ERR" word, and an error lamp on glass.
+- **Lamp Green** (open), **Lamp Amber** (busy), **Lamp Red** (alert), **Lamp Grey** (idle): The status lamps, fleet lights and live dot. Brighter than the readout hues because they are small solid dots, not text. The same colours serve both themes in role; the night theme lifts them to the LED values.
+- **Readout Red** (led-red): The ERR word and error progress.
 
 ### Tertiary (charts)
-- **Series Amber** (#d9711a): every single-series bar chart and the busiest-times heatmap use the readout amber. The heatmap ramp (`--heat-0` to `--heat-7`) runs from enamel grey to burnt amber in light mode and from graphite to pale amber in dark mode.
-- **Steel series** (Ink 3, below): downtime, offline hours and reliability bars, because unavailable means steel throughout the world.
-- **Outcome set**, Finished Blue (#2a78d6), Failed Red (#d03b3b), Cancelled Violet (#9a6bd0): this is the one documented exception to the in-world palette. No in-world three-hue set passed the colourblind validator, so finished, failed and cancelled stay blue, red and violet, and that set is used only for print outcomes.
-- **Grid** (#e3e5df) and **Axis** (#b2b7b0): hairline chart rules.
+- **Series Amber** (series-amber): Every single-series chart (utilisation, filament used, per-printer bars) and the heatmap ramp, which runs from a pale apricot to a burnt umber by day and inverts (dark to bright) at night.
+- **Outcome Blue / Red / Violet** (series-1, series-fail, series-cancel): Finished, failed and cancelled, and nothing else. Validated as a colourblind-safe set.
+- **Downtime** uses Ink 3, so a machine's absence reads as grey, not as a hue.
 
 ### Neutral
-- **Steel Floor** (#dfe3de): the page ground, a cool steel grey rather than paper white. At night it is #0e1012.
-- **Enamel** (#f8f9f6): tile bodies, cards, chips, sheets and dialogs.
-- **Recessed Enamel** (#eef0eb): table headers, inputs, info notes and skeleton bars.
-- **Glass** (#171b1f) over **Glass Top** (#232930): a machine's control panel, as a top-to-bottom gradient.
-- **Steel Console** (#1d2227) and **Console Raised** (#2b3137): the console band (gradient from raised to console), the status and range switches, the selected colour chip, and chart tooltips. Console Ink (#f1f3ef) and Console Ink 2 (#a9b1b8) set the text on console and glass.
-- **Display Window** (#0b0d0f): readout windows only. Its unlit segments are white at 5.5% (`led-ghost`).
-- **Ink** (#1a1e22), **Ink 2** (#474e55), **Ink 3** (#596066): primary text, secondary text (tile detail lines, chip labels), and tertiary text (captions, axis labels, counts, list labels). Ink 3 was darkened so it keeps 4.9:1 on the steel floor.
-- **Line** (#d0d4ce) and **Line Strong** (#b2b7b0): hairline borders, and the stronger rule for control rings and dashed out-of-service outlines.
-- **Select** (#1a1e22 on #f8f9f6): the ink fill for the primary button. It inverts in dark mode.
+- **Daylight Ground** (ground): The page under the aurora.
+- **Frosted Pane** (panel) and **Strong Pane** (panel-strong): Glass fills. Strong is for panes over moving content (console top, sticky filter bar, sheet, dialogs, tooltips).
+- **Solid Pane** (panel-solid): The fallback fill when transparency is reduced.
+- **Lit Edge** (glass-edge): The 1px inset highlight that makes a pane read as glass.
+- **Tint 1 / Tint 2** (tint-1, tint-2): Recessed fields on glass: the switch track, the "Next to finish" list, name plates, hovers.
+- **Raise** (raise): The lifted, selected segment of a switch or chip.
+- **Hairline** (hair): Dividers inside a pane, such as the line between a tile's control area and its body.
+- **Ink / Ink 2 / Ink 3** (ink, ink-2, ink-3): Primary text, secondary text, captions and axes.
+- **Recess** (panel-2): Inputs and table headers.
+
+At night the neutrals flip: the ground is near-black (#090b0e), panes are smoked (rgb(30 35 42 / 0.5)), the solid fallback is #171b20, ink becomes #eceeea, the window darkens to rgb(0 0 0 / 0.42), and tints and hairlines become white at low alpha. The full night set is in the sidecar's `themes.dark`.
 
 ### Named Rules
-**The Two LEDs Rule.** Green means open and amber means time or busy, everywhere the world shows state: lamp, window, fleet lights, progress segments and charts. Don't use either hue for decoration or for any other meaning.
+**The Two LEDs Rule.** Green means open and amber means time or busy, in lamps, windows, fleet lights, progress segments and charts. Neither hue is used for decoration or another meaning.
 
-**The Second Carrier Rule.** No state is shown by colour alone. Lamp form (solid for a steady state, ring for paused, struck through for offline or out of service), line form (a dashed outline for out of service, a solid alert outline for error) and a text line always accompany the hue. Fleet lights repeat the form (solid, hollow, dark) and stay `aria-hidden` because the counts beside them say the same in words.
+**The True Opposites Rule.** Light and dark are inversions, not a light page with dark islands. In light mode nothing is dark except text and the primary button: windows are pale recesses, panes are white glass, the counter sits in a pale window. In dark mode nothing is pale except text.
 
-**The On-Glass Rule.** Anything set on dark glass or the console band sits inside the `on-glass` scope. There the lamp colours remap to the LED hues, the unavailable lamp lightens, and the focus ring turns light. The same Lamp works on enamel and on glass, and focus stays visible on both.
+**The Second Carrier Rule.** No state is shown by colour alone. Lamp form (solid for a steady state, a ring for paused, struck through for offline or out of service), tile outline (dashed for out of service, solid alert for error) and a text line always accompany the hue. Fleet lights repeat the form (solid, hollow, faint) and stay hidden from assistive tech because the count sentence says the same.
 
-**The One Exception Rule.** The blue, red and violet outcome set exists only because it is colourblind-safe for three categories. It never spreads to other charts or to the UI.
+**The Same Lamps Rule.** A lamp is the same colour on every surface in a theme. There is no per-surface remapping.
+
+**The One Exception Rule.** The blue, red and violet outcome set exists only because it is colourblind-safe for three categories. It never spreads to other charts or the UI.
 
 ## Typography
 
-**Display Font:** DSEG7 Classic Bold for digits and DSEG14 Classic Bold for words (fallback Geist Mono). These are used only inside the dark readout windows.
-**Body Font:** Geist Variable (with ui-sans-serif, system-ui)
-**Label/Mono Font:** Geist Mono Variable (with ui-monospace, Menlo)
+**Display Font:** Geist Variable (with ui-sans-serif, system-ui)
+**Label/Mono Font:** Geist Mono Variable, for machine identifiers (serials, IPs, codes) in the staff area
+**Readout Faces:** DSEG7 Classic Bold for times and counts, DSEG14 Classic Bold for words (OPEN, OFF, OUT, ERR)
 
-**Character:** Geist is the plain voice of the labels and sentences. The LED faces are the appliance speaking. The two never trade places.
+**Character:** A quiet, tight-tracked grotesque for everything people read, and real segment faces for everything a machine displays. The two never cross.
 
 ### Hierarchy
-- **Counter** (DSEG7 700, 3.4rem rising to 4.75rem from 640px, line-height 1): the open count in the console band. It is the largest thing on the screen.
-- **Readout** (DSEG7 and DSEG14 700, one size for times and words): the tile window. The size follows the window's width, min(2.6rem, 27.5cqw), because the widest reading (OPEN, or a 10-hour time like 12:30) is 3.6em; every tile in a row reads at the same height. In the detail sheet both faces run at 3.5rem.
-- **Display** (Geist 600, 1.75rem rising to 2.5rem, line-height 1.05, -0.03em): the console's "printers open".
-- **Headline** (Geist 600, 1.5rem rising to 1.75rem, -0.02em): staff page titles.
-- **Title** (Geist 600, 1.25rem, -0.02em): sheet and dialog headings. Chart card titles step down to 0.9375rem at 600. The site name in the band is 1rem at 600 (-0.015em).
-- **Figure** (Geist 600, 1.75rem, line-height 1, -0.02em): the one summary number in a chart card header.
-- **Plate** (Geist 600, 0.9375rem, -0.01em): printer names on their name plate. It clamps to two lines and wraps anywhere.
-- **Body** (Geist 400, 0.875rem): most UI text. Sheet prose runs at 0.9375rem with relaxed leading. Empty and error states cap at 60ch.
-- **Detail** (Geist 400, 0.8125rem, snug): tile detail lines, hints, chart subtitles, table cells and legends. The tile's filament line is the same size at 500 in Ink.
-- **Label** (Geist 500, 0.75rem): counts inside switches and chips, stacked mobile tab labels, and the live badge.
-- **Numeral** (Geist with tabular figures): counts, percentages, temperatures, layers and chart ticks, so columns of numbers don't shift.
-- **Identifier** (Geist Mono, 0.75rem): serials, IP addresses, access codes, firmware versions, error codes and URLs.
+- **Counter** (DSEG7 700, 3.4rem on phones, 4.75rem from sm): The available count in the hero window.
+- **Readout** (DSEG7 or DSEG14 700, min(2.6rem, 27.5cqw)): Every tile window, for OPEN and times alike, sized to its container so the widest reading fits. The sheet's readout is 3.5rem; the "Next to finish" readouts are 1.3rem.
+- **Display** (600, 1.75rem on phones, 2.5rem from sm, line-height 1.05, -0.03em): "printers open" beside the counter.
+- **Headline** (600, 1.5rem to 1.75rem, -0.02em): Staff page titles.
+- **Title** (600, 1.25rem, -0.02em): Sheet and dialog titles; chart cards use 0.9375rem semibold.
+- **Plate** (600, 0.9375rem, -0.01em): Printer names on their plate, up to two lines.
+- **Body** (400, 0.875rem): Controls, list rows, sheet rows. Prose caps at 60ch.
+- **Detail** (400, 0.8125rem): The tile's detail line, filament line, hints and chart captions.
+- **Label** (500, 0.75rem): Counts on switches, the live badge, progress percentages, tabular.
 
 ### Named Rules
-**The Window-Only Rule.** DSEG faces appear only inside a Display Window over their own unlit "8" or "~" ghost segments. They never appear on enamel or bare glass, never set a printer's name, and never appear in staff tables.
+**The Window-Only Rule.** DSEG faces appear only inside a display window, over their own unlit "8" or "~" ghost segments, with accessible text supplied separately. They never set a printer's name or appear on bare glass or in tables.
 
-**The Sentence-Case Rule.** All labels are sentence case at normal tracking. The only all-caps text is an LED word ("OPEN", "BUSY", "OFF", "OUT", "ERR") inside a window.
+**The Sentence-Case Rule.** Labels are sentence case at normal tracking. The only all-caps text is an LED word inside a window.
+
+**The Tabular Rule.** Counts, percentages and measurements use tabular Geist numerals.
 
 ## Layout
 
-The page is a single centred column, 1400px max, with 16px gutters on phones and 24px from 640px. The console band runs full-bleed across the top of every page with its own 1400px inner column. Its header is 64px tall (72px from 640px), with the name on the left and controls on the right. On the board the band continues with the demo notice, then the counter, the fleet-light row and the next-to-finish module. On phones these stack; from 768px the module moves to the right of the counter.
+Everything sits in a centred column up to 1400px wide, inset 12px on phones and 24px from sm.
 
-Below the band, the board's filter bar sticks to the top of the viewport as the board scrolls. It is the steel floor at 85% opacity with a 16px backdrop blur, so a phone never has to scroll back up. It has two rows: the status switch (with the sort select at the right from 768px; phones always sort open-first), then the colour chips on one full-width line that scrolls sideways and fades out at the right edge. Chips never wrap.
+- **Top of page:** a floating frosted panel inset from the page edge (12px on phones, 24px from sm, respecting the safe area), with no title bar. The page's own content starts at the top: the availability hero on the board, the tab bar in the staff area.
+- **Board hero:** the counter window, "printers open" and its breakdown; below them the fleet lights (one per machine, in board order) ending in the live badge; to the right from md (stacked on phones) a "Next to finish" list of up to three running prints, two on phones. Every row in that list is a button that opens that printer.
+- **Filters:** a sticky floating bar (8px from the top) holding a three-way segmented switch (Open, Printing, All, each with its count), the sort select from md, and the filament colour chips on one sideways-scrolling row that fades out at its right edge.
+- **Board grid:** 2 columns on phones, 3 from sm, 4 from lg, 5 from xl; 12px gaps on phones, 16px from sm.
+- **Tile anatomy:** a control area (name row, then the window) over a body (detail line, then filament and progress %). The name row is fixed at 48px, exactly two plate lines, so windows align across a row.
+- **Sheet:** a bottom sheet up to 88dvh on phones; a right-side drawer 440px wide from md.
+- **Staff area:** the same top panel holding the tabs (a four-up grid of stacked icon-and-label tabs on phones, an inline pill row from sm), then pages with 24px gaps; analytics charts in two columns with the heatmap full width.
 
-The machine grid has 2 columns on phones, 3 from 640px, 4 from 1024px and 5 from 1280px, with 12px gaps (16px from 640px). Tiles stretch to equal height, and the filament line pins to the tile's foot. The detail sheet is a bottom sheet (88dvh max) on phones and a 440px right-hand drawer from 768px. The staff tabs are a four-column grid of stacked icon and label tabs on phones, and an inline pill row from 640px. Staff dialogs are centred at up to 520px wide.
-
-**The Same-Scale Rule.** Every machine tile has the same anatomy at the same size, and its name row is fixed at 48px (exactly two plate lines), so the windows across a row align whether a name takes one line or two. Never let the name row size to its content. No tile is featured, enlarged or reordered by anything other than the sort (open first, then soonest to finish).
+**The Same-Scale Rule.** Every tile has the same anatomy at the same size. No tile is featured, enlarged or reordered by anything other than the sort (open first, then soonest to finish).
 
 ## Elevation & Depth
 
-The system is a hybrid. Enamel lifts off the steel floor with a soft two-part shadow and no border. Inside a machine, depth comes from material: dark glass over enamel, and a window recessed into the glass with an inset shadow. Light is the third layer. A lit readout spills its colour into the window and into the glass panel's upper corner, lamps on glass glow, and the console band carries a faint green wash at one corner and an amber wash at the other. Overlays take a heavy drop shadow over a dimmed 42% backdrop.
+Depth is glass over light. Panes float on the aurora with a soft two-layer shadow and an inset lit edge; inside a pane, depth is tone (tints and recessed windows), never a second shadow. The aurora is fixed and soft enough that panes look frosted without a live blur, so a real backdrop blur is reserved for panes with something moving behind them.
 
 ### Shadow Vocabulary
-- **Panel** (`box-shadow: 0 1px 2px rgb(29 35 40 / 0.07), 0 14px 30px -16px rgb(29 35 40 / 0.4)`; in dark mode `0 1px 2px rgb(0 0 0 / 0.4), 0 14px 32px -16px rgb(0 0 0 / 0.8)`): tiles, cards, chips, switches and banners at rest.
-- **Panel hover** (`box-shadow: 0 2px 4px rgb(29 35 40 / 0.08), 0 26px 44px -20px rgb(29 35 40 / 0.55)`): a tile lifting 2px on hover.
-- **Console band** (`box-shadow: 0 18px 40px -26px rgb(10 12 14 / 0.55)`; dark mode adds a 1px white 5% inner rule at the foot): the band over the floor.
-- **Window recess** (`box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.04)`): every display window.
-- **Spill** (radial gradient of the tone at 13% on glass and 22% in the window, set by `--spill`): the readout's own light. A dim readout spills nothing.
-- **LED glow** (`text-shadow: 0 0 10px color-mix(in oklab, currentColor 45%, transparent)`): lit readout digits.
-- **Lamp glow** (`box-shadow: 0 0 9px 1px color-mix(in oklab, currentColor 60%, transparent)`): solid lamps and fleet lights, on glass only.
-- **Just changed** (`box-shadow: 0 0 0 2px var(--led)`, fading over 2.8s): a tile whose state just changed.
+- **Pane** (`inset 0 0 0 1px var(--glass-edge), var(--shadow)`; day shadow `0 1px 2px rgb(20 35 45 / 0.05), 0 14px 34px -16px rgb(20 40 55 / 0.28)`): Every glass surface at rest.
+- **Pane lifted** (`inset 0 0 0 1px var(--glass-edge), var(--shadow-hover)`): Tiles on hover, with a 2px rise.
+- **Window recess** (day `inset 0 1px 3px rgb(20 30 38 / 0.12), inset 0 0 0 1px rgb(20 30 38 / 0.05)`; night deeper and darker): Display windows.
+- **Readout glow** (`text-shadow: 0 0 10px color-mix(currentColor var(--glow), transparent)`): Lit digits; glow is 22% by day and 50% at night.
+- **Lamp glow** (`0 0 9px 1px color-mix(currentColor var(--glow), transparent)`): Solid lamps, fleet lights and the live dot.
+- **Raised segment** (`0 1px 3px rgb(15 25 35 / 0.16)`): The selected switch segment and active staff tab.
+- **Changed** (a 2px amber ring fading over 2.8s): A tile whose state just changed.
 
 ### Named Rules
-**The Spill Rule.** Glow comes only from a lit LED, in that LED's colour: digits, solid lamps on glass, and the spill around a window. Enamel never glows. Lamps on enamel stay flat, and nothing else carries a coloured halo.
+**The Glass Material Rule.** Every surface is a pane: translucent fill, inset lit edge, soft shadow. Panes over moving content use the strong fill. A backdrop blur (22px, saturate 1.7) is used only on the sticky filter bar, the sheet, dialogs and chart tooltips. Under reduced transparency every pane falls back to the solid fill, the blur is dropped and the aurora is hidden.
 
-**The Recess Rule.** Inside a machine, depth is material and tone: glass over enamel, and the window recessed into the glass. Panel shadows belong to the whole tile, not its parts.
+**The Aurora Rule.** Behind every pane is one fixed field of soft light: green at the top left, amber at the top right and lower left, blue at the bottom right. It never scrolls and nothing else in the page draws background light.
+
+**The Spill Rule.** A readout's colour lights its own pane from the corner where its lamp sits (14% at the corner, gone by 72%) and backlights its window (16%). The tile's spill is its readout tone; the board hero's spill is green; dim readouts throw none. Glow comes only from lit LEDs and lamps, in their own colour.
 
 ## Shapes
 
-The corners nest by containment. The console band is 28px at its lower corners, and so is the sheet's leading edge. Tiles, cards and dialogs are 18px. The counter's large window is 16px. Notices on the band are 14px. Tile windows and inputs are 10px. Name plates are 8px. Every button, chip, switch, tab (from 640px), lamp, fleet light and swatch is fully round. Filament swatches are 14px in tiles and 26px in the colour chips, with an inner shade so they read as little spools of colour. LED segments in the progress strip are 1px-rounded bars with 2px gaps. Chart bars are at most 24px wide, with a 4px-rounded data end and a square baseline.
+Soft, nested corners that step down from the outside in: the console panel and sheet (28px), filter bar (26px), dialog (24px), tile and chart card (22px), the "Next to finish" list (20px), hero window (16px), list rows (14px), tile window (12px), inputs (10px), name plate (8px), progress segments (1px). Buttons, chips, switches and dots are fully round.
 
-**The Line-Form Rule.** A dashed line marks something outside the live, normal state: an out-of-service or offline tile (a 2px dashed inset outline), a demo-data notice, an empty filter result, or the destructive zone. A machine needing attention takes a 2px solid alert outline. Board surfaces otherwise have no border. Staff cards and tables keep a hairline.
+**The Line-Form Rule.** A dashed line marks something outside the live, normal state: an out-of-service or offline tile (2px dashed inset outline), demo-data notices and an empty filter result. A machine needing attention takes a 2px solid alert outline. Glass surfaces otherwise have no border; their edge is the lit inset.
 
 ## Components
 
 ### Printer Tile (signature)
-The tile is one appliance, and the whole tile is a single button that opens the detail sheet.
-- **Anatomy:** a glass control panel holds the 48px name row (a glass-tone name plate, with the lamp at top right) and the lit window: the readout, then the progress segments (20 in a tile, 28 in the sheet). The enamel body holds one detail line, then the swatch and the filament name.
-- **States:** hover lifts the tile 2px onto the hover shadow over 200ms. Press settles it and scales to 0.985. Offline or out of service takes a dashed outline, and the window drops to 75% opacity. Error takes a solid alert outline and medium-weight alert detail text. Paused dims its digits to 60%, and while a print runs its lead segment breathes.
-- **Motion:** tiles reorder with a position spring (stiffness 380, damping 36). When the board first loads, each readout flickers on in board order.
-- **Accessibility:** the visual readout is `aria-hidden`. The button's accessible name is one spoken sentence (name, state, time left, detail, filament).
+One pane per machine, 22px corners, the readout's spill in its top-right corner.
+- **Control area:** a fixed 48px name row (name plate left, lamp right), then the display window: readout right-aligned in a 40px (48px from sm) container, a 20-segment progress strip below.
+- **Body:** separated by a hairline; the detail line ("Ready to print", "Done around 10:34 PM", "Paused at 66%") and the filament swatch and name. Progress % sits at the end of the filament line while printing or preparing, and is hidden when paused (the detail line says it).
+- **States:** open (green OPEN), printing and preparing (amber time, breathing lead segment), paused (amber time at 60% opacity, ring lamp), error (red ERR, solid alert outline), offline and out of service (dim OFF or OUT, struck lamp, dashed outline, window at 75%). Finished, failed and cancelled printers show as open; there is no "check the plate" state.
+- **Hover / Press:** rises 2px with the lifted shadow; presses to 98.5%.
 
 ### Display Window and Readout
-A near-black window, recessed and lit from behind by its own digits, holding right-aligned LED digits over their own unlit ghost segments, with the segment progress strip under it. Times use seven-segment digits and words use fourteen-segment letters. The tones are green (open), amber (busy), red (error) and dim white at 25% (offline or out). The spill follows the tone, and a dim readout spills none.
+A recessed window, pale by day and near-black at night, backlit by its own spill. DSEG digits sit over their ghost segments; the progress strip is 20 segments (28 in the sheet), 5px tall with 2px gaps, unlit segments in Tint 2.
 
 ### Lamp and Fleet Lights
-The lamp is a 10px dot (12px in the sheet, 8px inside the status switch). It is solid for steady states (open, printing, error), a 2px ring for paused, and a ring struck at -45 degrees for offline or out of service. On glass, the solid forms glow in their LED colour. Fleet lights are 10px-tall pills, one per machine in open-first order: solid and glowing for steady states, hollow for "yes, but", and dark for unavailable.
+10px dots (8px in the switch, 12px in the sheet). Solid and glowing for open, busy and error; a 2px ring for paused; a struck ring for offline or out of service. Fleet lights are 10px-tall pills in the same forms, offline ones faint.
 
 ### Name Plate
-The machine's name on an inset field with a 1px inner rule, standing in for a washer's number. On glass it is a white 7% fill with Console Ink. On enamel (sheet, staff) it is Enamel with a Line rule. It sets the printer's own label and never invents a number.
+The printer's name on a Tint 2 plate with a hairline inset ring, 8px corners, semibold, clamped to two lines. Never an LED face.
 
-### Console Band
-A full-bleed, steel-gradient band with 28px lower corners, at the top of every page. There is no title bar: the page's own content starts at the top of the band (safe-area aware). On the board it holds the counter window, the "printers open" display line with a breakdown sentence, the fleet lights with the live badge at the end of their row, and a next-to-finish module: a white 5% inset panel with its own amber window. A stale-data notice appears inside the band with an amber 40% ring. In the staff area it holds one row: the tab pill, then the theme button and a glass sign-out button (icon only on phones). The theme switch on the board lives in the footer. Demo notices are hidden for now (SHOW_DEMO_NOTICE in lib/env.ts); the live badge still says Demo.
+### Console Top and Hero
+The floating strong-glass panel at the top of each page, 28px corners. On the board it holds the hero with a green spill: the counter window, the display line, the fleet lights and live badge, and the "Next to finish" list (Tint 1 field with a hairline ring, rows with a small amber readout window, name and "Done around" time).
+
+### Filter Bar, Segmented Switch and Colour Chips
+- **Bar:** sticky strong glass with blur, 26px corners, 8px padding.
+- **Switch:** a Tint 1 track with hairline ring; segments 40px tall, each with its lamp and count; the selected segment is raised (white by day, light smoke at night) with the raised-segment shadow.
+- **Chips:** 40px glass pills with a 26px filament swatch, name and count; selected chips take the raise fill, the pane shadow, an inset ink ring and a clear button.
 
 ### Buttons
-- **Shape:** fully round, 40px tall, 16px side padding, 500 weight, 0.875rem.
-- **Primary:** ink fill (Select) with enamel text. Hover drops opacity to 90%.
-- **Secondary:** enamel with a Line Strong ring. Hover moves to recessed enamel.
-- **Quiet:** Ink 2 text with no fill. Hover adds a recessed fill and Ink text.
-- **Glass:** Console Ink 2 with no fill, for the console band. Hover adds a white 10% fill and Console Ink.
-- **Danger:** Lamp Red text inside a 60% red ring. It fills solid red with white text only on hover or focus.
-- **Press / Disabled:** press scales to 0.98. Disabled sits at 50% opacity.
-
-### Console Switch, Chips and Tabs
-The board's status filter (Open, Printing, All) and the analytics range switch are the same console switch: a steel pill sitting on the floor in `on-glass` scope. Options are 40px tall. The selected option is a white 14% fill with a 10% inner ring, and Open and Printing each wear their 8px lamp. Colour chips are 40px enamel pills holding a 26px swatch, the name and a tabular count. The selected chip turns console-dark with a small clear (X) disc. Every option carries its count, so counts are never repeated elsewhere. Staff tabs use the same language on the band: a white 5% tray, the active tab a white 14% pill with its Phosphor icon filled in Readout Amber, and the others in Console Ink 2.
+- **Shape:** fully round, 40px tall, 16px horizontal padding, 0.875rem medium.
+- **Primary:** ink-filled (dark ink with pale text by day, pale ink with dark text at night). The one solid action accent in either theme.
+- **Secondary:** a glass pill that takes the raise fill on hover.
+- **Quiet / Glass:** text only in Ink 2, a tint on hover.
+- **Danger:** alert text with an alert ring at 60%; fills alert only on hover or focus.
+- **Press:** 98% scale. **Focus:** 2px ink outline, 2px offset.
 
 ### Inputs / Fields
-44px tall, recessed enamel, 10px corners, a Line Strong ring. Focus thickens the ring to 2px in the focus colour. An invalid field gets a 2px Lamp Red ring and a red message with a filled warning icon. The label sits above at 500 weight, and the hint below in Ink 3.
+44px tall, 10px corners, recess fill with a strong-line ring; focus thickens the ring to 2px ink; invalid fields take a 2px alert ring and an inline icon message.
 
 ### Sheet and Dialog
-Both are native `<dialog>` elements. The sheet rises 24px from below on phones or slides in 28px from the right on desktop, over 280ms with the expo ease-out. It has a grab bar on phones and a round 36px close button. The detail sheet sets the enamel name plate and lamp in its title, then a glass panel (20px) around a large lit window (13px), then a key/value list on hairline dividers. Staff dialogs are centred enamel cards that rise over 240ms.
+Native dialogs on strong glass with blur. The sheet is a bottom sheet (28px top corners, grab handle) on phones and a right drawer (28px left corners) from md; the dialog is centred, 520px, 24px corners. The backdrop is a 28% dark scrim with a 6px blur. Sheets slide up (or in from the right) over 280ms.
+
+### Navigation (staff tabs)
+In the console panel: a Tint 1 track; tabs stack icon over label on phones (56px tall, 14px corners) and sit inline as 40px pills from sm. The active tab is raised and its icon fills in readout amber.
 
 ### Chart Card
-An enamel card with a hairline border, holding a title, a subtitle, an optional single figure, a legend when there are several series, and a Chart/Table toggle. Every chart has a table view. The grid is hairline and solid. Tick labels use Ink 3 tabular numerals and never take the series colour. The tooltip is a steel console chip that shows on hover and on keyboard focus.
+A pane with 22px corners, 20px padding, a 0.9375rem title, an optional large figure, and a table toggle. Grid hairlines and axis text use the text tokens, never the series colour; tooltips are strong glass with blur.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep every machine tile on the same anatomy and scale: a glass panel with a fixed 48px name row and a lit window, over an enamel body with one detail line and the filament.
-- **Do** pair every state hue with a lamp form (solid, ring, struck), a line form (a dashed outline for out of service, a solid outline for error) and a text line.
-- **Do** put LED digits only inside a Display Window, over their unlit ghost segments, with the accessible text supplied separately.
-- **Do** set the readout's tone as the window's and panel's `--spill`, so the glass takes its light from the LED it holds.
-- **Do** wrap anything on dark glass or the console band in the `on-glass` scope, so lamps become LEDs and focus rings turn light.
-- **Do** use the readout amber for single-series charts and the heatmap, and steel grey (Ink 3) for downtime and offline.
-- **Do** say each thing once: the window shows the state, the detail line adds what the window can't, counts live on the controls that filter by them, and the fleet lights are hidden from assistive tech because the counter sentence already says it.
-- **Do** isolate destructive staff actions in their own dashed-red zone, well apart from the save row, with an outlined danger button that fills only on hover or focus and a typed-name confirmation.
-- **Do** keep motion meaningful and one-shot: the power-on flicker runs once on first load, the lead segment breathes only while a print runs, the live dot pulses only while connected, and every one of them stops under reduced motion.
-- **Do** use Geist Mono for machine identifiers (serials, IPs, codes, firmware) and tabular Geist numerals for counts and measurements.
+- **Do** build every surface as a glass pane (translucent fill, inset lit edge, soft shadow) and give every one a solid fallback under reduced transparency.
+- **Do** reserve backdrop blur for panes with content moving behind them: the sticky filter bar, the sheet, dialogs and chart tooltips.
+- **Do** keep every tile on the same anatomy and scale: a fixed 48px name row, a 12px-cornered window with the readout at min(2.6rem, 27.5cqw), a hairline, then the detail and filament lines.
+- **Do** set the readout's tone as its pane's spill, so the glass takes its light from the LED it holds; the board hero spills green.
+- **Do** make light and dark true opposites: pale windows and pale glass by day, dark windows and smoked glass at night.
+- **Do** pair every state hue with a lamp form, a line form and a text line.
+- **Do** use the readout amber for single-series charts and the heatmap, and Ink 3 for downtime.
+- **Do** keep motion one-shot or tied to a live fact: the power-on flicker runs once, the lead segment breathes only while printing, the live dot pulses only while connected, and all of it stops under reduced motion.
+- **Do** use Geist Mono for machine identifiers and tabular Geist numerals for counts and measurements.
 
 ### Don't:
+- **Don't** leave any dark surface in light mode, such as a dark window, dark band or dark panel; the primary button is the only solid ink fill.
 - **Don't** show printer state with a coloured pill or by colour alone.
-- **Don't** use DSEG faces outside a readout window, or set a printer's name in an LED face.
-- **Don't** add glow, gradients or coloured halos to enamel, or glow anywhere that isn't a lit LED.
+- **Don't** use DSEG faces outside a display window, or set a printer's name in an LED face.
+- **Don't** add glow or coloured light anywhere it doesn't come from a lit LED, a lamp, a readout's spill or the aurora.
+- **Don't** add a live blur to static panes; the aurora is soft enough that they read as frosted without one.
 - **Don't** use the blue, red and violet outcome set for anything except finished, failed and cancelled.
 - **Don't** label anything twice: no caption that repeats the window, and no header that restates a chip.
 - **Don't** fill a destructive button at rest, or place it beside a primary action.
-- **Don't** costume the appliance: no bezels, knobs or faux-hardware controls. Navigation and inputs stay standard web controls.
 - **Don't** invent printer numbers. Machines are known by their physical labels.

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Makerspace Printers · Ohio Northern University</title>
     <meta name="description" content="See which 3D printers in the ONU Makerspace are open, when prints finish, and what filament is loaded, live." />
-    <meta name="theme-color" content="#e9ebe6" />
+    <meta name="theme-color" content="#eef1f0" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -21,7 +21,7 @@
           var c = localStorage.getItem('theme')
           var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#15181b')
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#090b0e')
         } catch (e) {
           document.documentElement.dataset.theme = 'light'
         }

@@ -4,7 +4,7 @@ const TONE: Record<Tone, string> = {
   amber: 'text-led led-glow',
   green: 'text-led-green led-glow',
   red: 'text-led-red led-glow',
-  dim: 'text-white/25',
+  dim: 'text-led-dim',
 }
 
 /** The unlit-segment pattern behind a reading, so it looks like a real display. */
@@ -51,7 +51,7 @@ export function SegmentBar({
   running?: boolean
 }) {
   const lit = value == null ? 0 : Math.round((value / 100) * segments)
-  const on = tone === 'amber' ? 'bg-led' : tone === 'green' ? 'bg-led-green' : tone === 'red' ? 'bg-led-red' : 'bg-white/25'
+  const on = tone === 'amber' ? 'bg-led' : tone === 'green' ? 'bg-led-green' : tone === 'red' ? 'bg-led-red' : 'bg-led-dim'
   return (
     <span
       className="flex w-full gap-[2px]"
@@ -62,7 +62,7 @@ export function SegmentBar({
       {Array.from({ length: segments }, (_, i) => (
         <span
           key={i}
-          className={`h-[5px] flex-1 rounded-[1px] ${i < lit ? on : 'bg-white/[0.07]'} ${running && i === lit - 1 ? 'seg-lead' : ''}`}
+          className={`h-[5px] flex-1 rounded-[1px] ${i < lit ? on : 'bg-tint-2'} ${running && i === lit - 1 ? 'seg-lead' : ''}`}
         />
       ))}
     </span>

@@ -41,7 +41,7 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
     >
       {view && l && (
         <div className="flex flex-col gap-5 pt-2">
-          <div className="on-glass glass-panel rounded-[20px] p-2.5" style={{ '--spill': SPILL[l.tone] } as CSSProperties}>
+          <div className="spill rounded-[20px] p-2.5" style={{ '--spill': SPILL[l.tone] } as CSSProperties}>
             <div className="window-lit flex flex-col gap-3.5 rounded-[13px] p-4">
               <div className="flex items-end justify-end gap-3">
                 <span className="sr-only">{l.name}</span>

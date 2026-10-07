@@ -33,7 +33,7 @@ function RelayHealth({ printers, now }: { printers: StaffPrinter[]; now: Date })
     )
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[var(--radius-tile)] border border-line bg-panel px-4 py-3 text-sm shadow-tile">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 glass rounded-[var(--radius-tile)] px-4 py-3 text-sm">
       <span className="flex items-center gap-2 font-medium text-ink">
         <span className="size-2 rounded-full bg-open live-pulse" aria-hidden="true" />
         Relay running
@@ -321,7 +321,7 @@ export default function FleetPage() {
           {/* Phones: one card per printer. */}
           <ul className="flex flex-col gap-2.5 md:hidden">
             {visible.map((p) => (
-              <li key={p.id} className="flex flex-col gap-3 rounded-[var(--radius-tile)] border border-line bg-panel p-4 shadow-tile">
+              <li key={p.id} className="flex flex-col gap-3 glass rounded-[var(--radius-tile)] p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</p>
                   <Button variant="quiet" className="-mr-2 -mt-2 px-3" onClick={() => setEditing(p)} icon={<PencilSimpleIcon size={16} />}>
@@ -336,7 +336,7 @@ export default function FleetPage() {
           </ul>
 
           {/* Tablet and up: a table. */}
-          <div className="hidden overflow-x-auto rounded-[var(--radius-tile)] border border-line bg-panel shadow-tile md:block">
+          <div className="hidden overflow-x-auto glass rounded-[var(--radius-tile)] md:block">
             <table className="w-full min-w-[880px] text-left">
               <thead className="border-b border-line bg-panel-2 text-xs font-medium text-ink-3">
                 <tr>
@@ -389,7 +389,7 @@ export default function FleetPage() {
       )}
 
       {fleet.isPending && (
-        <div className="h-64 animate-pulse rounded-[var(--radius-tile)] border border-line bg-panel" aria-hidden="true" />
+        <div className="h-64 glass animate-pulse rounded-[var(--radius-tile)]" aria-hidden="true" />
       )}
 
       <AddPrinterDialog open={adding !== null} prefill={adding?.prefill ?? null} onClose={() => setAdding(null)} />

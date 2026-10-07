@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
 const TONE = {
-  /** On a machine's dark glass panel. */
-  glass: 'bg-white/[0.07] text-console-ink ring-white/10',
-  /** On enamel (the detail sheet, staff pages). */
-  enamel: 'bg-panel text-ink ring-line',
+  /** On a printer tile. */
+  glass: 'bg-tint-2 text-ink ring-hair',
+  /** On the detail sheet and staff pages. */
+  enamel: 'bg-tint-1 text-ink ring-hair',
 }
 
 /**

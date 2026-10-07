@@ -3,7 +3,7 @@ import type { Phase } from '../lib/printers'
 /**
  * The machine's status lamp. State is carried by form as well as colour, so it still reads
  * in greyscale: solid = steady state, ring = paused,
- * struck = not available at all. On dark glass the lit forms glow (see .on-glass in index.css).
+ * struck = not available at all. Lit forms glow (.lamp-glow in index.css).
  */
 export function Lamp({ phase, size = 10 }: { phase: Phase; size?: number }) {
   const style = { width: size, height: size }

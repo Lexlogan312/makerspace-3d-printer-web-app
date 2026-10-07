@@ -69,6 +69,7 @@ export function spoken(v: PrinterView, now: Date): string {
   if (v.minutesLeft != null && (v.phase === 'printing' || v.phase === 'preparing' || v.phase === 'paused')) {
     parts.push(`${duration(v.minutesLeft)} left`)
   }
+  if (v.progress != null && (v.phase === 'printing' || v.phase === 'preparing')) parts.push(`${Math.round(v.progress)}% done`)
   parts.push(l.detail)
   const f = filamentText(v)
   if (f) parts.push(f)

@@ -9,8 +9,8 @@ const THEME_LABEL: Record<ThemeChoice, string> = {
 }
 
 const THEME_TONE = {
-  glass: 'text-console-ink-2 hover:bg-white/10 hover:text-console-ink',
-  ground: 'text-ink-2 hover:bg-panel hover:text-ink',
+  glass: 'text-ink-2 hover:bg-tint-2 hover:text-ink',
+  ground: 'text-ink-2 hover:bg-tint-1 hover:text-ink',
 }
 
 /** Light, dark, or follow the device. `tone` matches the surface it sits on. */
@@ -32,13 +32,13 @@ export function ThemeButton({ tone = 'glass', label = false }: { tone?: keyof ty
 }
 
 /**
- * The dark console band at the top of every page. No title bar: the page's own content
- * (the availability counter on the board, the tabs in the staff area) starts at the top.
+ * The frosted panel at the top of every page. No title bar: the page's own content (the
+ * availability counter on the board, the tabs in the staff area) starts at the top.
  */
 export function ConsoleTop({ children, className = '' }: { children?: ReactNode; className?: string }) {
   return (
-    <div className={`console-band on-glass rounded-b-[28px] pt-[max(1rem,env(safe-area-inset-top))] text-console-ink print:hidden sm:pt-6 ${className}`}>
-      {children}
+    <div className="mx-auto w-full max-w-[1400px] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] print:hidden sm:px-6 sm:pt-6">
+      <div className={`glass glass-strong overflow-hidden rounded-[28px] text-ink ${className}`}>{children}</div>
     </div>
   )
 }

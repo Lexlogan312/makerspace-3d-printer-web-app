@@ -1,7 +1,7 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Readout } from '../../components/Readout'
-import { clock, readout } from '../../lib/format'
+import { clock, duration, readout } from '../../lib/format'
 import { STALE_AFTER_MS, type FleetSummary, type Phase, type PrinterView } from '../../lib/printers'
 
 /** One light per machine. Form carries state as well as colour: solid, hollow, or dark. */
@@ -11,28 +11,35 @@ const LIGHT: Record<Phase, string> = {
   printing: 'lamp-glow bg-busy text-busy',
   paused: 'ring-[1.5px] ring-inset ring-busy',
   error: 'lamp-glow bg-alert text-alert',
-  offline: 'bg-white/[0.09]',
-  maintenance: 'bg-white/[0.09]',
+  offline: 'bg-tint-2',
+  maintenance: 'bg-tint-2',
 }
 
 /**
- * The counter on the console band: how many machines are open, read like the laundry room's
+ * The counter in the top panel: how many machines are open, read like the laundry room's
  * "washers available" sign, a row of lights for the whole fleet, and which print finishes next.
- * Sits on ConsoleTop, so it uses the band's light ink.
+ * Sits in the frosted ConsoleTop panel.
  */
 export function ConsoleBand({
   summary,
   views,
   now,
   status,
+  onOpen,
 }: {
   summary: FleetSummary
   views: PrinterView[]
   now: Date
   /** The live/updated badge, shown at the end of the fleet lights. */
   status?: ReactNode
+  onOpen?: (id: string) => void
 }) {
-  const { total, available, busy, out, nextFree, latestUpdate } = summary
+  const { total, available, busy, out, latestUpdate } = summary
+  // The prints that free a machine up soonest (paused ones don't count down).
+  const upNext = views
+    .filter((v) => (v.phase === 'printing' || v.phase === 'preparing') && v.minutesLeft != null)
+    .sort((a, b) => (a.minutesLeft ?? 0) - (b.minutesLeft ?? 0))
+    .slice(0, 3)
   const allStale = latestUpdate != null && now.getTime() - latestUpdate.getTime() > STALE_AFTER_MS
   const none = available === 0
 
@@ -42,7 +49,7 @@ export function ConsoleBand({
 
   return (
     <section aria-label="Printer availability" className="flex flex-col gap-5">
-      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-10">
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-4 sm:gap-6">
             <span
@@ -56,7 +63,7 @@ export function ConsoleBand({
                 <span className="sr-only">{available} </span>
                 {available === 1 ? 'printer open' : 'printers open'}
               </h1>
-              <p className="mt-1.5 text-sm text-console-ink-2 sm:text-[0.9375rem]">
+              <p className="mt-1.5 text-sm text-ink-2 sm:text-[0.9375rem]">
                 {breakdown}.
               </p>
             </div>
@@ -73,23 +80,37 @@ export function ConsoleBand({
           </div>
         </div>
 
-        {nextFree && nextFree.finishAt && nextFree.minutesLeft != null && (
-          <div className="flex items-center gap-3.5 rounded-[18px] bg-white/[0.05] p-2.5 pr-4 ring-1 ring-inset ring-white/[0.08]">
-            <span className="window-lit rounded-[12px] px-3 py-2.5" style={{ '--spill': 'var(--led)' } as CSSProperties}>
-              <Readout kind="time" text={readout(nextFree.minutesLeft)} tone="amber" className="text-[1.6rem] sm:text-[1.9rem]" />
-            </span>
-            <p className="min-w-0 text-sm leading-snug">
-              <span className="block text-console-ink-2">{none ? 'Next one frees up' : 'Next to finish'}</span>
-              <span className="block truncate font-medium">
-                {nextFree.printer.label}, around {clock(nextFree.finishAt, now)}
-              </span>
-            </p>
+        {upNext.length > 0 && (
+          <div className="flex flex-col gap-1.5 rounded-[20px] bg-tint-1 p-2 ring-1 ring-inset ring-hair md:w-[23rem]">
+            <h2 className="px-2 pt-1 text-[0.8125rem] font-medium text-ink-2">{none ? 'Next to free up' : 'Next to finish'}</h2>
+            <ul className="flex flex-col gap-1">
+              {upNext.map((v, i) => (
+                <li key={v.printer.id} className={i === 2 ? 'hidden sm:block' : ''}>
+                  <button
+                    type="button"
+                    onClick={() => onOpen?.(v.printer.id)}
+                    className="flex w-full items-center gap-3 rounded-[14px] p-1.5 pr-2.5 text-left transition-colors hover:bg-tint-1"
+                  >
+                    <span className="window-lit grid w-[4.6rem] shrink-0 place-items-end rounded-[10px] px-2 py-1.5" style={{ '--spill': 'var(--led)' } as CSSProperties}>
+                      <Readout kind="time" text={readout(v.minutesLeft ?? 0)} tone="amber" className="text-[1.3rem]" />
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm leading-snug">
+                      <span className="block truncate font-medium">{v.printer.label}</span>
+                      <span className="block truncate text-ink-2">
+                        {v.finishAt ? `Done around ${clock(v.finishAt, now)}` : 'Finishing up'}
+                        <span className="sr-only">, {duration(v.minutesLeft ?? 0)} left</span>
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
 
       {allStale && latestUpdate && (
-        <p role="status" className="flex items-start gap-2 rounded-[14px] bg-white/[0.06] px-3.5 py-3 text-sm ring-1 ring-inset ring-led/40">
+        <p role="status" className="flex items-start gap-2 rounded-[14px] bg-tint-1 px-3.5 py-3 text-sm ring-1 ring-inset ring-led/40">
           <WarningIcon size={18} weight="fill" className="mt-px shrink-0 text-led" />
           <span>The printers haven't reported since {clock(latestUpdate, now)}, so this may be out of date.</span>
         </p>

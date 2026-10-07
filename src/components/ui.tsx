@@ -2,7 +2,7 @@ import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon } from '@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 /*
-  Staff-area controls. Corner rule: containers 18px, inner windows and inputs 10px,
+  Staff-area controls. Corner rule: containers 22px, inner windows and inputs 10px,
   buttons and chips fully round. One vocabulary everywhere.
 */
 
@@ -10,10 +10,10 @@ type Variant = 'primary' | 'secondary' | 'quiet' | 'glass' | 'danger'
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-select text-select-ink hover:opacity-90',
-  secondary: 'bg-panel text-ink ring-1 ring-line-strong hover:bg-panel-2',
+  secondary: 'glass text-ink hover:bg-raise',
   quiet: 'text-ink-2 hover:bg-panel-2 hover:text-ink',
   // Quiet controls on the dark console band.
-  glass: 'text-console-ink-2 hover:bg-white/10 hover:text-console-ink',
+  glass: 'text-ink-2 hover:bg-tint-2 hover:text-ink',
   // Destructive actions stay outlined until someone means it.
   danger: 'text-alert ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
 }
@@ -94,7 +94,7 @@ export function Banner({ tone = 'info', title, children, action }: { tone?: Bann
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 rounded-[var(--radius-tile)] border border-line bg-panel p-4 shadow-tile sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 glass rounded-[var(--radius-tile)] p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
     >
       <Icon size={22} weight="fill" className={`shrink-0 ${color}`} />
       <div className="min-w-0 text-sm leading-relaxed text-ink-2">
@@ -117,7 +117,7 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
   }, [open])
   return (
     <dialog ref={ref} className="panel-dialog" aria-labelledby="dialog-title" onClose={onClose}>
-      <div className="flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto rounded-[18px] bg-panel p-5 shadow-2xl sm:p-6">
+      <div className="flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto glass glass-strong glass-blur rounded-[24px] p-5 sm:p-6">
         <h2 id="dialog-title" className="mb-5 text-xl font-semibold tracking-[-0.02em]">
           {title}
         </h2>

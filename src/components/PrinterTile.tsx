@@ -9,8 +9,8 @@ import { Swatch } from './Swatch'
 
 /**
  * One machine. Every tile has the same anatomy at the same scale so twenty of them compare at
- * a glance: a dark glass control panel (name plate, lamp, display window) over an enamel body
- * (one detail line, the loaded filament).
+ * a glance: one frosted pane with a control area (name plate, lamp, display window) above a
+ * hairline and a body (one detail line, the loaded filament).
  */
 export const PrinterTile = memo(function PrinterTile({
   view,
@@ -42,9 +42,10 @@ export const PrinterTile = memo(function PrinterTile({
         type="button"
         onClick={() => onOpen(view.printer.id)}
         aria-label={spoken(view, now)}
+        style={{ '--spill': SPILL[l.tone] } as CSSProperties}
         className={[
-          'group relative flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-tile)] bg-panel text-left shadow-tile',
-          'transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-tile-hover active:translate-y-0 active:scale-[0.985]',
+          'glass glass-lift spill group relative flex h-full w-full flex-col overflow-hidden rounded-[var(--radius-tile)] text-left',
+          'transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
           out ? 'outline-2 -outline-offset-2 outline-dashed outline-line-strong' : '',
           view.phase === 'error' ? 'outline-2 -outline-offset-2 outline-solid outline-alert' : '',
         ].join(' ')}
@@ -53,8 +54,8 @@ export const PrinterTile = memo(function PrinterTile({
           <span key={view.phase} aria-hidden="true" className="just-changed pointer-events-none absolute inset-0 z-10 rounded-[inherit]" />
         )}
 
-        {/* Control panel: name plate, lamp and display window on dark glass. */}
-        <span className="on-glass glass-panel flex flex-col gap-3 p-3 sm:p-3.5" style={{ '--spill': SPILL[l.tone] } as CSSProperties}>
+        {/* Control panel: name plate, lamp and display window. The readout's colour lights the pane. */}
+        <span className="flex flex-col gap-3 p-3 sm:p-3.5">
           <span className="flex h-12 items-start justify-between gap-2">
             <NamePlate tone="glass" className="text-[0.9375rem]">
               {view.printer.label}
@@ -79,11 +80,16 @@ export const PrinterTile = memo(function PrinterTile({
         </span>
 
         {/* Body: what it means and what's loaded. */}
-        <span className="flex flex-1 flex-col gap-3 p-3 sm:p-3.5">
+        <span className="flex flex-1 flex-col gap-2.5 border-t border-hair px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5">
           <span className={`text-[0.8125rem] leading-snug ${view.phase === 'error' ? 'font-medium text-alert' : 'text-ink-2'}`}>{l.detail}</span>
           <span className="mt-auto flex items-center gap-2 text-[0.8125rem] font-medium text-ink">
             <Swatch hex={view.printer.filament_color} size={14} />
-            <span className="truncate">{filament ?? 'Filament unknown'}</span>
+            <span className="min-w-0 flex-1 truncate">{filament ?? 'Filament unknown'}</span>
+            {busy && view.phase !== 'paused' && view.progress != null && (
+              <span className="tabular shrink-0 text-xs font-semibold text-ink-2" aria-hidden="true">
+                {Math.round(view.progress)}%
+              </span>
+            )}
           </span>
         </span>
       </button>
@@ -94,11 +100,11 @@ export const PrinterTile = memo(function PrinterTile({
 export function TileSkeleton() {
   return (
     <li className="list-none">
-      <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-tile)] bg-panel shadow-tile">
-        <div className="glass-panel flex flex-col gap-3 p-3 sm:p-3.5">
+      <div className="glass flex h-full flex-col overflow-hidden rounded-[var(--radius-tile)]">
+        <div className="spill flex flex-col gap-3 p-3 sm:p-3.5">
           <div className="flex h-12 justify-between">
-            <div className="h-6 w-2/3 animate-pulse rounded-[8px] bg-white/[0.07]" />
-            <div className="mt-2 size-2.5 rounded-full bg-white/10" />
+            <div className="h-6 w-2/3 animate-pulse rounded-[8px] bg-tint-2" />
+            <div className="mt-2 size-2.5 rounded-full bg-tint-2" />
           </div>
           <div className="window-lit h-[4.4rem] rounded-[var(--radius-window)] sm:h-[5.15rem]" />
         </div>

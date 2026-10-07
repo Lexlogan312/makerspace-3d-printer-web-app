@@ -86,7 +86,7 @@ export default function HistoryPage() {
       </div>
 
       {jobs.isError && !jobs.data && <Banner tone="error" title="Couldn't load the history">{explain(jobs.error as { message?: string })}</Banner>}
-      {jobs.isPending && <div className="h-80 animate-pulse rounded-[var(--radius-tile)] border border-line bg-panel" aria-hidden="true" />}
+      {jobs.isPending && <div className="h-80 glass animate-pulse rounded-[var(--radius-tile)]" aria-hidden="true" />}
 
       {jobs.data && rows.length === 0 && (
         <div className="rounded-[var(--radius-tile)] border border-dashed border-line-strong p-6 text-ink-2">
@@ -95,7 +95,7 @@ export default function HistoryPage() {
       )}
 
       {rows.length > 0 && (
-        <div className={`overflow-x-auto rounded-[var(--radius-tile)] border border-line bg-panel shadow-tile transition-opacity ${jobs.isFetching && jobs.isPlaceholderData ? 'opacity-60' : ''}`}>
+        <div className={`overflow-x-auto glass rounded-[var(--radius-tile)] transition-opacity ${jobs.isFetching && jobs.isPlaceholderData ? 'opacity-60' : ''}`}>
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-line bg-panel-2 text-xs text-ink-3">
               <tr>
