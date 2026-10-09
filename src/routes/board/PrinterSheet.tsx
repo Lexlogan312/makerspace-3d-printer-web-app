@@ -3,9 +3,11 @@ import { Lamp } from '../../components/Lamp'
 import { NamePlate } from '../../components/NamePlate'
 import { Readout, SegmentBar } from '../../components/Readout'
 import { Sheet } from '../../components/Sheet'
+import { CameraSnapshot } from './CameraSnapshot'
 import { Swatch } from '../../components/Swatch'
 import { ago } from '../../lib/format'
 import { filamentText, look, SPILL } from '../../lib/phase'
+import { freshSnapshot } from '../../lib/snapshots'
 import type { PrinterView } from '../../lib/printers'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -23,6 +25,7 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
   const s = view?.printer.status
   const busy = view && (view.phase === 'printing' || view.phase === 'preparing' || view.phase === 'paused')
   const temps = s && s.nozzle_temper != null && s.bed_temper != null
+  const photo = freshSnapshot(s?.snapshot_at, now)
 
   return (
     <Sheet
@@ -52,6 +55,8 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
           </div>
 
           <p className="text-[0.9375rem] leading-relaxed text-ink">{l.detail}.</p>
+
+          {busy && photo && <CameraSnapshot printerId={view.printer.id} takenAt={photo} now={now} />}
 
           <dl className="divide-y divide-line border-y border-line">
             {busy && view.progress != null && (

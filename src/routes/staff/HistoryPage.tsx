@@ -89,13 +89,36 @@ export default function HistoryPage() {
       {jobs.isPending && <div className="h-80 glass animate-pulse rounded-[var(--radius-tile)]" aria-hidden="true" />}
 
       {jobs.data && rows.length === 0 && (
-        <div className="rounded-[var(--radius-tile)] border border-dashed border-line-strong p-6 text-ink-2">
+        <div className="glass rounded-[var(--radius-tile)] p-6 text-ink-2">
           No prints match these filters yet.
         </div>
       )}
 
+      {/* Phones: one card per print. */}
       {rows.length > 0 && (
-        <div className={`overflow-x-auto glass rounded-[var(--radius-tile)] transition-opacity ${jobs.isFetching && jobs.isPlaceholderData ? 'opacity-60' : ''}`}>
+        <ul className={`glass divide-y divide-line overflow-hidden rounded-[var(--radius-tile)] transition-opacity md:hidden ${jobs.isFetching && jobs.isPlaceholderData ? 'opacity-60' : ''}`}>
+          {rows.map((j) => (
+            <li key={j.id} className="flex flex-col gap-1.5 px-4 py-3 text-sm">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0 truncate font-medium text-ink">{j.job_name ?? 'Unnamed'}</span>
+                <span className="shrink-0 text-[0.8125rem]"><Outcome job={j} /></span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-ink-2">
+                <span className="truncate">{j.printer_label}</span>
+                <span className="tabular">{dateTime(new Date(j.started_at))}</span>
+                <span className="tabular">{length(j)}</span>
+                <span className="flex items-center gap-1.5">
+                  <Swatch hex={j.filament_color} />
+                  {[j.filament_color_name, j.filament_type].filter(Boolean).join(' ') || 'Unknown'}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {rows.length > 0 && (
+        <div className={`hidden overflow-x-auto glass md:block rounded-[var(--radius-tile)] transition-opacity ${jobs.isFetching && jobs.isPlaceholderData ? 'opacity-60' : ''}`}>
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-line bg-panel-2 text-xs text-ink-3">
               <tr>

@@ -1,4 +1,4 @@
-import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
+import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 /*
@@ -76,7 +76,7 @@ export function Field({
 }
 
 const control =
-  'h-11 w-full rounded-[10px] bg-panel-2 px-3 text-[0.9375rem] text-ink ring-1 ring-line-strong placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-alert'
+  'h-11 w-full rounded-[10px] bg-panel-2 px-3 text-[0.9375rem] text-ink ring-1 ring-line-strong placeholder:text-ink-3 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-alert'
 
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${control} ${props.className ?? ''}`} />
@@ -88,13 +88,28 @@ export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
 
 type BannerTone = 'info' | 'warning' | 'error' | 'success'
 
-export function Banner({ tone = 'info', title, children, action }: { tone?: BannerTone; title?: string; children?: ReactNode; action?: ReactNode }) {
+export function Banner({
+  tone = 'info',
+  title,
+  children,
+  action,
+  inset = false,
+}: {
+  tone?: BannerTone
+  title?: string
+  children?: ReactNode
+  action?: ReactNode
+  /** Inside another pane: a tinted callout instead of a pane of its own. */
+  inset?: boolean
+}) {
   const Icon = tone === 'success' ? CheckCircleIcon : tone === 'info' ? InfoIcon : WarningCircleIcon
   const color = tone === 'error' ? 'text-alert' : tone === 'warning' ? 'text-busy' : tone === 'success' ? 'text-open' : 'text-ink-3'
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 glass rounded-[var(--radius-tile)] p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
+      className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center ${
+        inset ? 'rounded-[16px] bg-tint-1 ring-1 ring-inset ring-hair' : 'glass rounded-[var(--radius-tile)]'
+      }`}
     >
       <Icon size={22} weight="fill" className={`shrink-0 ${color}`} />
       <div className="min-w-0 text-sm leading-relaxed text-ink-2">
@@ -118,9 +133,19 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
   return (
     <dialog ref={ref} className="panel-dialog" aria-labelledby="dialog-title" onClose={onClose}>
       <div className="flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto glass glass-strong glass-blur rounded-[24px] p-5 sm:p-6">
-        <h2 id="dialog-title" className="mb-5 text-xl font-semibold tracking-[-0.02em]">
-          {title}
-        </h2>
+        <div className="mb-5 flex items-start justify-between gap-3">
+          <h2 id="dialog-title" className="min-w-0 text-xl font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]">
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-tint-1 text-ink-2 hover:bg-tint-2 hover:text-ink"
+          >
+            <XIcon size={18} />
+          </button>
+        </div>
         {children}
       </div>
     </dialog>

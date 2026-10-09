@@ -1,7 +1,9 @@
 import * as m from 'motion/react-m'
+import { CameraIcon } from '@phosphor-icons/react'
 import { memo, useState, type CSSProperties } from 'react'
 import { look, spoken, filamentText, SPILL } from '../lib/phase'
 import type { PrinterView } from '../lib/printers'
+import { freshSnapshot, snapshotUrl } from '../lib/snapshots'
 import { Lamp } from './Lamp'
 import { NamePlate } from './NamePlate'
 import { Readout, SegmentBar } from './Readout'
@@ -16,12 +18,15 @@ export const PrinterTile = memo(function PrinterTile({
   view,
   now,
   index = 0,
+  showPhoto = false,
   onOpen,
 }: {
   view: PrinterView
   now: Date
   /** Position on the board, used to stagger the power-on. */
   index?: number
+  /** Show the latest camera photo under the display (the board's Photos switch). */
+  showPhoto?: boolean
   onOpen: (id: string) => void
 }) {
   // The phase the tile first rendered with: once it changes, each change replays a short highlight.
@@ -30,6 +35,7 @@ export const PrinterTile = memo(function PrinterTile({
   const out = view.phase === 'offline' || view.phase === 'maintenance'
   const busy = view.phase === 'printing' || view.phase === 'preparing' || view.phase === 'paused'
   const filament = filamentText(view)
+  const photo = busy ? freshSnapshot(view.printer.status?.snapshot_at, now) : null
 
   return (
     <m.li
@@ -77,6 +83,19 @@ export const PrinterTile = memo(function PrinterTile({
             </span>
             <SegmentBar value={busy ? view.progress : null} tone={l.tone} running={view.phase === 'printing'} />
           </span>
+
+          {photo && showPhoto && (
+            <img
+              src={snapshotUrl(view.printer.id, photo)}
+              alt=""
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+              className="aspect-video w-full rounded-[var(--radius-window)] bg-tint-1 object-cover ring-1 ring-inset ring-hair"
+            />
+          )}
         </span>
 
         {/* Body: what it means and what's loaded. */}
@@ -85,6 +104,7 @@ export const PrinterTile = memo(function PrinterTile({
           <span className="mt-auto flex items-center gap-2 text-[0.8125rem] font-medium text-ink">
             <Swatch hex={view.printer.filament_color} size={14} />
             <span className="min-w-0 flex-1 truncate">{filament ?? 'Filament unknown'}</span>
+            {photo && !showPhoto && <CameraIcon size={14} className="shrink-0 text-ink-3" aria-hidden="true" />}
             {busy && view.phase !== 'paused' && view.progress != null && (
               <span className="tabular shrink-0 text-xs font-semibold text-ink-2" aria-hidden="true">
                 {Math.round(view.progress)}%

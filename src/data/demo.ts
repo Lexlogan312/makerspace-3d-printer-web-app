@@ -73,6 +73,8 @@ export function demoFleet(now = Date.now()): PublicPrinter[] {
         is_online: plan.online !== false,
         last_seen: lastSeen.toISOString(),
         print_error: plan.error ?? 0,
+        // Printing printers have a camera photo (demo mode shows an illustration, see lib/snapshots.ts)
+        snapshot_at: state === 'RUNNING' || state === 'PAUSE' ? lastSeen.toISOString() : null,
       },
     }
   })

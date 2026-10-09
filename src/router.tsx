@@ -1,5 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, isRouteErrorResponse, Link, useRouteError } from 'react-router'
+import { CircleNotchIcon } from '@phosphor-icons/react'
+import { AuthShell } from './components/AuthShell'
 import BoardPage from './routes/board/BoardPage'
 
 // The staff area is a separate chunk, so students never download it.
@@ -15,8 +17,11 @@ function Lazy({ children }: { children: ReactNode }) {
   return (
     <Suspense
       fallback={
-        <div className="grid min-h-[100dvh] place-items-center text-sm text-ink-3" role="status">
-          Loading
+        <div className="grid min-h-[100dvh] place-items-center" role="status">
+          <span className="glass glass-strong flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm text-ink-2">
+            <CircleNotchIcon size={16} className="animate-spin" />
+            Loading
+          </span>
         </div>
       }
     >
@@ -25,19 +30,25 @@ function Lazy({ children }: { children: ReactNode }) {
   )
 }
 
-function ErrorPage() {
+function ErrorPage({ notFound: forced = false }: { notFound?: boolean }) {
   const error = useRouteError()
-  const notFound = isRouteErrorResponse(error) && error.status === 404
+  const notFound = forced || (isRouteErrorResponse(error) && error.status === 404)
   return (
-    <main className="mx-auto flex min-h-[100dvh] max-w-xl flex-col justify-center gap-4 px-6">
-      <h1 className="text-2xl font-semibold tracking-[-0.02em]">{notFound ? "That page doesn't exist" : 'Something broke'}</h1>
-      <p className="text-ink-2">
-        {notFound ? 'The link may be old or mistyped.' : 'Reloading usually fixes it. If it keeps happening, let makerspace staff know.'}
-      </p>
-      <Link to="/" className="w-fit rounded-full bg-select px-4 py-2 text-sm font-medium text-select-ink">
-        See the printers
-      </Link>
-    </main>
+    <AuthShell
+      title={notFound ? "That page doesn't exist" : 'Something went wrong'}
+      subtitle={notFound ? 'The link may be old or mistyped.' : 'Reloading usually fixes it. If it keeps happening, let makerspace staff know.'}
+    >
+      <div className="flex flex-wrap gap-2">
+        <Link to="/" className="inline-flex h-11 items-center rounded-full bg-select px-5 text-sm font-medium text-select-ink hover:opacity-90">
+          See the printers
+        </Link>
+        {!notFound && (
+          <button type="button" onClick={() => location.reload()} className="glass inline-flex h-11 items-center rounded-full px-5 text-sm font-medium hover:bg-raise">
+            Reload
+          </button>
+        )}
+      </div>
+    </AuthShell>
   )
 }
 
@@ -56,5 +67,5 @@ export const router = createBrowserRouter([
       { path: 'poster', element: <Lazy><PosterPage /></Lazy> },
     ],
   },
-  { path: '*', element: <ErrorPage />, errorElement: <ErrorPage /> },
+  { path: '*', element: <ErrorPage notFound />, errorElement: <ErrorPage /> },
 ])

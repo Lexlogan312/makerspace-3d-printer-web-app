@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from '@phosphor-icons/react'
 import { useState, type FormEvent } from 'react'
+import { AuthShell } from '../../components/AuthShell'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { Banner, Button, Field, TextInput } from '../../components/ui'
 import { useSession } from '../../data/auth'
@@ -49,23 +50,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col justify-center gap-6 px-5 py-10">
-      <Link to="/" className="inline-flex w-fit items-center gap-1.5 rounded text-sm text-ink-2 hover:text-ink">
-        <ArrowLeftIcon size={14} />
-        Back to the printers
-      </Link>
-      <div>
-        <img src="/icon.svg" alt="" width={40} height={40} className="mb-5 size-10 rounded-[10px]" />
-        <h1 className="text-2xl font-semibold tracking-[-0.02em]">{mode === 'signin' ? 'Staff sign in' : 'Reset your password'}</h1>
-        <p className="mt-1.5 text-sm text-ink-2">
-          {mode === 'signin'
-            ? 'For makerspace staff managing the printers.'
-            : "We'll email you a link to choose a new password."}
-        </p>
-      </div>
-
+    <AuthShell
+      title={mode === 'signin' ? 'Staff sign in' : 'Reset your password'}
+      subtitle={mode === 'signin' ? 'For makerspace staff managing the printers.' : "We'll email you a link to choose a new password."}
+      footer={
+        <Link to="/" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 hover:bg-tint-1 hover:text-ink">
+          <ArrowLeftIcon size={14} />
+          Back to the printers
+        </Link>
+      }
+    >
       {!env.configured && (
-        <Banner tone="warning" title="Not connected to the database">
+        <Banner inset tone="warning" title="Not connected to the database">
           Sign-in needs the Supabase settings (see the README).{' '}
           <Link to="/staff?demo" className="font-medium text-ink underline">
             Open the demo instead
@@ -74,7 +70,7 @@ export default function LoginPage() {
       )}
 
       {mode === 'reset-sent' ? (
-        <Banner tone="success" title="Check your email">
+        <Banner inset tone="success" title="Check your email">
           If {email} belongs to a staff account, a reset link is on its way.
         </Banner>
       ) : (
@@ -115,10 +111,10 @@ export default function LoginPage() {
           setError(null)
           setMode(mode === 'signin' ? 'reset' : 'signin')
         }}
-        className="w-fit rounded text-sm text-ink-2 underline hover:text-ink"
+        className="-mt-2 w-fit self-center rounded text-sm text-ink-2 underline underline-offset-4 hover:text-ink"
       >
         {mode === 'signin' ? 'Forgot your password?' : 'Back to sign in'}
       </button>
-    </main>
+    </AuthShell>
   )
 }

@@ -11,7 +11,7 @@ export const FLEET_KEY = ['fleet'] as const
 const PUBLIC_COLUMNS =
   'id,label,model,maintenance_status,filament_color,filament_color_name,filament_type,' +
   'status:printer_status(printer_id,gcode_state,mc_percent,mc_remaining_time,layer_num,' +
-  'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error)'
+  'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at)'
 
 async function fetchFleet(): Promise<PublicPrinter[]> {
   if (isDemo()) return demoFleet()

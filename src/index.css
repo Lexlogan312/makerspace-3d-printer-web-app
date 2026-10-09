@@ -56,7 +56,7 @@
   --idle: #8a9198;
   --select: #161b20;
   --select-ink: #f8faf9;
-  --focus: #161b20;
+  --focus: #cf5f08;           /* focus rings wear the readout amber */
   --shadow: 0 1px 2px rgb(20 35 45 / 0.05), 0 14px 34px -16px rgb(20 40 55 / 0.28);
   --shadow-hover: 0 2px 4px rgb(20 35 45 / 0.06), 0 26px 46px -20px rgb(20 40 55 / 0.38);
   --aurora-1: rgb(62 224 136 / 0.32);
@@ -104,7 +104,7 @@
   --idle: #7d858c;
   --select: #eceeea;
   --select-ink: #121518;
-  --focus: #eceeea;
+  --focus: #ff9233;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 14px 34px -16px rgb(0 0 0 / 0.75);
   --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 26px 46px -20px rgb(0 0 0 / 0.85);
   --aurora-1: rgb(69 230 144 / 0.13);
@@ -356,6 +356,7 @@ dialog.sheet[open] > .sheet-body {
 
 /* Centered dialogs (staff forms). */
 dialog.panel-dialog {
+  margin: auto; /* the CSS reset zeroes dialog margins, which un-centres them */
   border: 0;
   padding: 0;
   background: transparent;

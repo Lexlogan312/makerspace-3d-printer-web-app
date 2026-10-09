@@ -1,5 +1,6 @@
-import { ChartBarIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
+import { ChartBarIcon, CircleNotchIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { AuthShell } from '../../components/AuthShell'
 import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
 import { Button } from '../../components/ui'
 import { signOut, useIsAdmin, useSession } from '../../data/auth'
@@ -19,7 +20,14 @@ export default function StaffLayout() {
   const navigate = useNavigate()
 
   if (loading) {
-    return <div className="grid min-h-[100dvh] place-items-center text-sm text-ink-3" role="status">Checking your sign-in</div>
+    return (
+      <div className="grid min-h-[100dvh] place-items-center" role="status">
+        <span className="glass glass-strong flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm text-ink-2">
+          <CircleNotchIcon size={16} className="animate-spin" />
+          Checking your sign-in
+        </span>
+      </div>
+    )
   }
   if (!staff) return <Navigate to="/staff/login" replace state={{ from: location.pathname }} />
 
@@ -29,20 +37,30 @@ export default function StaffLayout() {
   }
 
   if (admin.isPending) {
-    return <div className="grid min-h-[100dvh] place-items-center text-sm text-ink-3" role="status">Checking your access</div>
+    return (
+      <div className="grid min-h-[100dvh] place-items-center" role="status">
+        <span className="glass glass-strong flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm text-ink-2">
+          <CircleNotchIcon size={16} className="animate-spin" />
+          Checking your access
+        </span>
+      </div>
+    )
   }
   if (admin.data === false || admin.isError) {
     return (
-      <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-4 px-6">
-        <h1 className="text-2xl font-semibold tracking-[-0.02em]">This account isn't a staff account</h1>
-        <p className="text-ink-2">
-          You're signed in as <strong className="text-ink">{staff.email}</strong>, but it isn't on the makerspace staff
-          list. Ask the makerspace technician to add you.
-        </p>
-        <Button variant="primary" onClick={() => void doSignOut()} icon={<SignOutIcon size={16} />} className="w-fit">
+      <AuthShell
+        title="This account isn't a staff account"
+        subtitle={
+          <>
+            You're signed in as <strong className="font-medium text-ink">{staff.email}</strong>, but it isn't on the makerspace
+            staff list. Ask the makerspace technician to add you.
+          </>
+        }
+      >
+        <Button variant="primary" onClick={() => void doSignOut()} icon={<SignOutIcon size={16} />} className="h-11 w-fit">
           Sign out
         </Button>
-      </main>
+      </AuthShell>
     )
   }
 

@@ -1,4 +1,4 @@
-import { XIcon } from '@phosphor-icons/react'
+import { CameraIcon, XIcon } from '@phosphor-icons/react'
 import { Lamp } from '../../components/Lamp'
 import { Swatch } from '../../components/Swatch'
 import type { ColorOption, Phase, SortMode, StatusFilter } from '../../lib/printers'
@@ -23,6 +23,8 @@ export function Filters({
   onColor,
   sort,
   onSort,
+  photos,
+  onPhotos,
 }: {
   status: StatusFilter
   onStatus: (s: StatusFilter) => void
@@ -32,15 +34,18 @@ export function Filters({
   onColor: (c: string | null) => void
   sort: SortMode
   onSort: (s: SortMode) => void
+  /** Camera thumbnails on printing tiles (off by default: each photo is ~100 KB). */
+  photos: boolean
+  onPhotos: (on: boolean) => void
 }) {
   return (
     <div className="glass glass-strong glass-blur sticky top-[max(0.5rem,env(safe-area-inset-top))] z-20 flex flex-col gap-2 rounded-[26px] p-2">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         {/* Status: a segmented control (radio group) on frosted glass. */}
         <div
           role="radiogroup"
           aria-label="Show printers"
-          className="grid w-full shrink-0 grid-cols-3 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:w-auto"
+          className="grid min-w-0 flex-1 grid-cols-3 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:flex-none"
         >
           {STATUS.map((s) => {
             const on = status === s.id
@@ -63,6 +68,20 @@ export function Filters({
           })}
         </div>
 
+        <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          aria-pressed={photos}
+          onClick={() => onPhotos(!photos)}
+          title={photos ? 'Hide camera photos' : 'Show camera photos of printing printers'}
+          className={`flex h-12 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors ${
+            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-2 ring-inset ring-led/70' : 'glass text-ink-2 hover:text-ink'
+          }`}
+        >
+          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-led' : ''} />
+          <span className="sr-only sm:not-sr-only">Photos</span>
+        </button>
+
         {/* Phones always sort open-first; the choice only appears where there's room. */}
         <label className="hidden shrink-0 items-center gap-2 text-sm text-ink-2 md:flex">
           Sort
@@ -75,6 +94,7 @@ export function Filters({
             <option value="name">Name</option>
           </select>
         </label>
+        </div>
       </div>
 
       {/* Filament colour: one row that scrolls sideways, fading at the edge when there's more. */}

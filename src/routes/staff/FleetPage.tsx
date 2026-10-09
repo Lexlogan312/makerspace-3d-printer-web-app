@@ -319,7 +319,7 @@ export default function FleetPage() {
           </div>
 
           {/* Phones: one card per printer. */}
-          <ul className="flex flex-col gap-2.5 md:hidden">
+          <ul className="grid gap-2.5 md:grid-cols-2 md:gap-3 lg:hidden">
             {visible.map((p) => (
               <li key={p.id} className="flex flex-col gap-3 glass rounded-[var(--radius-tile)] p-4">
                 <div className="flex items-start justify-between gap-3">
@@ -336,7 +336,7 @@ export default function FleetPage() {
           </ul>
 
           {/* Tablet and up: a table. */}
-          <div className="hidden overflow-x-auto glass rounded-[var(--radius-tile)] md:block">
+          <div className="hidden overflow-x-auto glass rounded-[var(--radius-tile)] lg:block">
             <table className="w-full min-w-[880px] text-left">
               <thead className="border-b border-line bg-panel-2 text-xs font-medium text-ink-3">
                 <tr>

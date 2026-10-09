@@ -15,6 +15,8 @@ export interface PrinterStatusRow {
   is_online: boolean
   last_seen: string // ISO timestamp
   print_error: number
+  /** When the relay last saved a camera photo (printing printers only; see migration 07). */
+  snapshot_at?: string | null
 }
 
 /** A printer as the public board sees it. */
@@ -66,6 +68,8 @@ export interface PrintJob {
   filament_color: string | null
   filament_color_name: string | null
   print_error: number
+  /** When the relay last saved a camera photo (printing printers only; see migration 07). */
+  snapshot_at?: string | null
 }
 
 export interface Heartbeat {

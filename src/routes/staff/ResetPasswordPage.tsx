@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { AuthShell } from '../../components/AuthShell'
 import { Link, useNavigate } from 'react-router'
 import { Banner, Button, Field, TextInput } from '../../components/ui'
 import { supabase } from '../../lib/supabase'
@@ -34,10 +35,9 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col justify-center gap-6 px-5 py-10">
-      <h1 className="text-2xl font-semibold tracking-[-0.02em]">Choose a new password</h1>
+    <AuthShell title="Choose a new password">
       {!ready ? (
-        <Banner tone="warning" title="This link has expired or was already used">
+        <Banner inset tone="warning" title="This link has expired or was already used">
           <Link to="/staff/login" className="font-medium text-ink underline">
             Request a new reset link
           </Link>
@@ -56,6 +56,6 @@ export default function ResetPasswordPage() {
           </Button>
         </form>
       )}
-    </main>
+    </AuthShell>
   )
 }

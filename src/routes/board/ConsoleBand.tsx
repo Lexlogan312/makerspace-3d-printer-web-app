@@ -49,7 +49,7 @@ export function ConsoleBand({
 
   return (
     <section aria-label="Printer availability" className="flex flex-col gap-5">
-      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-4 sm:gap-6">
             <span
@@ -81,7 +81,7 @@ export function ConsoleBand({
         </div>
 
         {upNext.length > 0 && (
-          <div className="flex flex-col gap-1.5 rounded-[20px] bg-tint-1 p-2 ring-1 ring-inset ring-hair md:w-[23rem]">
+          <div className="flex flex-col gap-1.5 rounded-[20px] bg-tint-1 p-2 ring-1 ring-inset ring-hair lg:w-[23rem]">
             <h2 className="px-2 pt-1 text-[0.8125rem] font-medium text-ink-2">{none ? 'Next to free up' : 'Next to finish'}</h2>
             <ul className="flex flex-col gap-1">
               {upNext.map((v, i) => (

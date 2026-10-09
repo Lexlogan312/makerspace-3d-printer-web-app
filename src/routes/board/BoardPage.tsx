@@ -64,14 +64,16 @@ export default function BoardPage() {
   const [status, setStatus] = useState<StatusFilter>('all')
   const [chosenColor, setColor] = useState<string | null>(null)
   const [sort, setSort] = useState<SortMode>(() => readPref('sort', ['available', 'name'] as const, 'available'))
+  const [photos, setPhotos] = useState(() => readPref('photos', ['on', 'off'] as const, 'off') === 'on')
 
   useEffect(() => {
     try {
       localStorage.setItem('sort', sort)
+      localStorage.setItem('photos', photos ? 'on' : 'off')
     } catch {
       /* not remembered */
     }
-  }, [sort])
+  }, [sort, photos])
 
   // The displays power on once, when the first data arrives.
   const hasData = Boolean(data)
@@ -193,10 +195,12 @@ export default function BoardPage() {
               onColor={setColor}
               sort={sort}
               onSort={setSort}
+              photos={photos}
+              onPhotos={setPhotos}
             />
 
             {shown.length === 0 ? (
-              <div className="flex flex-col items-start gap-3 rounded-[var(--radius-tile)] border border-dashed border-line-strong p-6">
+              <div className="glass flex flex-col items-start gap-3 rounded-[var(--radius-tile)] p-6">
                 <p className="text-ink">
                   {status === 'available' && !color
                     ? 'Every printer is busy right now.'
@@ -217,7 +221,7 @@ export default function BoardPage() {
               <LayoutGroup>
                 <ul aria-label="Printers" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
                   {shown.map((v, i) => (
-                    <PrinterTile key={v.printer.id} view={v} now={now} index={i} onOpen={openPrinter} />
+                    <PrinterTile key={v.printer.id} view={v} now={now} index={i} showPhoto={photos} onOpen={openPrinter} />
                   ))}
                 </ul>
               </LayoutGroup>
