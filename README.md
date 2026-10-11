@@ -49,13 +49,13 @@ which is handy for presentations and staff training.
 
 ## Database requirements
 
-Run the relay repo's `sql/` migrations `01` through `07` in order (each is safe to re-run). The
+Run the relay repo's `sql/` migrations `01` through `08` in order (each is safe to re-run). The
 app depends on:
 - **Public reads:** `printers` and `printer_status`, with Realtime turned on for both.
 - **Staff-only views:** the analytics views from `02` and `04`.
 - **Filament columns:** from `05`.
 - **`add_printer` function:** from `06`.
-- **Camera snapshots:** `printer_status.snapshot_at` and the private `printer-snapshots` bucket, from `07`.
+- **Camera photos:** `printer_status.snapshot_at` and the `printer-snapshots` bucket from `07`, and `watch_printer()` (faster photos while a printer's details are open) from `08`.
   Photos are public (students check their builds). The board reads `snapshot_at`, so run `07` before deploying this version.
 
 `06` also removes job names from the public status table, so the relay must be updated first.

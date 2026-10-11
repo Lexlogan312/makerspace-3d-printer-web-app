@@ -35,7 +35,7 @@ export const PrinterTile = memo(function PrinterTile({
   const out = view.phase === 'offline' || view.phase === 'maintenance'
   const busy = view.phase === 'printing' || view.phase === 'preparing' || view.phase === 'paused'
   const filament = filamentText(view)
-  const photo = busy ? freshSnapshot(view.printer.status?.snapshot_at, now) : null
+  const photo = out ? null : freshSnapshot(view.printer.status?.snapshot_at, now)
 
   return (
     <m.li

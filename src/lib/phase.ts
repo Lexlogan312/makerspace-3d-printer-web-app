@@ -73,7 +73,7 @@ export function spoken(v: PrinterView, now: Date): string {
   parts.push(l.detail)
   const f = filamentText(v)
   if (f) parts.push(f)
-  if (v.printer.status?.snapshot_at && (v.phase === 'printing' || v.phase === 'preparing' || v.phase === 'paused')) {
+  if (v.printer.status?.snapshot_at && v.phase !== 'offline' && v.phase !== 'maintenance') {
     parts.push('Camera photo in details')
   }
   return parts.join('. ')
