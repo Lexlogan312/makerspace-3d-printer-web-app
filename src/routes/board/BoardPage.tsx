@@ -3,6 +3,7 @@ import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
+import { DataModeToggle } from '../../components/DataModeToggle'
 import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
 import { useFleet, useNow, type LiveState } from '../../data/fleet'
 import { env, SHOW_DEMO_NOTICE } from '../../lib/env'
@@ -232,7 +233,8 @@ export default function BoardPage() {
 
       <footer className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 pb-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>Makerspace Printers, Ohio Northern University. Status comes straight from the printers.</p>
-        <div className="-ml-3 flex items-center gap-1 sm:ml-0 sm:-mr-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:-mr-3">
+          <DataModeToggle />
           <ThemeButton tone="ground" label />
           <Link to="/staff" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-ink-2 hover:bg-tint-1 hover:text-ink">
             <LockSimpleIcon size={14} />

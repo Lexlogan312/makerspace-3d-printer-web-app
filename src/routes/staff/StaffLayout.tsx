@@ -1,6 +1,7 @@
 import { ChartBarIcon, CircleNotchIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { AuthShell } from '../../components/AuthShell'
+import { DataModeToggle } from '../../components/DataModeToggle'
 import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
 import { Button } from '../../components/ui'
 import { signOut, useIsAdmin, useSession } from '../../data/auth'
@@ -111,6 +112,9 @@ export default function StaffLayout() {
       <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-3 py-6 sm:px-6">
         <Outlet />
       </main>
+      <footer className="mx-auto flex w-full max-w-[1400px] justify-end px-3 pb-8 text-sm sm:px-6 print:hidden">
+        <DataModeToggle />
+      </footer>
     </div>
   )
 }

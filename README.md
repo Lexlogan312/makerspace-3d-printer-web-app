@@ -55,7 +55,7 @@ app depends on:
 - **Staff-only views:** the analytics views from `02` and `04`.
 - **Filament columns:** from `05`.
 - **`add_printer` function:** from `06`.
-- **Camera photos:** `printer_status.snapshot_at` and the `printer-snapshots` bucket from `07`, and `watch_printer()` (faster photos while a printer's details are open) from `08`.
+- **Camera photos:** `printer_status.snapshot_at` and the `printer-snapshots` bucket from `07`, and the faster photos while a printer's details are open use Realtime Presence on the `camera-watch` channel (no SQL needed).
   Photos are public (students check their builds). The board reads `snapshot_at`, so run `07` before deploying this version.
 
 `06` also removes job names from the public status table, so the relay must be updated first.
