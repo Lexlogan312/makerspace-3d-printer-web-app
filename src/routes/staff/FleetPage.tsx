@@ -1,13 +1,13 @@
 import { EyeIcon, EyeSlashIcon, PencilSimpleIcon, PlusIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react'
 import { useMemo, useState, type FormEvent } from 'react'
-import { Lamp } from '../../components/Lamp'
+import { StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
 import { Banner, Button, Dialog, Field, PageTitle, Select, TextInput } from '../../components/ui'
 import { useNow } from '../../data/fleet'
 import { DemoWriteError, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useStaffFleet, useUpdatePrinter } from '../../data/staff'
 import { ago, clock, plural } from '../../lib/format'
 import { describe } from '../../lib/printers'
-import { look, PHASE_FILTER_LABEL } from '../../lib/phase'
+import { isWorking, look } from '../../lib/phase'
 import { explain } from '../../lib/supabase'
 import type { DiscoveredPrinter, MaintenanceStatus, StaffPrinter } from '../../lib/types'
 
@@ -231,12 +231,12 @@ function StatusCell({ p, now }: { p: StaffPrinter; now: Date }) {
   const v = describe(p, now)
   const l = look(v, now)
   return (
-    <span className="flex items-center gap-2">
-      <Lamp phase={v.phase} />
-      <span className="min-w-0">
-        <span className="block text-sm font-medium text-ink">{PHASE_FILTER_LABEL[v.phase]}</span>
-        <span className="block truncate text-[0.8125rem] text-ink-3">{l.detail}</span>
+    <span className="flex min-w-0 flex-col items-start gap-1">
+      <span className="flex items-center gap-2">
+        <StatusLine phase={v.phase} label={l.label} />
+        {isWorking(v) && l.minutesLeft != null && <TimeLeft minutes={l.minutesLeft} className="text-base" />}
       </span>
+      {l.detail && <span className="block max-w-full truncate text-[0.8125rem] text-ink-3">{l.detail}</span>}
     </span>
   )
 }

@@ -1,708 +1,715 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-18T00:00:00Z",
+  "generatedAt": "2026-10-21T00:52:46+00:00",
   "title": "Design System: Polar Plate",
   "extensions": {
     "colorMeta": {
+      "busy": {
+        "role": "primary",
+        "displayName": "ONU Orange",
+        "canonical": "#f37021",
+        "dark": "#ff8a3d",
+        "tonalRamp": [
+          "#491e04",
+          "#793207",
+          "#ae4709",
+          "#e35d0c",
+          "#f47c34",
+          "#f79e69",
+          "#fac4a3",
+          "#feefe7"
+        ]
+      },
+      "busy-ink": {
+        "role": "primary",
+        "displayName": "Burnt Orange Ink",
+        "canonical": "#a8470c",
+        "dark": "#ffab70",
+        "tonalRamp": [
+          "#471e05",
+          "#773208",
+          "#ab480c",
+          "#e05f10",
+          "#f17d37",
+          "#f49f6b",
+          "#f9c4a5",
+          "#fdf0e7"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Orange",
+        "canonical": "#f37021",
+        "dark": "#ff8a3d",
+        "tonalRamp": [
+          "#491e04",
+          "#793207",
+          "#ae4709",
+          "#e35d0c",
+          "#f47c34",
+          "#f79e69",
+          "#fac4a3",
+          "#feefe7"
+        ]
+      },
+      "open": {
+        "role": "secondary",
+        "displayName": "Open Green",
+        "canonical": "#1f9d55",
+        "dark": "#34c776",
+        "tonalRamp": [
+          "#0d4023",
+          "#156a3a",
+          "#1e9953",
+          "#28c86c",
+          "#4cdc8a",
+          "#7be5a8",
+          "#aeefca",
+          "#eafbf1"
+        ]
+      },
+      "open-ink": {
+        "role": "secondary",
+        "displayName": "Deep Open Green",
+        "canonical": "#137040",
+        "dark": "#5fdc96",
+        "tonalRamp": [
+          "#0b4125",
+          "#126d3e",
+          "#1b9d5a",
+          "#23cd75",
+          "#48e091",
+          "#78e8ae",
+          "#acf1cd",
+          "#e9fbf2"
+        ]
+      },
+      "alert": {
+        "role": "secondary",
+        "displayName": "Signal Red",
+        "canonical": "#dc3a42",
+        "dark": "#ff6363",
+        "tonalRamp": [
+          "#410c0e",
+          "#6c1318",
+          "#9c1c22",
+          "#cc242c",
+          "#df4951",
+          "#e7797e",
+          "#f0adb0",
+          "#fbe9ea"
+        ]
+      },
+      "alert-ink": {
+        "role": "secondary",
+        "displayName": "Deep Signal Red",
+        "canonical": "#b0222c",
+        "dark": "#ff9a9a",
+        "tonalRamp": [
+          "#400c10",
+          "#6b151b",
+          "#9a1e26",
+          "#c92732",
+          "#dc4b56",
+          "#e57a82",
+          "#efaeb2",
+          "#fbeaeb"
+        ]
+      },
+      "idle": {
+        "role": "secondary",
+        "displayName": "Cool Ash",
+        "canonical": "#a3a9b4",
+        "dark": "#5f6672",
+        "tonalRamp": [
+          "#22252a",
+          "#393e46",
+          "#525965",
+          "#6c7484",
+          "#89919f",
+          "#a8aeb8",
+          "#cacdd3",
+          "#f1f2f4"
+        ]
+      },
+      "idle-ink": {
+        "role": "secondary",
+        "displayName": "Slate Ink",
+        "canonical": "#5b6372",
+        "dark": "#a4abb7",
+        "tonalRamp": [
+          "#22252b",
+          "#393e47",
+          "#525966",
+          "#6a7485",
+          "#8890a0",
+          "#a7adb9",
+          "#c9cdd4",
+          "#f1f2f4"
+        ]
+      },
       "ground": {
         "role": "neutral",
         "displayName": "Cool Ground",
-        "canonical": "#eef1f4",
-        "dark": "#0a0c10",
-        "cssVar": "--ground",
+        "canonical": "#eef0f3",
+        "dark": "#0b0c0f",
         "tonalRamp": [
-          "#1e262e",
-          "#354352",
-          "#4c6175",
-          "#637e99",
-          "#859bb0",
-          "#a9b8c7",
-          "#ccd5de",
+          "#20252d",
+          "#353e4b",
+          "#4c596c",
+          "#63748d",
+          "#8190a6",
+          "#a2adbe",
+          "#c6cdd7",
+          "#f0f2f4"
+        ]
+      },
+      "bg-top": {
+        "role": "neutral",
+        "displayName": "Backdrop Top",
+        "canonical": "#f5f6f8",
+        "dark": "#0e0f12",
+        "tonalRamp": [
+          "#20242d",
+          "#353c4b",
+          "#4c566c",
+          "#63718d",
+          "#818ea7",
+          "#a2abbe",
+          "#c6ccd7",
+          "#f0f2f4"
+        ]
+      },
+      "bg-bottom": {
+        "role": "neutral",
+        "displayName": "Backdrop Bottom",
+        "canonical": "#e6e9ee",
+        "dark": "#08090b",
+        "tonalRamp": [
+          "#1f242e",
+          "#343d4c",
+          "#4a576d",
+          "#61728f",
+          "#7f8fa8",
+          "#a1acbf",
+          "#c5ccd8",
           "#f0f2f5"
+        ]
+      },
+      "glow-1": {
+        "role": "neutral",
+        "displayName": "Cyan Glow",
+        "canonical": "rgb(120 200 235 / 0.18)",
+        "dark": "rgb(80 170 210 / 0.07)",
+        "tonalRamp": [
+          "#0a3143",
+          "#10526f",
+          "#1876a0",
+          "#1f9bd1",
+          "#44b3e3",
+          "#75c7eb",
+          "#abddf2",
+          "#e9f6fc"
+        ]
+      },
+      "glow-2": {
+        "role": "neutral",
+        "displayName": "Periwinkle Glow",
+        "canonical": "rgb(110 150 255 / 0.16)",
+        "dark": "rgb(90 120 255 / 0.11)",
+        "tonalRamp": [
+          "#00154c",
+          "#002380",
+          "#0033b8",
+          "#0042f0",
+          "#2964ff",
+          "#618dff",
+          "#9eb9ff",
+          "#e5edff"
         ]
       },
       "panel": {
         "role": "neutral",
-        "displayName": "Frosted Glass",
+        "displayName": "Frosted White",
         "canonical": "rgb(255 255 255 / 0.62)",
-        "dark": "rgb(28 32 38 / 0.55)",
-        "cssVar": "--panel",
+        "dark": "rgb(255 255 255 / 0.055)",
         "tonalRamp": [
           "#262626",
-          "#434343",
-          "#616161",
-          "#7e7e7e",
-          "#9b9b9b",
-          "#b8b8b8",
-          "#d5d5d5",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
           "#f2f2f2"
         ]
       },
       "panel-strong": {
         "role": "neutral",
-        "displayName": "Strong Glass",
-        "canonical": "rgb(255 255 255 / 0.8)",
-        "dark": "rgb(20 23 28 / 0.82)",
-        "cssVar": "--panel-strong",
+        "displayName": "Strong Frost",
+        "canonical": "rgb(255 255 255 / 0.84)",
+        "dark": "rgb(24 26 31 / 0.86)",
         "tonalRamp": [
           "#262626",
-          "#434343",
-          "#616161",
-          "#7e7e7e",
-          "#9b9b9b",
-          "#b8b8b8",
-          "#d5d5d5",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
           "#f2f2f2"
         ]
       },
       "panel-solid": {
         "role": "neutral",
-        "displayName": "Solid Glass Fallback",
-        "canonical": "#fbfcfd",
-        "dark": "#15181d",
-        "cssVar": "--panel-solid",
+        "displayName": "Solid White",
+        "canonical": "#ffffff",
+        "dark": "#17191d",
         "tonalRamp": [
-          "#192633",
-          "#2d435a",
-          "#406181",
-          "#547ea8",
-          "#799bbc",
-          "#a0b8d0",
-          "#c7d5e3",
-          "#eef2f7"
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
+          "#f2f2f2"
         ]
       },
       "panel-2": {
         "role": "neutral",
         "displayName": "Recess",
-        "canonical": "rgb(17 22 30 / 0.04)",
+        "canonical": "rgb(15 23 42 / 0.04)",
         "dark": "rgb(255 255 255 / 0.04)",
-        "cssVar": "--panel-2",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "glass-edge": {
         "role": "neutral",
-        "displayName": "Lit Edge",
+        "displayName": "Glass Edge",
         "canonical": "rgb(255 255 255 / 0.9)",
-        "dark": "rgb(255 255 255 / 0.07)",
-        "cssVar": "--glass-edge",
+        "dark": "rgb(255 255 255 / 0.08)",
         "tonalRamp": [
           "#262626",
-          "#434343",
-          "#616161",
-          "#7e7e7e",
-          "#9b9b9b",
-          "#b8b8b8",
-          "#d5d5d5",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Raised White",
+        "canonical": "#ffffff",
+        "dark": "rgb(255 255 255 / 0.12)",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
           "#f2f2f2"
         ]
       },
       "tint-1": {
         "role": "neutral",
-        "displayName": "Tint",
-        "canonical": "rgb(17 22 30 / 0.045)",
+        "displayName": "Wash",
+        "canonical": "rgb(15 23 42 / 0.045)",
         "dark": "rgb(255 255 255 / 0.05)",
-        "cssVar": "--tint-1",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "tint-2": {
         "role": "neutral",
-        "displayName": "Deeper Tint",
-        "canonical": "rgb(17 22 30 / 0.085)",
+        "displayName": "Deep Wash",
+        "canonical": "rgb(15 23 42 / 0.085)",
         "dark": "rgb(255 255 255 / 0.09)",
-        "cssVar": "--tint-2",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
-        ]
-      },
-      "raise": {
-        "role": "neutral",
-        "displayName": "Raise",
-        "canonical": "#ffffff",
-        "dark": "rgb(255 255 255 / 0.12)",
-        "cssVar": "--raise",
-        "tonalRamp": [
-          "#262626",
-          "#434343",
-          "#616161",
-          "#7e7e7e",
-          "#9b9b9b",
-          "#b8b8b8",
-          "#d5d5d5",
-          "#f2f2f2"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "hair": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "rgb(17 22 30 / 0.08)",
-        "dark": "rgb(255 255 255 / 0.07)",
-        "cssVar": "--hair",
+        "canonical": "rgb(15 23 42 / 0.08)",
+        "dark": "rgb(255 255 255 / 0.08)",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "line": {
         "role": "neutral",
-        "displayName": "Line",
-        "canonical": "rgb(17 22 30 / 0.09)",
+        "displayName": "Rule",
+        "canonical": "rgb(15 23 42 / 0.09)",
         "dark": "rgb(255 255 255 / 0.08)",
-        "cssVar": "--line",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "line-strong": {
         "role": "neutral",
-        "displayName": "Strong Line",
-        "canonical": "rgb(17 22 30 / 0.18)",
-        "dark": "rgb(255 255 255 / 0.15)",
-        "cssVar": "--line-strong",
+        "displayName": "Strong Rule",
+        "canonical": "rgb(15 23 42 / 0.18)",
+        "dark": "rgb(255 255 255 / 0.16)",
         "tonalRamp": [
-          "#1c2431",
-          "#313f56",
-          "#465a7b",
-          "#5b76a0",
-          "#7f94b7",
-          "#a4b3cc",
-          "#cad2e1",
-          "#eff1f6"
+          "#141f38",
+          "#22335e",
+          "#304a87",
+          "#3f61b1",
+          "#617fc7",
+          "#8ba1d5",
+          "#b8c5e6",
+          "#ecf0f8"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#12161c",
-        "dark": "#eef0f3",
-        "cssVar": "--ink",
+        "canonical": "#0f1218",
+        "dark": "#f3f4f6",
         "tonalRamp": [
-          "#1e252f",
-          "#354052",
-          "#4c5c76",
-          "#627899",
-          "#8596b1",
-          "#a9b5c7",
-          "#ccd3de",
-          "#eff2f5"
+          "#1d232f",
+          "#313b4e",
+          "#475571",
+          "#5c6f94",
+          "#7b8cad",
+          "#9eaac2",
+          "#c3cbda",
+          "#eff1f5"
         ]
       },
       "ink-2": {
         "role": "neutral",
-        "displayName": "Secondary Ink",
-        "canonical": "#454c56",
-        "dark": "#aab0b9",
-        "cssVar": "--ink-2",
+        "displayName": "Slate",
+        "canonical": "#485060",
+        "dark": "#b3b9c4",
         "tonalRamp": [
-          "#22262a",
-          "#3c424b",
-          "#565f6b",
-          "#707b8b",
-          "#9099a6",
-          "#b0b7c0",
-          "#d1d4da",
-          "#f1f2f4"
+          "#21242c",
+          "#373d49",
+          "#4f5769",
+          "#677289",
+          "#858fa3",
+          "#a5acbb",
+          "#c8ccd5",
+          "#f0f2f4"
         ]
       },
       "ink-3": {
         "role": "neutral",
-        "displayName": "Tertiary Ink",
-        "canonical": "#5b626c",
-        "dark": "#8d949e",
-        "cssVar": "--ink-3",
+        "displayName": "Muted Slate",
+        "canonical": "#636b7a",
+        "dark": "#8b929f",
         "tonalRamp": [
-          "#23262a",
-          "#3e4249",
-          "#585f69",
-          "#737c88",
-          "#9299a3",
-          "#b2b7be",
-          "#d2d4d9",
-          "#f1f2f3"
+          "#22252a",
+          "#393e46",
+          "#525965",
+          "#6b7484",
+          "#89919f",
+          "#a8adb8",
+          "#cacdd4",
+          "#f1f2f4"
         ]
       },
       "select": {
         "role": "neutral",
-        "displayName": "Selection Ink",
-        "canonical": "#12161c",
-        "dark": "#eef0f3",
-        "cssVar": "--select",
+        "displayName": "Select",
+        "canonical": "#0f1218",
+        "dark": "#f3f4f6",
         "tonalRamp": [
-          "#1e252f",
-          "#354052",
-          "#4c5c76",
-          "#627899",
-          "#8596b1",
-          "#a9b5c7",
-          "#ccd3de",
-          "#eff2f5"
+          "#1d232f",
+          "#313b4e",
+          "#475571",
+          "#5c6f94",
+          "#7b8cad",
+          "#9eaac2",
+          "#c3cbda",
+          "#eff1f5"
         ]
       },
       "select-ink": {
         "role": "neutral",
-        "displayName": "On Selection",
-        "canonical": "#fbfcfd",
-        "dark": "#101317",
-        "cssVar": "--select-ink",
+        "displayName": "Select Ink",
+        "canonical": "#ffffff",
+        "dark": "#0b0c0f",
         "tonalRamp": [
-          "#192633",
-          "#2d435a",
-          "#406181",
-          "#547ea8",
-          "#799bbc",
-          "#a0b8d0",
-          "#c7d5e3",
-          "#eef2f7"
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b0b0b0",
+          "#cfcfcf",
+          "#f2f2f2"
         ]
       },
-      "open": {
-        "role": "primary",
-        "displayName": "Open Green",
-        "canonical": "#12a05b",
-        "dark": "#3ccf7f",
-        "cssVar": "--open",
-        "tonalRamp": [
-          "#084527",
-          "#0e7945",
-          "#14ae63",
-          "#19e281",
-          "#4beb9d",
-          "#7ff1ba",
-          "#b4f7d6",
-          "#e8fcf3"
-        ]
-      },
-      "open-ink": {
-        "role": "primary",
-        "displayName": "Open Green Ink",
-        "canonical": "#0f7a45",
-        "dark": "#5ee398",
-        "cssVar": "--open-ink",
-        "tonalRamp": [
-          "#084427",
-          "#0f7844",
-          "#15ac61",
-          "#1ce07f",
-          "#4de99c",
-          "#80efb8",
-          "#b4f6d5",
-          "#e8fcf2"
-        ]
-      },
-      "busy": {
-        "role": "primary",
-        "displayName": "Busy Amber",
-        "canonical": "#ef7d1a",
-        "dark": "#ff9a3d",
-        "cssVar": "--busy",
-        "tonalRamp": [
-          "#482405",
-          "#7e3f09",
-          "#b45b0d",
-          "#eb7610",
-          "#f29544",
-          "#f6b47a",
-          "#fad3b1",
-          "#fdf1e7"
-        ]
-      },
-      "busy-ink": {
-        "role": "primary",
-        "displayName": "Busy Amber Ink",
-        "canonical": "#a8530b",
-        "dark": "#ffb877",
-        "cssVar": "--busy-ink",
-        "tonalRamp": [
-          "#482305",
-          "#7f3e08",
-          "#b55a0c",
-          "#ec750f",
-          "#f39443",
-          "#f6b37a",
-          "#fad2b0",
-          "#fdf1e7"
-        ]
-      },
-      "alert": {
-        "role": "primary",
-        "displayName": "Alert Red",
-        "canonical": "#dc3a3a",
-        "dark": "#ff6b6b",
-        "cssVar": "--alert",
-        "tonalRamp": [
-          "#410c0c",
-          "#721414",
-          "#a41d1d",
-          "#d52626",
-          "#e15555",
-          "#ea8686",
-          "#f2b8b8",
-          "#fbe9e9"
-        ]
-      },
-      "alert-ink": {
-        "role": "primary",
-        "displayName": "Alert Red Ink",
-        "canonical": "#b42727",
-        "dark": "#ff9b9b",
-        "cssVar": "--alert-ink",
-        "tonalRamp": [
-          "#3f0e0e",
-          "#6f1818",
-          "#9f2222",
-          "#cf2d2d",
-          "#db5a5a",
-          "#e68a8a",
-          "#f0baba",
-          "#faeaea"
-        ]
-      },
-      "idle": {
-        "role": "primary",
-        "displayName": "Idle Grey",
-        "canonical": "#9097a1",
-        "dark": "#6a717b",
-        "cssVar": "--idle",
-        "tonalRamp": [
-          "#232629",
-          "#3e4249",
-          "#595f69",
-          "#737c88",
-          "#9399a3",
-          "#b2b7be",
-          "#d2d4d9",
-          "#f1f2f3"
-        ]
-      },
-      "idle-ink": {
-        "role": "primary",
-        "displayName": "Idle Grey Ink",
-        "canonical": "#5b626c",
-        "dark": "#a1a8b2",
-        "cssVar": "--idle-ink",
-        "tonalRamp": [
-          "#23262a",
-          "#3e4249",
-          "#585f69",
-          "#737c88",
-          "#9299a3",
-          "#b2b7be",
-          "#d2d4d9",
-          "#f1f2f3"
-        ]
-      },
-      "focus": {
-        "role": "primary",
-        "displayName": "Focus Amber",
-        "canonical": "#ef7d1a",
-        "dark": "#ff9a3d",
-        "cssVar": "--focus",
-        "tonalRamp": [
-          "#482405",
-          "#7e3f09",
-          "#b45b0d",
-          "#eb7610",
-          "#f29544",
-          "#f6b47a",
-          "#fad3b1",
-          "#fdf1e7"
-        ]
-      },
-      "aurora-green": {
+      "series-1": {
         "role": "tertiary",
-        "displayName": "Aurora Green",
-        "canonical": "rgb(62 210 130 / 0.34)",
-        "dark": "rgb(60 207 127 / 0.14)",
-        "cssVar": "--aurora-1",
-        "tonalRamp": [
-          "#0e3e24",
-          "#196d40",
-          "#259d5c",
-          "#30cc77",
-          "#5dd996",
-          "#8ce4b4",
-          "#bbefd3",
-          "#eafaf2"
-        ]
-      },
-      "aurora-amber": {
-        "role": "tertiary",
-        "displayName": "Aurora Amber",
-        "canonical": "rgb(255 150 50 / 0.26)",
-        "dark": "rgb(255 154 61 / 0.12)",
-        "cssVar": "--aurora-2",
-        "tonalRamp": [
-          "#4c2500",
-          "#874200",
-          "#c15e00",
-          "#fb7b00",
-          "#ff9837",
-          "#ffb671",
-          "#ffd4ab",
-          "#fff2e6"
-        ]
-      },
-      "aurora-blue": {
-        "role": "tertiary",
-        "displayName": "Aurora Blue",
-        "canonical": "rgb(90 160 255 / 0.32)",
-        "dark": "rgb(80 140 255 / 0.15)",
-        "cssVar": "--aurora-3",
-        "tonalRamp": [
-          "#00204c",
-          "#003987",
-          "#0052c1",
-          "#006bfb",
-          "#378cff",
-          "#71adff",
-          "#abcfff",
-          "#e6f0ff"
-        ]
-      },
-      "series-amber": {
-        "role": "secondary",
-        "displayName": "Series Amber",
-        "canonical": "#e2700f",
-        "dark": "#ff9a3c",
-        "cssVar": "--series-amber",
-        "tonalRamp": [
-          "#6e370a",
-          "#9e500f",
-          "#c96a17",
-          "#e8892f",
-          "#f5a95a",
-          "#f9c88f",
-          "#fce3c6",
-          "#fff6ec"
-        ],
-        "note": "Ramp is the project's own heat scale (--heat-7..--heat-1 light); dark mode inverts it."
-      },
-      "series-finished": {
-        "role": "secondary",
-        "displayName": "Finished Blue",
+        "displayName": "Series Blue",
         "canonical": "#2a78d6",
         "dark": "#3987e5",
-        "cssVar": "--series-1",
         "tonalRamp": [
           "#0c2440",
-          "#163f71",
-          "#1f5aa2",
-          "#2976d3",
-          "#5795df",
-          "#88b3e8",
-          "#b9d2f1",
+          "#153c6b",
+          "#1e569a",
+          "#2770c9",
+          "#4b8ddc",
+          "#7aabe5",
+          "#aecbef",
           "#eaf1fb"
         ]
       },
+      "series-amber": {
+        "role": "tertiary",
+        "displayName": "Series Amber",
+        "canonical": "#e2700f",
+        "dark": "#ff9a3c",
+        "tonalRamp": [
+          "#482405",
+          "#783b08",
+          "#ac550b",
+          "#e16f0f",
+          "#f28c36",
+          "#f5aa6b",
+          "#f9cba4",
+          "#fdf1e7"
+        ]
+      },
       "series-fail": {
-        "role": "secondary",
-        "displayName": "Fail Red",
+        "role": "tertiary",
+        "displayName": "Series Fail",
         "canonical": "#d03b3b",
         "dark": "#e66767",
-        "cssVar": "--series-fail",
         "tonalRamp": [
           "#3e0f0f",
-          "#6d1a1a",
-          "#9c2525",
-          "#cb3131",
-          "#d85d5d",
-          "#e48c8c",
-          "#efbbbb",
+          "#671919",
+          "#942424",
+          "#c12e2e",
+          "#d65252",
+          "#e07f7f",
+          "#ecb1b1",
           "#faeaea"
         ]
       },
       "series-cancel": {
-        "role": "secondary",
-        "displayName": "Cancel Violet",
+        "role": "tertiary",
+        "displayName": "Series Cancel",
         "canonical": "#9a6bd0",
         "dark": "#9085e9",
-        "cssVar": "--series-cancel",
         "tonalRamp": [
           "#25123a",
-          "#412066",
-          "#5d2f93",
-          "#793dbf",
-          "#9767cf",
-          "#b593dd",
-          "#d4bfeb",
+          "#3d1f61",
+          "#592c8b",
+          "#743ab6",
+          "#905ccb",
+          "#ad87d9",
+          "#cdb5e8",
           "#f2ecf9"
         ]
       }
     },
-    "themes": {
-      "attribute": "data-theme",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "note": "Light and dark are true opposites; frontmatter carries light values, colorMeta.*.dark the dark values."
-    },
     "typographyMeta": {
-      "display": {
-        "displayName": "Open Count",
-        "purpose": "The overview's big open count only (3.5rem phones, 4.5rem from sm)."
+      "stat-figure": {
+        "displayName": "Stat Figure",
+        "purpose": "The four summary counts (2.75rem phones, 3.25rem from sm)."
       },
       "time-left": {
         "displayName": "Time Left",
-        "purpose": "The one number per printing card (2rem phones, 2.25rem up; 3rem in the sheet; 1.375rem in timeline rows)."
+        "purpose": "Card time left (1.75rem to 2rem), sheet (3rem), schedule (1.125rem)."
       },
       "time-unit": {
         "displayName": "Time Unit",
-        "purpose": "Small grey 'h' and 'min' after the big digits."
+        "purpose": "'h' and 'min' beside a time, in ink-3."
       },
       "headline": {
-        "displayName": "Page Title",
-        "purpose": "Staff page titles (1.5rem phones)."
+        "displayName": "Headline",
+        "purpose": "Dialog titles, empty and error states."
+      },
+      "state-word": {
+        "displayName": "State Word",
+        "purpose": "The card's second row when there is no time: 'Open', 'Offline', 'Out of service', in the state's ink (1.0625rem phones, 1.1875rem from sm)."
       },
       "title": {
-        "displayName": "Sheet Title",
-        "purpose": "Sheet and dialog titles."
-      },
-      "card-state": {
-        "displayName": "Card Headline",
-        "purpose": "'Ready to print', 'No signal' and other non-timed card headlines, in the state's ink."
-      },
-      "card-name": {
-        "displayName": "Printer Name",
-        "purpose": "Card names, two lines reserved."
+        "displayName": "Title",
+        "purpose": "Printer names on cards."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Lists, counts, details."
+        "purpose": "Footers, descriptions; long copy caps at 60ch."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card detail line, schedule subline (type and % done), filament type, percentages."
       },
       "label": {
-        "displayName": "Status Word",
-        "purpose": "StatusLine word and progress percent."
+        "displayName": "Label",
+        "purpose": "Uppercase panel and page titles (0.6875rem on stat cards and schedule groups)."
       },
-      "code": {
-        "displayName": "Geist Mono",
-        "purpose": "Serials, IPs, URLs and error codes in the staff area only."
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Staff-only codes: serials, access codes, file names."
+      }
+    },
+    "heatRamp": {
+      "light": [
+        "rgb(15 23 42 / 0.05)",
+        "#fde4cf",
+        "#fbc89a",
+        "#f7a862",
+        "#ec8833",
+        "#cf6a17",
+        "#a2500f",
+        "#6e370a"
+      ],
+      "dark": [
+        "rgb(255 255 255 / 0.05)",
+        "#3a2a1b",
+        "#5a3714",
+        "#844a12",
+        "#b26318",
+        "#e07f22",
+        "#ff9a3c",
+        "#ffc88a"
+      ],
+      "purpose": "Staff analytics heatmap of printers printing by hour (orange because it counts printing)."
+    },
+    "chartGuides": {
+      "grid": {
+        "light": "rgb(15 23 42 / 0.07)",
+        "dark": "rgb(255 255 255 / 0.07)"
+      },
+      "axis": {
+        "light": "rgb(15 23 42 / 0.22)",
+        "dark": "rgb(255 255 255 / 0.2)"
       }
     },
     "shadows": [
       {
-        "name": "pane",
-        "value": "inset 0 0 0 1px var(--glass-edge), 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 30px -14px rgb(16 32 48 / 0.22)",
-        "dark": "inset 0 0 0 1px var(--glass-edge), 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -16px rgb(0 0 0 / 0.7)",
-        "purpose": "Every resting glass pane and card."
+        "name": "glass-rest",
+        "value": "inset 0 0 0 1px var(--glass-edge), 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 30px -14px rgb(15 23 42 / 0.18)",
+        "dark": "inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 34px -16px rgb(0 0 0 / 0.7)",
+        "purpose": "Every panel, card and the top bar."
       },
       {
-        "name": "pane-hover",
-        "value": "inset 0 0 0 1px var(--glass-edge), 0 2px 4px rgb(16 24 40 / 0.06), 0 22px 44px -18px rgb(16 32 48 / 0.32)",
-        "dark": "inset 0 0 0 1px var(--glass-edge), 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 44px -18px rgb(0 0 0 / 0.8)",
-        "purpose": "Cards on hover, with a 2px lift."
+        "name": "glass-lift",
+        "value": "inset 0 0 0 1px var(--glass-edge), 0 2px 4px rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(15 23 42 / 0.26)",
+        "dark": "inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.45), 0 22px 44px -18px rgb(0 0 0 / 0.8)",
+        "purpose": "Printer cards on hover, with a 2px rise."
       },
       {
-        "name": "raised-segment",
-        "value": "0 1px 3px rgb(15 25 35 / 0.16), inset 0 0 0 1px var(--hair)",
-        "purpose": "Selected segment, Photos switch on, active staff tab."
+        "name": "selected-control",
+        "value": "0 1px 3px rgb(15 23 42 / 0.12)",
+        "purpose": "Selected segment; 0.14 alpha on the selected filament row."
       },
       {
-        "name": "marker-cutout",
-        "value": "0 0 0 2px var(--panel-solid)",
-        "purpose": "Timeline markers sitting on the track."
-      },
-      {
-        "name": "glass-blur",
-        "value": "backdrop-filter: blur(22px) saturate(1.7)",
-        "purpose": "Only panes with content moving behind them: sticky filter bar, sheets, dialogs."
-      },
-      {
-        "name": "modal-backdrop",
-        "value": "background: rgb(12 18 24 / 0.28); backdrop-filter: blur(6px)",
-        "purpose": "Sheet and dialog backdrops."
+        "name": "just-changed",
+        "value": "0 0 0 2px var(--busy)",
+        "purpose": "A card whose state just changed, held then faded over 2.8s."
       }
     ],
     "materials": [
       {
-        "name": "aurora",
-        "value": "radial-gradient(42% 38% at 8% 4%, var(--aurora-1), transparent 70%), radial-gradient(38% 34% at 96% 10%, var(--aurora-2), transparent 70%), radial-gradient(46% 42% at 70% 92%, var(--aurora-3), transparent 72%), radial-gradient(40% 40% at 4% 80%, var(--aurora-2), transparent 70%)",
-        "purpose": "Fixed behind everything; removed with reduced transparency."
+        "name": "backdrop",
+        "value": "radial-gradient(55% 45% at 8% 0%, var(--glow-1), transparent 70%), radial-gradient(50% 50% at 100% 30%, var(--glow-2), transparent 70%), linear-gradient(180deg, var(--bg-top), var(--bg-bottom))",
+        "purpose": "Fixed page backdrop; removed under reduced transparency."
+      },
+      {
+        "name": "glass",
+        "value": "background: var(--panel); box-shadow: glass-rest",
+        "purpose": "Static panels and cards; no blur."
+      },
+      {
+        "name": "glass-strong + glass-blur",
+        "value": "background: var(--panel-strong); backdrop-filter: blur(22px) saturate(1.7)",
+        "purpose": "Top bar, sticky filters, sheets, dialogs."
       },
       {
         "name": "spill",
         "value": "radial-gradient(90% 75% at 100% 0%, color-mix(in oklab, var(--spill) 11%, transparent), transparent 70%)",
-        "purpose": "A card's state colour washing in from its top-right corner; none for idle."
+        "purpose": "A printer card's state wash from its top-right corner; transparent when unavailable."
+      },
+      {
+        "name": "scrim",
+        "value": "rgb(8 10 14 / 0.32) with blur(6px)",
+        "purpose": "Behind sheets and dialogs."
       }
     ],
     "motion": [
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Sheets, dialogs, pulses and highlights."
+        "purpose": "Sheets, dialogs, live pulse, change flash."
       },
       {
-        "name": "card-lift",
-        "value": "transform, box-shadow 200ms ease-out; translateY(-2px) hover, scale(0.985) press",
-        "purpose": "Printer card hover and press."
+        "name": "sheet-in",
+        "value": "280ms ease-out-expo, translateY(24px) on phones, translateX(28px) from md",
+        "purpose": "Printer sheet entrance."
       },
       {
-        "name": "control-press",
-        "value": "150ms; scale(0.98) buttons, scale(0.97) chips",
-        "purpose": "Buttons and chips."
+        "name": "dialog-in",
+        "value": "240ms ease-out-expo, translateY(24px)",
+        "purpose": "Centered staff dialogs."
       },
       {
-        "name": "sheet-up",
-        "value": "280ms ease-out-expo, translateY(24px) to none",
-        "purpose": "Bottom sheet on phones; sheet-in translateX(28px) from md; dialogs 240ms."
-      },
-      {
-        "name": "just-changed",
-        "value": "2.8s ease-out-expo, 0 0 0 2px var(--busy) fading",
-        "purpose": "A card whose state just changed."
+        "name": "tile-layout",
+        "value": "spring stiffness 380, damping 36",
+        "purpose": "Cards reflowing when sort or filter changes."
       },
       {
         "name": "live-pulse",
-        "value": "2.4s ease-out-expo infinite, open ring to 7px",
-        "purpose": "Live dot, only while realtime is connected."
+        "value": "2.4s infinite, open green ring to 7px",
+        "purpose": "Only while realtime is connected."
       },
       {
-        "name": "layout-spring",
-        "value": "spring stiffness 380, damping 36",
-        "purpose": "Cards re-ordering in the grid."
+        "name": "just-changed",
+        "value": "2.8s, orange 2px ring held then faded",
+        "purpose": "State change highlight on a card."
       },
       {
-        "name": "progress-fill",
-        "value": "width 700ms ease-out",
-        "purpose": "Progress lines."
+        "name": "control",
+        "value": "150ms to 200ms ease-out; press scale 0.98 (cards 0.985, chips 0.97)",
+        "purpose": "Buttons, tabs, segments, chips, card hover."
       }
     ],
     "breakpoints": [
@@ -729,131 +736,162 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid selection-ink action, fully round; the one emphatic button per view.",
-      "html": "<button class=\"ds-btn-primary\">Add printer</button>",
-      "css": ".ds-btn-primary { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 9999px; background: var(--select, #12161c); color: var(--select-ink, #fbfcfd); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: opacity 150ms, transform 150ms; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #ef7d1a); outline-offset: 2px; }"
+      "description": "The one main action: near-black fill, white text, fully round.",
+      "html": "<button class=\"ds-btn-primary\">Try again</button>",
+      "css": ".ds-btn-primary{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9999px;background:var(--select,#0f1218);color:var(--select-ink,#fff);font-size:0.875rem;font-weight:500;cursor:pointer;transition:opacity .15s,transform .15s}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "A glass pill; raises to white on hover.",
-      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn-secondary { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 0; border-radius: 9999px; background-color: var(--panel, rgb(255 255 255 / 0.62)); box-shadow: inset 0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.9)), var(--shadow, 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 30px -14px rgb(16 32 48 / 0.22)); color: var(--ink, #12161c); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-btn-secondary:hover { background-color: var(--raise, #fff); } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--focus, #ef7d1a); outline-offset: 2px; }"
+      "description": "Frosted glass button; rises to solid white on hover.",
+      "html": "<button class=\"ds-btn-secondary\">Show all printers</button>",
+      "css": ".ds-btn-secondary{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9999px;background:rgb(255 255 255 / .62);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 1px 2px rgb(15 23 42 / .05),0 10px 30px -14px rgb(15 23 42 / .18);color:#0f1218;font-size:0.875rem;font-weight:500;cursor:pointer;transition:background-color .15s,transform .15s}.ds-btn-secondary:hover{background:#fff}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
     },
     {
-      "name": "Status Line",
-      "kind": "custom",
-      "refersTo": "status-line",
-      "description": "Lamp plus word: solid dot, hollow ring when paused, struck ring when unavailable. Same on board and staff area.",
-      "html": "<div class=\"ds-status-row\"><span class=\"ds-status\"><span class=\"ds-lamp ds-lamp-open\"></span>Open</span><span class=\"ds-status\"><span class=\"ds-lamp ds-lamp-busy\"></span>Printing</span><span class=\"ds-status\"><span class=\"ds-lamp ds-lamp-paused\"></span>Paused</span><span class=\"ds-status\"><span class=\"ds-lamp ds-lamp-alert\"></span>Needs attention</span><span class=\"ds-status\"><span class=\"ds-lamp ds-lamp-off\"></span>Offline</span></div>",
-      "css": ".ds-status-row { display: flex; flex-wrap: wrap; gap: 16px; } .ds-status { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; color: var(--ink-2, #454c56); } .ds-lamp { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; box-sizing: border-box; } .ds-lamp-open { background: var(--open, #12a05b); } .ds-lamp-busy { background: var(--busy, #ef7d1a); } .ds-lamp-alert { background: var(--alert, #dc3a3a); } .ds-lamp-paused { border: 2px solid var(--busy, #ef7d1a); } .ds-lamp-off { border: 2px solid var(--idle, #9097a1); } .ds-lamp-off::after { content: ''; position: absolute; left: 50%; top: 50%; width: 140%; height: 2px; background: var(--idle, #9097a1); transform: translate(-50%, -50%) rotate(-45deg); }"
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Outlined in red until hovered or focused.",
+      "html": "<button class=\"ds-btn-danger\">Remove printer</button>",
+      "css": ".ds-btn-danger{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:0;border-radius:9999px;background:transparent;box-shadow:inset 0 0 0 1px rgb(220 58 66 / .6);color:#b0222c;font-size:0.875rem;font-weight:500;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-danger:hover,.ds-btn-danger:focus-visible{background:#dc3a42;color:#fff}.ds-btn-danger:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar with Staff Tabs",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "The shared glass bar on every page; staff tabs lead it for signed-in staff, active tab in the select fill.",
+      "html": "<header class=\"ds-topbar\"><nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-on\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><rect x=\"40\" y=\"40\" width=\"76\" height=\"76\" rx=\"8\"/><rect x=\"140\" y=\"40\" width=\"76\" height=\"76\" rx=\"8\"/><rect x=\"40\" y=\"140\" width=\"76\" height=\"76\" rx=\"8\"/><rect x=\"140\" y=\"140\" width=\"76\" height=\"76\" rx=\"8\"/></svg>Board</a><a class=\"ds-tab\" href=\"#\">Printers</a><a class=\"ds-tab\" href=\"#\">Analytics</a><a class=\"ds-tab\" href=\"#\">History</a></nav><span class=\"ds-live\"><i></i><b>Live</b> · just now</span></header>",
+      "css": ".ds-topbar{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:12px;padding:6px;border-radius:9999px;background:rgb(255 255 255 / .84);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 1px 2px rgb(15 23 42 / .05),0 10px 30px -14px rgb(15 23 42 / .18)}.ds-tabs{display:flex;gap:4px}.ds-tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9999px;color:#485060;font-size:.875rem;font-weight:500;text-decoration:none;transition:background-color .15s,color .15s}.ds-tab:hover{background:rgb(15 23 42 / .045);color:#0f1218}.ds-tab-on,.ds-tab-on:hover{background:#0f1218;color:#fff}.ds-tab:focus-visible{outline:2px solid #f37021;outline-offset:2px}.ds-live{margin-left:auto;padding-right:12px;display:flex;align-items:center;gap:6px;font-size:.75rem;color:#636b7a}.ds-live i{width:6px;height:6px;border-radius:50%;background:#1f9d55}.ds-live b{font-weight:500;color:#485060}"
     },
     {
       "name": "Printer Card",
       "kind": "card",
       "refersTo": "printer-card",
-      "description": "Glass card: status line, two-line name, the one big time with slim progress and Done clock, filament in a hairline footer, state wash from the top corner.",
-      "html": "<button class=\"ds-card\"><span class=\"ds-card-status\"><span class=\"ds-card-dot\"></span>Printing</span><span class=\"ds-card-name\">Printy McPrintface</span><span class=\"ds-card-time\">1<small>h</small>06<small>min</small></span><span class=\"ds-card-prog\"><span class=\"ds-card-track\"><span class=\"ds-card-fill\"></span></span><b>56%</b></span><span class=\"ds-card-detail\">Done 10:19 PM</span><span class=\"ds-card-foot\"><span class=\"ds-card-swatch\"></span>White PLA</span></button>",
-      "css": ".ds-card { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; width: 220px; padding: 16px; border: 0; border-radius: 20px; text-align: left; color: var(--ink, #12161c); cursor: pointer; background-color: var(--panel, rgb(255 255 255 / 0.62)); box-shadow: inset 0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.9)), var(--shadow, 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 30px -14px rgb(16 32 48 / 0.22)); background-image: radial-gradient(90% 75% at 100% 0%, color-mix(in oklab, var(--busy, #ef7d1a) 11%, transparent), transparent 70%); transition: transform 200ms ease-out, box-shadow 200ms ease-out; } .ds-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.9)), 0 2px 4px rgb(16 24 40 / 0.06), 0 22px 44px -18px rgb(16 32 48 / 0.32); } .ds-card:active { transform: scale(0.985); } .ds-card:focus-visible { outline: 2px solid var(--focus, #ef7d1a); outline-offset: 2px; } .ds-card-status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; color: var(--ink-2, #454c56); } .ds-card-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--busy, #ef7d1a); } .ds-card-name { min-height: 2.5em; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; } .ds-card-time { font-size: 2.25rem; font-weight: 600; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; } .ds-card-time small { margin: 0 0.4em 0 0.14em; font-size: max(0.46em, 0.75rem); font-weight: 500; letter-spacing: normal; color: var(--ink-3, #5b626c); } .ds-card-prog { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: var(--ink-2, #454c56); font-variant-numeric: tabular-nums; } .ds-card-track { flex: 1; height: 6px; border-radius: 9999px; background: var(--tint-2, rgb(17 22 30 / 0.085)); overflow: hidden; } .ds-card-fill { display: block; width: 56%; height: 100%; border-radius: 9999px; background: var(--busy, #ef7d1a); } .ds-card-detail { font-size: 0.8125rem; color: var(--ink-2, #454c56); } .ds-card-foot { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hair, rgb(17 22 30 / 0.08)); font-size: 0.8125rem; font-weight: 500; } .ds-card-swatch { width: 14px; height: 14px; border-radius: 9999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15), inset 0 -1px 2px rgb(0 0 0 / 0.18); }"
+      "description": "Four fixed rows in every state: name and filament; time or state word; bar; one detail line.",
+      "html": "<button class=\"ds-card ds-busy\"><span class=\"ds-r1\"><span class=\"ds-name\">Crafting Table</span><span class=\"ds-fil\"><i style=\"background:#22c3e6\"></i>PLA</span></span><span class=\"ds-r2\"><span class=\"ds-time\">23<small>min</small></span><span class=\"ds-pct\">76%</span></span><span class=\"ds-bar\"><span style=\"width:76%\"></span></span><span class=\"ds-detail\">Done 9:11 PM</span></button>",
+      "css": ".ds-card{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;gap:10px;width:240px;padding:16px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:#0f1218;background-color:rgb(255 255 255 / .62);background-image:radial-gradient(90% 75% at 100% 0%,color-mix(in oklab,#f37021 11%,transparent),transparent 70%);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 1px 2px rgb(15 23 42 / .05),0 10px 30px -14px rgb(15 23 42 / .18);transition:transform .2s ease-out,box-shadow .2s ease-out}.ds-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 2px 4px rgb(15 23 42 / .06),0 18px 40px -16px rgb(15 23 42 / .26)}.ds-card:active{transform:scale(.985)}.ds-card:focus-visible{outline:2px solid #f37021;outline-offset:2px}.ds-r1{display:flex;justify-content:space-between;align-items:center;gap:8px}.ds-name{font-size:.9375rem;font-weight:600;letter-spacing:-.01em}.ds-fil{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;color:#485060}.ds-fil i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}.ds-r2{display:flex;justify-content:space-between;align-items:flex-end;height:32px}.ds-time{font-size:2rem;font-weight:600;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.ds-time small{margin-left:.14em;font-size:max(.46em,.75rem);font-weight:500;letter-spacing:normal;color:#636b7a}.ds-pct{font-size:.75rem;font-weight:600;color:#485060;font-variant-numeric:tabular-nums;padding-bottom:2px}.ds-bar{display:block;height:6px;border-radius:9999px;background:rgb(15 23 42 / .085);overflow:hidden}.ds-bar span{display:block;height:100%;border-radius:9999px;background:#f37021}.ds-detail{font-size:.75rem;line-height:16px;min-height:16px;color:#636b7a}"
     },
     {
-      "name": "Freeing-Up Timeline",
+      "name": "Next to Finish Row",
       "kind": "custom",
-      "refersTo": "overview-pane",
-      "description": "Signature: the next hours as a line, first hour shaded amber, finishes as amber markers merging into counts, header 'N free up by <time>'.",
-      "html": "<div class=\"ds-tl\"><div class=\"ds-tl-head\"><b>Next to finish</b><span><b>5</b> free up by <b>10:13 PM</b></span></div><div class=\"ds-tl-line\"><span class=\"ds-tl-hour\"></span><span class=\"ds-tl-track\"></span><span class=\"ds-tl-now\"></span><span class=\"ds-tl-m ds-tl-n\" style=\"left:12%\">3</span><span class=\"ds-tl-m ds-tl-n\" style=\"left:24%\">2</span><span class=\"ds-tl-m\" style=\"left:45%\"></span><span class=\"ds-tl-m\" style=\"left:70%\"></span></div><div class=\"ds-tl-ticks\"><span>Now</span><span>10 PM</span><span>11 PM</span><span>12 AM</span></div></div>",
-      "css": ".ds-tl { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; width: 420px; color: var(--ink, #12161c); } .ds-tl-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.875rem; color: var(--ink-2, #454c56); margin-bottom: 12px; } .ds-tl-head > b { font-size: 0.9375rem; color: var(--ink, #12161c); } .ds-tl-head span b { color: var(--ink, #12161c); font-variant-numeric: tabular-nums; } .ds-tl-line { position: relative; height: 20px; } .ds-tl-hour { position: absolute; inset: 0 auto 0 0; width: 33%; border-radius: 9999px 0 0 9999px; background: color-mix(in oklab, var(--busy, #ef7d1a) 9%, transparent); } .ds-tl-track { position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 9999px; background: var(--tint-2, rgb(17 22 30 / 0.085)); } .ds-tl-now { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; transform: translateY(-50%); border-radius: 9999px; background: var(--open, #12a05b); box-shadow: 0 0 0 4px color-mix(in oklab, var(--open, #12a05b) 22%, transparent); } .ds-tl-m { position: absolute; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px; background: var(--busy, #ef7d1a); box-shadow: 0 0 0 2px var(--panel-solid, #fbfcfd); display: grid; place-items: center; color: #fff; font-size: 0.625rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-tl-n { width: 18px; height: 18px; } .ds-tl-ticks { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.6875rem; color: var(--ink-3, #5b626c); font-variant-numeric: tabular-nums; }"
+      "refersTo": "schedule-row",
+      "description": "The signature schedule row: clock time, filament-coloured bar, printer with type and % done, time left.",
+      "html": "<button class=\"ds-sched\"><span class=\"ds-clock\">9:11 PM</span><span class=\"ds-fbar\" style=\"background:#22c3e6\"></span><span class=\"ds-who\"><b>Crafting Table</b><small>PLA · 76% done</small></span><span class=\"ds-left\">23<small>min</small></span></button>",
+      "css": ".ds-sched{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:3.75rem 5px minmax(0,1fr) auto;align-items:center;column-gap:12px;width:320px;padding:8px;border:0;border-radius:16px;background:transparent;text-align:left;cursor:pointer;color:#0f1218;transition:background-color .15s}.ds-sched:hover{background:rgb(15 23 42 / .045)}.ds-sched:focus-visible{outline:2px solid #f37021;outline-offset:2px}.ds-clock{font-size:.875rem;font-weight:500;color:#485060;font-variant-numeric:tabular-nums}.ds-fbar{width:5px;height:36px;border-radius:9999px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .25)}.ds-who b{display:block;font-size:.875rem;font-weight:600}.ds-who small{display:block;font-size:.75rem;color:#636b7a}.ds-left{font-size:1.125rem;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.ds-left small{margin-left:.14em;font-size:.75rem;font-weight:500;letter-spacing:normal;color:#636b7a}"
     },
     {
-      "name": "Segmented Switch",
-      "kind": "nav",
-      "refersTo": "segmented-switch",
-      "description": "Status filter: options wear their lamp and count in a tinted well; the selected segment is raised and neutral.",
-      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt\" aria-checked=\"false\"><span class=\"ds-seg-dot\" style=\"background:#12a05b\"></span>Open <i>7</i></button><button class=\"ds-seg-opt\" aria-checked=\"false\"><span class=\"ds-seg-dot\" style=\"background:#ef7d1a\"></span>Printing <i>11</i></button><button class=\"ds-seg-opt\" aria-checked=\"true\">All <i>20</i></button></div>",
-      "css": ".ds-seg { display: inline-flex; padding: 4px; border-radius: 9999px; background: var(--tint-1, rgb(17 22 30 / 0.045)); box-shadow: inset 0 0 0 1px var(--hair, rgb(17 22 30 / 0.08)); } .ds-seg-opt { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border: 0; border-radius: 9999px; background: transparent; color: var(--ink-2, #454c56); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-seg-opt:hover { color: var(--ink, #12161c); } .ds-seg-opt[aria-checked=true] { background: var(--raise, #fff); color: var(--ink, #12161c); box-shadow: 0 1px 3px rgb(15 25 35 / 0.16), inset 0 0 0 1px var(--hair, rgb(17 22 30 / 0.08)); } .ds-seg-opt:focus-visible { outline: 2px solid var(--focus, #ef7d1a); outline-offset: 2px; } .ds-seg-opt i { font-style: normal; font-size: 0.75rem; font-variant-numeric: tabular-nums; } .ds-seg-dot { width: 8px; height: 8px; border-radius: 9999px; }"
-    },
-    {
-      "name": "Colour Chip",
-      "kind": "chip",
-      "refersTo": "filter-chip",
-      "description": "Filament filter: glass pill with swatch, name and count; selected is raised with an ink ring and a clear button.",
-      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\"><span class=\"ds-chip-sw\" style=\"background:#d81e1e\"></span>Red <i>3</i></button><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\"><span class=\"ds-chip-sw\" style=\"background:#36c8ea\"></span>Sky Blue <i>3</i><span class=\"ds-chip-x\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 256 256\"><path d=\"M208 48 48 208M48 48l160 160\" stroke=\"currentColor\" stroke-width=\"28\" stroke-linecap=\"round\"/></svg></span></button></div>",
-      "css": ".ds-chip { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 6px; border: 0; border-radius: 9999px; background-color: var(--panel, rgb(255 255 255 / 0.62)); box-shadow: inset 0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.9)), var(--shadow, 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 30px -14px rgb(16 32 48 / 0.22)); color: var(--ink-2, #454c56); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms, color 150ms, transform 150ms; } .ds-chip:hover { color: var(--ink, #12161c); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 2px solid var(--focus, #ef7d1a); outline-offset: 2px; } .ds-chip i { font-style: normal; font-size: 0.75rem; color: var(--ink-3, #5b626c); } .ds-chip-sw { width: 22px; height: 22px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15), inset 0 -1px 2px rgb(0 0 0 / 0.18); } .ds-chip-on { background: var(--raise, #fff); color: var(--ink, #12161c); padding-right: 8px; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ink, #12161c) 60%, transparent), var(--shadow, 0 10px 30px -14px rgb(16 32 48 / 0.22)); } .ds-chip-x { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 9999px; background: var(--tint-2, rgb(17 22 30 / 0.085)); }"
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "A round recessed well in the Printers panel header.",
+      "html": "<label class=\"ds-search\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 256 256\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><circle cx=\"112\" cy=\"112\" r=\"80\"/><line x1=\"168\" y1=\"168\" x2=\"224\" y2=\"224\"/></svg><input type=\"search\" placeholder=\"Search printers\"></label>",
+      "css": ".ds-search{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:10px;width:256px;height:40px;padding:0 14px;border-radius:9999px;background:rgb(15 23 42 / .045);box-shadow:inset 0 0 0 1px rgb(15 23 42 / .08);color:#636b7a}.ds-search:focus-within{box-shadow:inset 0 0 0 2px #f37021}.ds-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:.875rem;color:#0f1218;outline:none}.ds-search input::placeholder{color:#636b7a}"
     },
     {
       "name": "Text Input",
       "kind": "input",
-      "refersTo": "input",
-      "description": "Recessed field with a line ring; focus ring in focus amber, error ring in alert.",
+      "refersTo": "text-input",
+      "description": "Staff form field: 44px recess, 10px corners.",
       "html": "<input class=\"ds-input\" placeholder=\"Printer name\">",
-      "css": ".ds-input { font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif; height: 44px; width: 260px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--panel-2, rgb(17 22 30 / 0.04)); color: var(--ink, #12161c); font-size: 0.9375rem; box-shadow: inset 0 0 0 1px var(--line-strong, rgb(17 22 30 / 0.18)); caret-color: var(--busy, #ef7d1a); transition: box-shadow 150ms; } .ds-input::placeholder { color: var(--ink-3, #5b626c); } .ds-input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus, #ef7d1a); } .ds-input[aria-invalid=true] { box-shadow: inset 0 0 0 2px var(--alert, #dc3a3a); }"
+      "css": ".ds-input{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;height:44px;width:260px;padding:0 12px;border:0;border-radius:10px;background:rgb(15 23 42 / .04);box-shadow:inset 0 0 0 1px rgb(15 23 42 / .18);font-size:.9375rem;color:#0f1218;transition:box-shadow .15s}.ds-input::placeholder{color:#636b7a}.ds-input:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #f37021}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "segmented-control",
+      "description": "Status filter: a tint track; the selected segment rises to white. Options wear a lamp and a count.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-b\"><i style=\"background:#1f9d55\"></i>Open <small>7</small></button><button class=\"ds-seg-b\"><i style=\"background:#f37021\"></i>Printing <small>11</small></button><button class=\"ds-seg-b ds-seg-on\">All <small>20</small></button></div>",
+      "css": ".ds-seg{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;padding:4px;border-radius:9999px;background:rgb(15 23 42 / .045);box-shadow:inset 0 0 0 1px rgb(15 23 42 / .08)}.ds-seg-b{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:9999px;background:transparent;font:inherit;font-size:.875rem;font-weight:500;color:#485060;cursor:pointer;transition:background-color .15s,color .15s}.ds-seg-b:hover{color:#0f1218}.ds-seg-b i{width:8px;height:8px;border-radius:50%}.ds-seg-b small{font-size:.75rem;font-variant-numeric:tabular-nums;color:#485060}.ds-seg-on{background:#fff;color:#0f1218;box-shadow:0 1px 3px rgb(15 23 42 / .12),inset 0 0 0 1px rgb(15 23 42 / .08)}.ds-seg-b:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
+    },
+    {
+      "name": "Colour Chip",
+      "kind": "chip",
+      "refersTo": "colour-chip",
+      "description": "Phone colour filter: a swatch plus a count; selected rises with an ink ring and a clear button.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\"><i style=\"background:#e11d1d\"></i><small>3</small></button><button class=\"ds-chip ds-chip-on\"><i style=\"background:#22c3e6\"></i><small>3</small><span class=\"ds-x\">×</span></button></div>",
+      "css": ".ds-chip{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 4px;border:0;border-radius:9999px;background:rgb(255 255 255 / .62);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 1px 2px rgb(15 23 42 / .05),0 10px 30px -14px rgb(15 23 42 / .18);cursor:pointer;transition:transform .15s}.ds-chip:active{transform:scale(.97)}.ds-chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -1px 2px rgb(0 0 0 / .18),inset 0 0 0 1px rgb(0 0 0 / .15)}.ds-chip small{font-size:.75rem;color:#636b7a;font-variant-numeric:tabular-nums}.ds-chip-on{background:#fff;padding-right:6px;box-shadow:inset 0 0 0 2px rgb(15 18 24 / .6),0 1px 2px rgb(15 23 42 / .05)}.ds-chip-on small{color:#485060}.ds-x{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgb(15 23 42 / .085);font-size:12px}.ds-chip:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill-busy",
+      "description": "Outlined state pill for the printer sheet and staff Printers page.",
+      "html": "<span class=\"ds-pill\"><i></i>Printing</span>",
+      "css": ".ds-pill{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:9999px;box-shadow:inset 0 0 0 1px color-mix(in oklab,#f37021 55%,transparent);color:#a8470c;font-size:.75rem;font-weight:600}.ds-pill i{width:7px;height:7px;border-radius:50%;background:#f37021}"
     }
   ],
   "narrative": {
-    "northStar": "The Glass Board",
-    "overview": "\n**Creative North Star: \"The Glass Board\"**\n\nA calm board of frosted panes floating over a faint, fixed aurora of the board's own green and amber plus a daylight blue. Each pane answers one question with one big number, set large in the UI face itself. There is no costume: no LED digits, no dials, no instrument faces, no status pills. The seven-segment laundry-room language is retired and must not come back.\n\nDensity is moderate and even. Twenty printers sit in a regular grid of identical cards so they compare at a glance; the overview pane above them gives the fleet in one sentence (\"7 of 20 printers open\"), one segmented bar, and the signature \"freeing up\" timeline. Colour is reserved for state, so a screen of mostly grey ink with a few green and amber marks reads correctly before a word is read.\n\nLight and dark are true opposites, not a dimmed copy: pale cool ground and white glass by day, near-black ground and smoked glass by night, each with its own state shades tuned for contrast.",
+    "northStar": "Clear Glass on Cool Air",
+    "overview": "The makerspace's printers as a calm, modern dashboard: frosted white panels floating directly on a cool neutral field drawn in CSS (a pale grey gradient with two faint cool glows). There is no outer window and no decorative motif; the panels are the composition. Dark mode is a true neutral near-black.\n\nA shared glass top bar, four summary cards, then a card grid of printers beside a schedule and a filament list. Every printer card has the same four rows in every state. Numbers carry the page in big tabular Geist with small units. Neutral slates do all structural work; hue appears only to name a printer state, and ONU orange means printing.\n\nThe world refuses the instrument costume and the grey admin grid. The staff area is the same frame: the same top bar carrying the staff tabs, which follow signed-in staff onto the board.",
     "keyCharacteristics": [
-      "Frosted glass panes (translucent fill, lit inner edge, soft shadow) over a fixed aurora.",
-      "Geist throughout, tabular figures for every number.",
-      "One big number per printing card, with small units (\"34 min\", \"1 h 06 min\").",
-      "Colour only for state: open, busy, alert, idle, each with an AA ink for text.",
-      "State as a dot plus a word, identical on the board and in the staff area.",
-      "Signature: the \"freeing up\" timeline in the overview."
+      "Frosted white panels floating directly on a cool neutral backdrop; no outer window.",
+      "One glass top bar on every page; staff tabs live in it for staff.",
+      "Colour means state only: green open, ONU orange printing, red attention, cool grey unavailable.",
+      "A uniform four-row printer card in every state.",
+      "Geist throughout, tabular figures, big figures with small units.",
+      "Soft rounding; bars, buttons, pills, chips and tabs fully round."
     ],
     "rules": [
       {
-        "name": "The State-Only Rule",
-        "body": "Hue means state. If a colour on the board doesn't mean open, busy, alert or idle, it is filament (a swatch) or a chart. Nothing else is coloured.",
+        "name": "The State-Only Colour Rule",
+        "body": "Hue on a surface names a printer state. Green, orange, red and grey are never decoration, branding or emphasis.",
         "section": "colors"
       },
       {
-        "name": "The Ink Rule",
-        "body": "State text always uses the \"-ink\" shade (open-ink, busy-ink, alert-ink, idle-ink); the bright shade is for dots, bars and washes only.",
+        "name": "The Two-Inks Rule",
+        "body": "Every state colour has an ink twin. Bright values fill dots, bars and washes; text uses the -ink value.",
         "section": "colors"
       },
       {
-        "name": "The Neutral Selection Rule",
-        "body": "Selection and the active tab are neutral: raise fill, hairline ring, ink text, or a solid ink button. State colours never mean \"selected\".",
+        "name": "The Orange Means Printing Rule",
+        "body": "ONU orange is the printing state. Apart from the focus ring and caret, nothing else on the board is orange.",
         "section": "colors"
-      },
-      {
-        "name": "The One Number Rule",
-        "body": "A printing card has exactly one big number: time left. Percent, finish clock and filament stay small.",
-        "section": "typography"
       },
       {
         "name": "The Tabular Rule",
-        "body": "Every number that can change (counts, times, percents, ticks) is set with tabular figures.",
+        "body": "Every number that updates is set with tabular figures so live changes never jitter.",
         "section": "typography"
       },
       {
-        "name": "The Plain Face Rule",
-        "body": "No LED, seven-segment, dial or monospace display faces for status. Big numbers are Geist.",
+        "name": "The Big Number, Small Unit Rule",
+        "body": "A time is a large figure followed by a unit under half its size in ink-3.",
         "section": "typography"
       },
       {
-        "name": "The Blur-Only-Where-It-Moves Rule",
-        "body": "Backdrop blur is for panes with content scrolling or sliding behind them. Resting cards use fill, edge and shadow only.",
+        "name": "The Float On Air Rule",
+        "body": "Panels float directly on the backdrop. No outer window or frame; only bars, sheets and dialogs layer over other glass.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Blur Where It Moves Rule",
+        "body": "Backdrop blur only on surfaces with content moving behind them: top bar, sticky filters, sheets, dialogs.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Reduced Transparency Rule",
+        "body": "Under prefers-reduced-transparency every glass surface becomes panel-solid, blur is removed, and the backdrop disappears.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** build every surface as a glass pane: translucent fill, 1px lit inner edge, soft shadow, and a solid fallback for reduced transparency.",
-      "**Do** show state as a lamp plus a word, everywhere, with the word in ink-2 and the lamp carrying the colour.",
-      "**Do** set text in a state colour only with its \"-ink\" token.",
-      "**Do** keep one big tabular Geist number per printing card, with small grey units.",
-      "**Do** keep selection neutral: raise plus hairline ring, or solid ink.",
-      "**Do** design light and dark as opposites, each with its own state shades and aurora strength.",
-      "**Do** keep the timeline's rows as the accessible tap path; the line is aria-hidden."
+      "Do float panels directly on the backdrop as frosted white glass with the inset edge and soft slate shadow.",
+      "Do put the shared glass top bar on every page, with the staff tabs inside it for signed-in staff.",
+      "Do keep every printer card on the same four rows in every state.",
+      "Do use a state colour only to mean that state, with its -ink twin for any text.",
+      "Do pair every state colour with a word, so state never depends on colour alone.",
+      "Do set every changing number in tabular Geist, big figure and small ink-3 unit.",
+      "Do add backdrop blur only where content moves behind, and honor reduced transparency and reduced motion.",
+      "Do design dark mode as true neutral near-black, never tinted."
     ],
     "donts": [
-      "**Don't** reintroduce LED, seven-segment, dial or other instrument faces, or the laundry-room language.",
-      "**Don't** use status pills or coloured badges for state.",
-      "**Don't** colour anything that isn't state, filament or a chart.",
-      "**Don't** add a live backdrop blur to resting cards.",
-      "**Don't** split the validated outcome palette (finished blue, fail red, cancel violet) or use it for single-series charts.",
-      "**Don't** show staff-only file names or connection problems in demo mode or to students."
+      "Don't wrap the page in an outer window or frame, or nest glass panels inside a glass pane.",
+      "Don't use ONU orange for anything but printing (focus ring and caret excepted).",
+      "Don't add decorative backdrop motifs (ribbons, imagery).",
+      "Don't use LED or segment digits, console bands, or other instrument costume.",
+      "Don't fall back to a grey admin grid or a sidebar.",
+      "Don't use warm brown shadows or scrims; shadows are cool slate.",
+      "Don't give an unavailable printer a coloured wash."
     ]
   }
 }

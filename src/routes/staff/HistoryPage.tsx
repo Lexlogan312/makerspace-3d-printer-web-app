@@ -20,7 +20,7 @@ function errorCode(code: number) {
 }
 
 function Outcome({ job }: { job: PrintJob }) {
-  if (!job.ended_at) return <span className="font-medium text-busy">Printing</span>
+  if (!job.ended_at) return <span className="font-medium text-busy-ink">Printing</span>
   const o = OUTCOME[job.outcome ?? 'unknown']
   return (
     <span className={o.className}>

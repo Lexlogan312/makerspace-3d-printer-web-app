@@ -1,5 +1,4 @@
 import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
-import type { ReactNode } from 'react'
 import { useTheme, type ThemeChoice } from '../lib/theme'
 
 const THEME_LABEL: Record<ThemeChoice, string> = {
@@ -28,17 +27,5 @@ export function ThemeButton({ tone = 'glass', label = false }: { tone?: keyof ty
       <Icon size={18} weight="regular" />
       {label && <span aria-hidden="true">{choice === 'system' ? 'Auto' : choice === 'light' ? 'Light' : 'Dark'}</span>}
     </button>
-  )
-}
-
-/**
- * The frosted panel at the top of every page. No title bar: the page's own content (the
- * availability counter on the board, the tabs in the staff area) starts at the top.
- */
-export function ConsoleTop({ children, className = '' }: { children?: ReactNode; className?: string }) {
-  return (
-    <div className="mx-auto w-full max-w-[1400px] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] print:hidden sm:px-6 sm:pt-6">
-      <div className={`glass glass-strong overflow-hidden rounded-[28px] text-ink ${className}`}>{children}</div>
-    </div>
   )
 }

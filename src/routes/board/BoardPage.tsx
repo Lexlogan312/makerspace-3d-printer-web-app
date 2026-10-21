@@ -1,55 +1,31 @@
-import { ArrowClockwiseIcon, ArrowRightIcon, LockSimpleIcon, ShieldCheckIcon } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, UserCircleIcon } from '@phosphor-icons/react'
 import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
 import { DataModeToggle } from '../../components/DataModeToggle'
+import { AppWindow, Panel, TopBar } from '../../components/AppWindow'
+import { cameFromDemoStaff, SignOutButton, StaffNav } from '../../components/StaffNav'
 import { ThemeButton } from '../../components/SiteHeader'
 import { useIsAdmin, useSession } from '../../data/auth'
 import { useStaffExtras } from '../../data/staffExtras'
-import { useFleet, useNow, type LiveState } from '../../data/fleet'
+import { useFleet, useNow } from '../../data/fleet'
 import { env, SHOW_DEMO_NOTICE } from '../../lib/env'
-import { ago } from '../../lib/format'
 import {
   describe,
   filterViews,
   isAvailable,
   isBusy,
   loadedColors,
+  searchViews,
   sortViews,
   summarize,
   type SortMode,
   type StatusFilter,
 } from '../../lib/printers'
-import { Overview } from './Overview'
+import { FilamentPanel, Schedule, Summary } from './Dashboard'
 import { Filters } from './Filters'
 import { PrinterSheet } from './PrinterSheet'
-
-const LIVE_TEXT: Record<LiveState, string> = {
-  connecting: 'Connecting',
-  live: 'Live',
-  reconnecting: 'Reconnecting',
-  demo: 'Demo',
-}
-
-function LiveBadge({ live, updated, now }: { live: LiveState; updated: Date | null; now: Date }) {
-  const dot = live === 'live' ? 'bg-open live-pulse' : 'bg-idle'
-  return (
-    <span className="flex shrink-0 items-center gap-2 text-xs" role="status">
-      <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
-      {/* Phones stack state over age so the site name keeps its width. */}
-      <span className="flex flex-col leading-tight font-medium text-ink sm:block">
-        {LIVE_TEXT[live]}
-        {updated && (
-          <span className="font-normal text-ink-2">
-            <span className="sm:hidden">{ago(updated, now)}</span>
-            <span className="hidden sm:inline">, updated {ago(updated, now)}</span>
-          </span>
-        )}
-      </span>
-    </span>
-  )
-}
 
 function readPref<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -66,6 +42,7 @@ export default function BoardPage() {
   const [params, setParams] = useSearchParams()
   const [status, setStatus] = useState<StatusFilter>('all')
   const [chosenColor, setColor] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
   const [sort, setSort] = useState<SortMode>(() => readPref('sort', ['available', 'name'] as const, 'available'))
   const [photos, setPhotos] = useState(() => readPref('photos', ['on', 'off'] as const, 'off') === 'on')
 
@@ -80,7 +57,10 @@ export default function BoardPage() {
 
   // Signed-in staff see the same board, plus file names and connection problems.
   const { userId } = useSession()
-  const admin = useIsAdmin(userId).data === true && live !== 'demo'
+  const isAdmin = useIsAdmin(userId).data === true
+  // The staff tabs follow staff onto the board; the extras need the live database.
+  const staffNav = isAdmin && (live !== 'demo' || cameFromDemoStaff())
+  const admin = isAdmin && live !== 'demo'
   const extras = useStaffExtras(admin).data
 
   const views = useMemo(() => (data ?? []).map((p) => describe(p, now)), [data, now])
@@ -88,7 +68,7 @@ export default function BoardPage() {
   const colors = useMemo(() => loadedColors(views), [views])
   // A filament colour that's no longer loaded anywhere drops out of the filter.
   const color = chosenColor && colors.some((c) => c.name === chosenColor) ? chosenColor : null
-  const shown = useMemo(() => sortViews(filterViews(views, status, color), sort), [views, status, color, sort])
+  const shown = useMemo(() => sortViews(searchViews(filterViews(views, status, color), query), sort), [views, status, color, query, sort])
   const fleetOrder = useMemo(() => sortViews(views, 'available'), [views])
   const counts = { all: views.length, available: views.filter(isAvailable).length, busy: views.filter(isBusy).length }
 
@@ -116,13 +96,42 @@ export default function BoardPage() {
 
   const demo = live === 'demo'
 
-  const ready = !(error && !data) && !isPending && views.length > 0
+
+  const showsSummary = !(error && !data) && !isPending && views.length > 0
+  // Students: the theme and staff sign-in, tucked into the top-right summary card.
+  const corner = staffNav ? undefined : (
+    <>
+      <ThemeButton tone="ground" />
+      <Link
+        to="/staff"
+        aria-label="Staff sign in"
+        title="Staff sign in"
+        className="grid size-10 place-items-center rounded-full text-ink-2 hover:bg-tint-1 hover:text-ink"
+      >
+        <UserCircleIcon size={20} />
+      </Link>
+    </>
+  )
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <div className="mx-auto w-full max-w-[1400px] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] print:hidden sm:px-6 sm:pt-6">
+      <AppWindow>
+        {/* No summary cards to hold the controls (loading, an error, no printers): give them a row. */}
+        {corner && !showsSummary && <div className="-my-1 flex justify-end">{corner}</div>}
+        {staffNav && (
+          <TopBar
+            nav={<StaffNav />}
+            right={
+              <>
+                <ThemeButton tone="ground" />
+                <SignOutButton />
+              </>
+            }
+          />
+        )}
+
         {demo && SHOW_DEMO_NOTICE && (
-          <p className="mb-3 rounded-[14px] border border-dashed border-line-strong px-3.5 py-2.5 text-sm text-ink-2">
+          <p className="rounded-2xl border border-dashed border-line-strong px-4 py-2.5 text-sm text-ink-2">
             <strong className="font-semibold text-ink">Demo data.</strong> These aren't the printers' real states.
             {env.configured && (
               <>
@@ -134,123 +143,117 @@ export default function BoardPage() {
             )}
           </p>
         )}
-        {ready ? (
-          <Overview
-            summary={summary}
-            views={fleetOrder}
-            now={now}
-            onOpen={openPrinter}
-            status={<LiveBadge live={live} updated={summary.latestUpdate} now={now} />}
-            staffLink={
-              admin ? (
-                <Link to="/staff" className="inline-flex h-8 items-center gap-1.5 rounded-full bg-tint-1 px-3 text-xs font-semibold text-ink ring-1 ring-inset ring-hair hover:bg-tint-2">
-                  <ShieldCheckIcon size={14} weight="fill" className="text-open-ink" />
-                  Staff view
-                  <ArrowRightIcon size={12} />
-                </Link>
-              ) : null
-            }
-          />
-        ) : isPending ? (
-          <div className="glass glass-strong flex flex-col gap-5 rounded-[28px] p-4 sm:p-7" aria-hidden="true">
-            <div className="h-14 w-2/3 animate-pulse rounded-2xl bg-tint-2 sm:h-16 sm:w-1/3" />
-            <div className="h-2.5 w-full rounded-full bg-tint-1" />
-            <div className="h-4 w-1/2 animate-pulse rounded bg-tint-1" />
-          </div>
-        ) : null}
-      </div>
 
-      <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-3 px-3 pb-10 pt-3 sm:gap-5 sm:px-6 sm:pt-4">
         {error && !data ? (
-          <section className="mt-2 flex flex-col items-start gap-3 glass rounded-[var(--radius-tile)] p-6">
-            <h1 className="text-xl font-semibold">Can't load the printers right now</h1>
-            <p className="max-w-[60ch] text-ink-2">
-              The status service didn't answer. This usually clears up on its own; the page keeps trying.
-            </p>
-            <button
-              type="button"
-              onClick={() => void refetch()}
-              className="flex h-10 items-center gap-2 rounded-full bg-select px-4 text-sm font-medium text-select-ink active:scale-[0.98]"
-            >
-              <ArrowClockwiseIcon size={16} className={isFetching ? 'animate-spin' : ''} />
-              Try again
-            </button>
-          </section>
+          <Panel>
+            <div className="flex flex-col items-start gap-3">
+              <h1 className="text-xl font-semibold">Can't load the printers right now</h1>
+              <p className="max-w-[60ch] text-ink-2">The status service didn't answer. This usually clears up on its own; the page keeps trying.</p>
+              <button
+                type="button"
+                onClick={() => void refetch()}
+                className="flex h-10 items-center gap-2 rounded-full bg-select px-4 text-sm font-medium text-select-ink active:scale-[0.98]"
+              >
+                <ArrowClockwiseIcon size={16} className={isFetching ? 'animate-spin' : ''} />
+                Try again
+              </button>
+            </div>
+          </Panel>
         ) : isPending ? (
           <>
             <span className="sr-only" role="status">
               Loading printers
             </span>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, i) => (
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4" aria-hidden="true">
+              {Array.from({ length: 4 }, (_, i) => (
+                <div key={i} className="glass h-[8.5rem] animate-pulse rounded-[22px]" />
+              ))}
+            </div>
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
                 <TileSkeleton key={i} />
               ))}
             </ul>
           </>
         ) : views.length === 0 ? (
-          <section className="glass mt-2 rounded-[var(--radius-tile)] p-6">
+          <Panel>
             <h1 className="text-xl font-semibold">No printers yet</h1>
-            <p className="mt-2 max-w-[60ch] text-ink-2">
-              Printers appear here once staff add them. If you work in the makerspace, add them from the staff area.
-            </p>
-          </section>
+            <p className="max-w-[60ch] text-ink-2">Printers appear here once staff add them. If you work in the makerspace, add them from the staff area.</p>
+          </Panel>
         ) : (
           <>
-            <Filters
-              status={status}
-              onStatus={setStatus}
-              counts={counts}
-              colors={colors}
-              color={color}
-              onColor={setColor}
-              sort={sort}
-              onSort={setSort}
-              photos={photos}
-              onPhotos={setPhotos}
-            />
+            <Summary summary={summary} views={fleetOrder} now={now} onOpen={openPrinter} corner={corner} />
 
-            {shown.length === 0 ? (
-              <div className="glass flex flex-col items-start gap-3 rounded-[var(--radius-tile)] p-6">
-                <p className="text-ink">
-                  {status === 'available' && !color
-                    ? 'Every printer is busy right now.'
-                    : `No printers match${color ? ` ${color}` : ''}${status === 'available' ? ' and open' : status === 'busy' ? ' and printing' : ''}.`}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStatus('all')
-                    setColor(null)
-                  }}
-                  className="glass h-10 rounded-full px-4 text-sm font-medium hover:bg-raise"
-                >
-                  Show all printers
-                </button>
+            {/* Phones: what finishes next comes before the long list of printers. */}
+            <div className="lg:hidden">
+              <Schedule views={views} now={now} limit={3} onOpen={openPrinter} onShowPrinting={() => setStatus('busy')} />
+            </div>
+
+            <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]">
+              <Panel className="p-2.5! sm:p-4!" as="div">
+                <h2 className="sr-only">Printers</h2>
+                <Filters
+                  status={status}
+                  onStatus={setStatus}
+                  counts={counts}
+                  colors={colors}
+                  color={color}
+                  onColor={setColor}
+                  sort={sort}
+                  onSort={setSort}
+                  photos={photos}
+                  onPhotos={setPhotos}
+                  query={query}
+                  onQuery={setQuery}
+                />
+
+                {shown.length === 0 ? (
+                  <div className="flex flex-col items-start gap-3 rounded-2xl bg-tint-1 p-5">
+                    <p className="text-ink">
+                      {query
+                        ? `No printer called "${query.trim()}"${color || status !== 'all' ? ' with these filters' : ''}.`
+                        : status === 'available' && !color
+                          ? 'Every printer is busy right now.'
+                          : `No printers match${color ? ` ${color}` : ''}${status === 'available' ? ' and open' : status === 'busy' ? ' and printing' : ''}.`}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStatus('all')
+                        setColor(null)
+                        setQuery('')
+                      }}
+                      className="glass h-10 rounded-full px-4 text-sm font-medium hover:bg-raise"
+                    >
+                      Show all printers
+                    </button>
+                  </div>
+                ) : (
+                  <LayoutGroup>
+                    <ul aria-label="Printers" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 xl:grid-cols-4">
+                      {shown.map((v) => (
+                        <PrinterTile key={v.printer.id} view={v} now={now} showPhoto={photos} staffView={admin} staff={extras?.get(v.printer.id)} onOpen={openPrinter} />
+                      ))}
+                    </ul>
+                  </LayoutGroup>
+                )}
+              </Panel>
+
+              <div className="hidden lg:sticky lg:top-6 lg:block">
+                <div className="hidden lg:flex lg:flex-col lg:gap-5">
+                  <Schedule views={views} now={now} onOpen={openPrinter} onShowPrinting={() => setStatus('busy')} />
+                  <FilamentPanel colors={colors} views={views} color={color} onColor={setColor} />
+                </div>
               </div>
-            ) : (
-              <LayoutGroup>
-                <ul aria-label="Printers" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-                  {shown.map((v) => (
-                    <PrinterTile key={v.printer.id} view={v} now={now} showPhoto={photos} staff={extras?.get(v.printer.id)} onOpen={openPrinter} />
-                  ))}
-                </ul>
-              </LayoutGroup>
-            )}
+            </div>
           </>
         )}
-      </main>
 
-      <footer className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 pb-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>Makerspace Printers, Ohio Northern University. Status comes straight from the printers.</p>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:-mr-3">
+        <footer className="flex flex-col gap-2 px-2 pb-1 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>Status comes straight from the printers and updates within a few seconds.</p>
           <DataModeToggle />
-          <ThemeButton tone="ground" label />
-          <Link to="/staff" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-ink-2 hover:bg-tint-1 hover:text-ink">
-            {admin ? <ShieldCheckIcon size={14} /> : <LockSimpleIcon size={14} />}
-            {admin ? 'Staff area' : 'Staff sign in'}
-          </Link>
-        </div>
-      </footer>
+        </footer>
+      </AppWindow>
 
       <PrinterSheet view={selected} now={now} staff={selected ? extras?.get(selected.printer.id) : undefined} onClose={closePrinter} />
     </div>

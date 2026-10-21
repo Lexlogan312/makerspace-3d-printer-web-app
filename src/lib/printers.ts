@@ -161,3 +161,17 @@ export function loadedColors(views: PrinterView[]): ColorOption[] {
   }
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 }
+
+/** Printing printers that will free up, soonest first (paused ones don't count down). */
+export function freeingUp(views: PrinterView[]): PrinterView[] {
+  return views
+    .filter((v) => (v.phase === 'printing' || v.phase === 'preparing') && v.minutesLeft != null)
+    .sort((a, b) => (a.minutesLeft ?? 0) - (b.minutesLeft ?? 0))
+}
+
+/** Printers whose name contains the search text (case and accents ignored). */
+export function searchViews(views: PrinterView[], query: string): PrinterView[] {
+  const fold = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const q = fold(query.trim())
+  return q ? views.filter((v) => fold(v.printer.label).includes(q)) : views
+}

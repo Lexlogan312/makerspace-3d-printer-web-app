@@ -107,7 +107,7 @@ export default function AnalyticsPage() {
               aria-checked={range === r.days}
               onClick={() => setRange(r.days)}
               className={`h-9 rounded-full px-4 text-sm font-medium transition-colors ${
-                range === r.days ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair' : 'text-ink-2 hover:text-ink'
+                range === r.days ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.14)] ring-1 ring-inset ring-hair' : 'text-ink-2 hover:text-ink'
               }`}
             >
               {r.label}

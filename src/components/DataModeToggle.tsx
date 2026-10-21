@@ -35,10 +35,10 @@ export function DataModeToggle() {
             onClick={() => go(id)}
             title={disabled ? 'Live data needs the Supabase settings (see the README)' : undefined}
             className={`flex h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-              on ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair' : 'text-ink-2 enabled:hover:text-ink'
+              on ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.14)] ring-1 ring-inset ring-hair' : 'text-ink-2 enabled:hover:text-ink'
             }`}
           >
-            <Icon size={14} weight={on ? 'fill' : 'regular'} className={on && id === 'demo' ? 'text-busy-ink' : on ? 'text-open' : ''} />
+            <Icon size={14} weight={on ? 'fill' : 'regular'} className={on && id === 'demo' ? 'text-ink-2' : on ? 'text-open' : ''} />
             {label}
           </button>
         ))}

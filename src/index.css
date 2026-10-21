@@ -6,88 +6,95 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
-  World: a calm glass board. Frosted panes over a faint aurora (green, amber, blue), Geist for
-  everything, one big tabular number per card. Colour only says state: green open, amber
-  printing, red needs attention, grey unavailable; each has a darker "ink" shade for text (AA).
-  Light and dark are true opposites.
+  World: modern glass. A cool neutral backdrop with two faint colour glows, so the frosted panels
+  have something to frost. Geist with tabular figures. Colour only says state: green open, ONU
+  orange printing, red needs attention, grey unavailable; each has a darker "ink" for text (AA).
+  Dark mode is a true neutral near-black, not tinted.
 */
 :root {
   color-scheme: light;
-  --ground: #eef1f4;
-  --panel: rgb(255 255 255 / 0.62);         /* frosted glass */
-  --panel-strong: rgb(255 255 255 / 0.8);   /* glass over moving content: bars, sheets, menus */
-  --panel-solid: #fbfcfd;                   /* the same, when transparency is reduced */
-  --panel-2: rgb(17 22 30 / 0.04);          /* recessed: inputs, table headers */
-  --glass-edge: rgb(255 255 255 / 0.9);     /* the lit edge of a pane */
-  --tint-1: rgb(17 22 30 / 0.045);
-  --tint-2: rgb(17 22 30 / 0.085);
-  --raise: #ffffff;                         /* the selected segment of a switch */
-  --hair: rgb(17 22 30 / 0.08);
-  --ink: #12161c;
-  --ink-2: #454c56;
-  --ink-3: #5b626c;
-  --line: rgb(17 22 30 / 0.09);
-  --line-strong: rgb(17 22 30 / 0.18);
-  --open: #12a05b;          /* dots, bars, tints */
-  --open-ink: #0f7a45;      /* text */
-  --busy: #ef7d1a;
-  --busy-ink: #a8530b;
-  --alert: #dc3a3a;
-  --alert-ink: #b42727;
-  --idle: #9097a1;
-  --idle-ink: #5b626c;
-  --select: #12161c;
-  --select-ink: #fbfcfd;
-  --focus: #ef7d1a;
-  --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 10px 30px -14px rgb(16 32 48 / 0.22);
-  --shadow-hover: 0 2px 4px rgb(16 24 40 / 0.06), 0 22px 44px -18px rgb(16 32 48 / 0.32);
-  --aurora-1: rgb(62 210 130 / 0.34);
-  --aurora-2: rgb(255 150 50 / 0.26);
-  --aurora-3: rgb(90 160 255 / 0.32);
+  --ground: #eef0f3;
+  --panel: rgb(255 255 255 / 0.62);
+  --panel-strong: rgb(255 255 255 / 0.84);  /* over moving content: bars, sheets, menus */
+  --panel-solid: #ffffff;                   /* when transparency is reduced */
+  --panel-2: rgb(15 23 42 / 0.04);          /* recessed: inputs, table headers */
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --tint-1: rgb(15 23 42 / 0.045);
+  --tint-2: rgb(15 23 42 / 0.085);
+  --raise: #ffffff;
+  --hair: rgb(15 23 42 / 0.08);
+  --ink: #0f1218;
+  --ink-2: #485060;
+  --ink-3: #636b7a;
+  --line: rgb(15 23 42 / 0.09);
+  --line-strong: rgb(15 23 42 / 0.18);
+  --open: #1f9d55;
+  --open-ink: #137040;
+  --busy: #f37021;          /* ONU orange */
+  --busy-ink: #a8470c;
+  --alert: #dc3a42;
+  --alert-ink: #b0222c;
+  --idle: #a3a9b4;
+  --idle-ink: #5b6372;
+  --select: #0f1218;
+  --select-ink: #ffffff;
+  --focus: #f37021;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 30px -14px rgb(15 23 42 / 0.18);
+  --shadow-hover: 0 2px 4px rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(15 23 42 / 0.26);
+  /* the backdrop */
+  --bg-top: #f5f6f8;
+  --bg-bottom: #e6e9ee;
+  --glow-1: rgb(120 200 235 / 0.3);
+  --glow-2: rgb(130 150 255 / 0.24);
+  --glow-3: rgb(150 225 200 / 0.22);
+  --grain: 0.05;
   /* charts (validated with the dataviz palette checker against --panel) */
-  --series-1: #2a78d6;      /* outcome: finished (validated set with fail + cancel) */
-  --series-amber: #e2700f;  /* single-series bars */
+  --series-1: #2a78d6;
+  --series-amber: #e2700f;
   --series-fail: #d03b3b;
   --series-cancel: #9a6bd0;
-  --grid: rgb(17 22 30 / 0.07);
-  --axis: rgb(17 22 30 / 0.22);
-  --heat-0: rgb(17 22 30 / 0.05); --heat-1: #fce3c6; --heat-2: #f9c88f; --heat-3: #f5a95a;
-  --heat-4: #e8892f; --heat-5: #c96a17; --heat-6: #9e500f; --heat-7: #6e370a;
+  --grid: rgb(15 23 42 / 0.07);
+  --axis: rgb(15 23 42 / 0.22);
+  --heat-0: rgb(15 23 42 / 0.05); --heat-1: #fde4cf; --heat-2: #fbc89a; --heat-3: #f7a862;
+  --heat-4: #ec8833; --heat-5: #cf6a17; --heat-6: #a2500f; --heat-7: #6e370a;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0a0c10;
-  --panel: rgb(28 32 38 / 0.55);
-  --panel-strong: rgb(20 23 28 / 0.82);
-  --panel-solid: #15181d;
+  --ground: #0b0c0f;
+  --panel: rgb(255 255 255 / 0.055);
+  --panel-strong: rgb(24 26 31 / 0.86);
+  --panel-solid: #17191d;
   --panel-2: rgb(255 255 255 / 0.04);
-  --glass-edge: rgb(255 255 255 / 0.07);
+  --glass-edge: rgb(255 255 255 / 0.08);
   --tint-1: rgb(255 255 255 / 0.05);
   --tint-2: rgb(255 255 255 / 0.09);
   --raise: rgb(255 255 255 / 0.12);
-  --hair: rgb(255 255 255 / 0.07);
-  --ink: #eef0f3;
-  --ink-2: #aab0b9;
-  --ink-3: #8d949e;
+  --hair: rgb(255 255 255 / 0.08);
+  --ink: #f3f4f6;
+  --ink-2: #b3b9c4;
+  --ink-3: #8b929f;
   --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.15);
-  --open: #3ccf7f;
-  --open-ink: #5ee398;
-  --busy: #ff9a3d;
-  --busy-ink: #ffb877;
-  --alert: #ff6b6b;
-  --alert-ink: #ff9b9b;
-  --idle: #6a717b;
-  --idle-ink: #a1a8b2;
-  --select: #eef0f3;
-  --select-ink: #101317;
-  --focus: #ff9a3d;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -16px rgb(0 0 0 / 0.7);
-  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 44px -18px rgb(0 0 0 / 0.8);
-  --aurora-1: rgb(60 207 127 / 0.14);
-  --aurora-2: rgb(255 154 61 / 0.12);
-  --aurora-3: rgb(80 140 255 / 0.15);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --open: #34c776;
+  --open-ink: #5fdc96;
+  --busy: #ff8a3d;
+  --busy-ink: #ffab70;
+  --alert: #ff6363;
+  --alert-ink: #ff9a9a;
+  --idle: #5f6672;
+  --idle-ink: #a4abb7;
+  --select: #f3f4f6;
+  --select-ink: #0b0c0f;
+  --focus: #ff8a3d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 34px -16px rgb(0 0 0 / 0.7);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.45), 0 22px 44px -18px rgb(0 0 0 / 0.8);
+  --bg-top: #0e0f12;
+  --bg-bottom: #08090b;
+  --glow-1: rgb(70 160 210 / 0.12);
+  --glow-2: rgb(100 110 255 / 0.13);
+  --glow-3: rgb(60 180 150 / 0.08);
+  --grain: 0.07;
   --series-1: #3987e5;
   --series-amber: #ff9a3c;
   --series-fail: #e66767;
@@ -150,8 +157,8 @@ html {
 body {
   min-height: 100dvh;
 }
-/* The light behind the glass: the board's own green and amber, and daylight blue. Fixed, so it
-   doesn't scroll, and so soft that panels don't need a live blur to look frosted. */
+/* The backdrop: a soft neutral gradient with three faint cool glows and a fine grain, so the glass
+   has something to frost without the page turning colourful. Fixed, so it doesn't scroll. */
 body::before {
   content: '';
   position: fixed;
@@ -159,10 +166,19 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(42% 38% at 8% 4%, var(--aurora-1), transparent 70%),
-    radial-gradient(38% 34% at 96% 10%, var(--aurora-2), transparent 70%),
-    radial-gradient(46% 42% at 70% 92%, var(--aurora-3), transparent 72%),
-    radial-gradient(40% 40% at 4% 80%, var(--aurora-2), transparent 70%);
+    radial-gradient(55% 45% at 8% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(50% 50% at 100% 30%, var(--glow-2), transparent 70%),
+    radial-gradient(60% 50% at 20% 100%, var(--glow-3), transparent 70%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 ::selection {
   background: color-mix(in oklab, var(--busy) 30%, transparent);
@@ -172,6 +188,10 @@ body::before {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 6px;
+}
+/* The search field rings its whole pill (focus-within), so the input inside draws no second outline. */
+input[type='search']:focus-visible {
+  outline: none;
 }
 a {
   text-underline-offset: 3px;
@@ -186,7 +206,7 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted glass. Every surface is a pane: translucent fill, a lit edge, a soft shadow. */
+/* Panels and cards: frosted glass with a lit edge and a soft shadow. */
 .glass {
   background-color: var(--panel);
   box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow);
@@ -208,7 +228,8 @@ textarea {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  body::before {
+  body::before,
+  body::after {
     display: none;
   }
 }
@@ -251,7 +272,7 @@ dialog.sheet {
   width: 100%;
 }
 dialog.sheet::backdrop {
-  background: rgb(12 18 24 / 0.28);
+  background: rgb(8 10 14 / 0.32);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -290,7 +311,7 @@ dialog.panel-dialog {
   max-height: calc(100dvh - 32px);
 }
 dialog.panel-dialog::backdrop {
-  background: rgb(12 18 24 / 0.28);
+  background: rgb(8 10 14 / 0.32);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }

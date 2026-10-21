@@ -55,7 +55,7 @@ export function CameraSnapshot({ printerId, takenAt }: { printerId: string; take
       </div>
       <figcaption className="flex items-center gap-1.5 text-xs text-ink-3" aria-live="off">
         <CameraIcon size={14} />
-        {live ? 'Updating every few seconds while you watch' : `Camera photo from ${ago(new Date(takenAt), now)}`}
+        {isDemo() ? 'Demo picture, not a real camera photo' : live ? 'Updating every few seconds while you watch' : `Camera photo from ${ago(new Date(takenAt), now)}`}
       </figcaption>
     </figure>
   )

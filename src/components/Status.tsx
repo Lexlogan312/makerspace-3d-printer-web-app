@@ -5,15 +5,29 @@ import { Lamp } from './Lamp'
 
 const DOT: Record<Tone, string> = { open: 'bg-open', busy: 'bg-busy', alert: 'bg-alert', idle: 'bg-idle' }
 
+const PILL: Record<Phase, string> = {
+  open: 'ring-[color-mix(in_oklab,var(--open)_55%,transparent)] text-open-ink',
+  preparing: 'ring-[color-mix(in_oklab,var(--busy)_55%,transparent)] text-busy-ink',
+  printing: 'ring-[color-mix(in_oklab,var(--busy)_55%,transparent)] text-busy-ink',
+  paused: 'ring-[color-mix(in_oklab,var(--busy)_40%,transparent)] text-busy-ink',
+  error: 'ring-[color-mix(in_oklab,var(--alert)_55%,transparent)] text-alert-ink',
+  offline: 'ring-line-strong text-idle-ink',
+  maintenance: 'ring-line-strong text-idle-ink',
+}
+
 /**
- * A printer's state as a dot and a word, the same on the board and in the staff area. The word
- * always names the state, so colour is never the only signal; the dot is hollow when paused and
- * struck through when unavailable.
+ * A printer's state as an outlined pill with a dot and a word, the same on the board and in the
+ * staff area. The word always names the state, so colour is never the only signal; the dot is
+ * hollow when paused and struck through when unavailable.
  */
 export function StatusLine({ phase, label, size = 'sm' }: { phase: Phase; label: string; size?: 'sm' | 'md' }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold text-ink-2 ${size === 'md' ? 'text-sm' : 'text-xs'}`}>
-      <Lamp phase={phase} size={size === 'md' ? 9 : 8} />
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full font-semibold ring-1 ring-inset ${PILL[phase]} ${
+        size === 'md' ? 'h-7 px-2.5 text-[0.8125rem]' : 'h-6 px-2 text-xs'
+      }`}
+    >
+      <Lamp phase={phase} size={size === 'md' ? 8 : 7} />
       {label}
     </span>
   )

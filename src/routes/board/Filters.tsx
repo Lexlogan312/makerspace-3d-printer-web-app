@@ -1,4 +1,6 @@
-import { CameraIcon, XIcon } from '@phosphor-icons/react'
+import { CameraIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
+import { useState } from 'react'
+import { SearchField } from '../../components/AppWindow'
 import { Lamp } from '../../components/Lamp'
 import { Swatch } from '../../components/Swatch'
 import type { ColorOption, Phase, SortMode, StatusFilter } from '../../lib/printers'
@@ -25,6 +27,8 @@ export function Filters({
   onSort,
   photos,
   onPhotos,
+  query,
+  onQuery,
 }: {
   status: StatusFilter
   onStatus: (s: StatusFilter) => void
@@ -37,15 +41,20 @@ export function Filters({
   /** Camera thumbnails on printing tiles (off by default: each photo is ~100 KB). */
   photos: boolean
   onPhotos: (on: boolean) => void
+  query: string
+  onQuery: (q: string) => void
 }) {
+  // Phones keep the search behind a button so it doesn't cost a row; it stays open while it has text.
+  const [searching, setSearching] = useState(false)
+  const showSearch = searching || query !== ''
   return (
-    <div className="glass glass-strong glass-blur sticky top-[max(0.5rem,env(safe-area-inset-top))] z-20 flex flex-col gap-2 rounded-[26px] p-2">
+    <div className="glass glass-strong glass-blur sticky top-[max(0.5rem,env(safe-area-inset-top))] z-20 flex flex-col gap-2 rounded-[20px] p-1.5">
       <div className="flex items-center justify-between gap-2">
         {/* Status: a segmented control (radio group) on frosted glass. */}
         <div
           role="radiogroup"
           aria-label="Show printers"
-          className="grid min-w-0 flex-1 grid-cols-3 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:flex-none"
+          className="flex min-w-0 flex-1 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:flex-none"
         >
           {STATUS.map((s) => {
             const on = status === s.id
@@ -56,11 +65,15 @@ export function Filters({
                 role="radio"
                 aria-checked={on}
                 onClick={() => onStatus(s.id)}
-                className={`flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium transition-[background-color,color] duration-150 sm:px-5 ${
-                  on ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair' : 'text-ink-2 hover:text-ink'
+                className={`flex h-10 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium transition-[background-color,color] duration-150 sm:gap-2 sm:px-5 sm:text-sm ${
+                  on ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)] ring-1 ring-inset ring-hair' : 'text-ink-2 hover:text-ink'
                 }`}
               >
-                {s.lamp && <Lamp phase={s.lamp} size={8} />}
+                {s.lamp && (
+                  <span className="hidden sm:inline-flex">
+                    <Lamp phase={s.lamp} size={8} />
+                  </span>
+                )}
                 {s.label}
                 <span className={`tabular text-xs ${on ? 'text-ink-2' : 'text-ink-2/80'}`}>{counts[s.id]}</span>
               </button>
@@ -68,17 +81,33 @@ export function Filters({
           })}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="hidden min-w-0 max-w-80 flex-1 sm:block">
+          <SearchField value={query} onChange={onQuery} placeholder="Search printers" />
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          aria-expanded={showSearch}
+          onClick={() => {
+            if (showSearch) onQuery('')
+            setSearching(!showSearch)
+          }}
+          aria-label={showSearch ? 'Close search' : 'Search printers'}
+          className={`grid size-11 place-items-center rounded-full sm:hidden ${showSearch ? 'bg-raise text-ink ring-2 ring-inset ring-ink/50' : 'glass text-ink-2'}`}
+        >
+          {showSearch ? <XIcon size={17} weight="bold" /> : <MagnifyingGlassIcon size={18} />}
+        </button>
         <button
           type="button"
           aria-pressed={photos}
           onClick={() => onPhotos(!photos)}
           title={photos ? 'Hide camera photos' : 'Show camera photos of printing printers'}
-          className={`flex h-12 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors ${
-            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-2 ring-inset ring-busy/70' : 'glass text-ink-2 hover:text-ink'
+          className={`flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors sm:h-10 sm:px-3.5 ${
+            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)] ring-2 ring-inset ring-ink/50' : 'glass text-ink-2 hover:text-ink'
           }`}
         >
-          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-busy-ink' : ''} />
+          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-ink' : ''} />
           <span className="sr-only sm:not-sr-only">Photos</span>
         </button>
 
@@ -97,12 +126,18 @@ export function Filters({
         </div>
       </div>
 
+      {showSearch && (
+        <div className="sm:hidden">
+          <SearchField value={query} onChange={onQuery} placeholder="Search printers" autoFocus />
+        </div>
+      )}
+
       {/* Filament colour: one row that scrolls sideways, fading at the edge when there's more. */}
       {colors.length > 0 && (
         <div
           role="group"
           aria-label="Filament colour"
-          className="-mx-2 -mb-2 flex min-w-0 gap-2 overflow-x-auto px-2 pb-2 pt-0.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none]"
+          className="-mx-1.5 -mb-1.5 flex min-w-0 gap-2 overflow-x-auto px-1.5 pb-1.5 pt-0.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] lg:hidden"
         >
           {colors.map((c) => {
             const on = color === c.name
@@ -111,15 +146,16 @@ export function Filters({
                 key={c.name}
                 type="button"
                 aria-pressed={on}
+                title={c.name}
                 onClick={() => onColor(on ? null : c.name)}
                 className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-1 text-[0.8125rem] font-medium sm:h-10 sm:gap-2 sm:pl-1.5 sm:text-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                   on
                     ? 'bg-raise pr-1.5 text-ink shadow-tile ring-2 ring-inset ring-ink/60 sm:pr-2'
-                    : 'glass pr-3 text-ink-2 hover:text-ink sm:pr-3.5'
+                    : 'glass pr-2.5 text-ink-2 hover:text-ink sm:pr-3'
                 }`}
               >
                 <Swatch hex={c.hex} size={22} />
-                <span className="whitespace-nowrap">{c.name}</span>
+                <span className="sr-only">{c.name}</span>
                 <span className={`tabular text-xs font-normal ${on ? 'text-ink-2' : 'text-ink-3'}`}>{c.count}</span>
                 {on && (
                   <span className="grid size-6 place-items-center rounded-full bg-tint-2" aria-hidden="true">

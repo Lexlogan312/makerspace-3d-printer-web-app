@@ -12,7 +12,7 @@ const VARIANT: Record<Variant, string> = {
   primary: 'bg-select text-select-ink hover:opacity-90',
   secondary: 'glass text-ink hover:bg-raise',
   quiet: 'text-ink-2 hover:bg-panel-2 hover:text-ink',
-  // Quiet controls on the dark console band.
+  // Quiet controls that sit on glass.
   glass: 'text-ink-2 hover:bg-tint-2 hover:text-ink',
   // Destructive actions stay outlined until someone means it.
   danger: 'text-alert-ink ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
@@ -103,7 +103,7 @@ export function Banner({
   inset?: boolean
 }) {
   const Icon = tone === 'success' ? CheckCircleIcon : tone === 'info' ? InfoIcon : WarningCircleIcon
-  const color = tone === 'error' ? 'text-alert-ink' : tone === 'warning' ? 'text-busy' : tone === 'success' ? 'text-open' : 'text-ink-3'
+  const color = tone === 'error' ? 'text-alert-ink' : tone === 'warning' ? 'text-ink' : tone === 'success' ? 'text-open-ink' : 'text-ink-3'
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
@@ -154,8 +154,8 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <h1 className="text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">{title}</h1>
+    <div className="flex min-h-9 flex-col gap-3 px-1.5 sm:flex-row sm:items-center sm:justify-between">
+      <h1 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">{title}</h1>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>
   )

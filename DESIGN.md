@@ -1,51 +1,53 @@
 ---
 name: Polar Plate
-description: A calm glass board that answers "is one free, and if not, when?" in one glance.
+description: A modern glass dashboard for the ONU Makerspace printers, read at a glance from a phone at the lab door.
 colors:
-  ground: "#eef1f4"
+  busy: "#f37021"
+  busy-ink: "#a8470c"
+  focus: "#f37021"
+  open: "#1f9d55"
+  open-ink: "#137040"
+  alert: "#dc3a42"
+  alert-ink: "#b0222c"
+  idle: "#a3a9b4"
+  idle-ink: "#5b6372"
+  ground: "#eef0f3"
+  bg-top: "#f5f6f8"
+  bg-bottom: "#e6e9ee"
+  glow-1: "rgb(120 200 235 / 0.3)"
+  glow-2: "rgb(130 150 255 / 0.24)"
+  glow-3: "rgb(150 225 200 / 0.22)"
   panel: "rgb(255 255 255 / 0.62)"
-  panel-strong: "rgb(255 255 255 / 0.8)"
-  panel-solid: "#fbfcfd"
-  panel-2: "rgb(17 22 30 / 0.04)"
+  panel-strong: "rgb(255 255 255 / 0.84)"
+  panel-solid: "#ffffff"
+  panel-2: "rgb(15 23 42 / 0.04)"
   glass-edge: "rgb(255 255 255 / 0.9)"
-  tint-1: "rgb(17 22 30 / 0.045)"
-  tint-2: "rgb(17 22 30 / 0.085)"
   raise: "#ffffff"
-  hair: "rgb(17 22 30 / 0.08)"
-  line: "rgb(17 22 30 / 0.09)"
-  line-strong: "rgb(17 22 30 / 0.18)"
-  ink: "#12161c"
-  ink-2: "#454c56"
-  ink-3: "#5b626c"
-  select: "#12161c"
-  select-ink: "#fbfcfd"
-  open: "#12a05b"
-  open-ink: "#0f7a45"
-  busy: "#ef7d1a"
-  busy-ink: "#a8530b"
-  alert: "#dc3a3a"
-  alert-ink: "#b42727"
-  idle: "#9097a1"
-  idle-ink: "#5b626c"
-  focus: "#ef7d1a"
-  aurora-green: "rgb(62 210 130 / 0.34)"
-  aurora-amber: "rgb(255 150 50 / 0.26)"
-  aurora-blue: "rgb(90 160 255 / 0.32)"
+  tint-1: "rgb(15 23 42 / 0.045)"
+  tint-2: "rgb(15 23 42 / 0.085)"
+  hair: "rgb(15 23 42 / 0.08)"
+  line: "rgb(15 23 42 / 0.09)"
+  line-strong: "rgb(15 23 42 / 0.18)"
+  ink: "#0f1218"
+  ink-2: "#485060"
+  ink-3: "#636b7a"
+  select: "#0f1218"
+  select-ink: "#ffffff"
+  series-1: "#2a78d6"
   series-amber: "#e2700f"
-  series-finished: "#2a78d6"
   series-fail: "#d03b3b"
   series-cancel: "#9a6bd0"
 typography:
-  display:
+  stat-figure:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "4.5rem"
+    fontSize: "3.25rem"
     fontWeight: 600
-    lineHeight: 0.9
-    letterSpacing: "-0.05em"
+    lineHeight: 1
+    letterSpacing: "-0.045em"
     fontFeature: "tnum"
   time-left:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "2rem"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.035em"
@@ -57,23 +59,17 @@ typography:
     letterSpacing: "normal"
   headline:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
-  title:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
-  card-state:
+  state-word:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    fontSize: "1.1875rem"
     fontWeight: 600
-    lineHeight: 1.375
-    letterSpacing: "-0.01em"
-  card-name:
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
+  title:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 600
@@ -84,268 +80,336 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
+  body-small:
+    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.333
   label:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
-    lineHeight: 1.33
-  code:
+    letterSpacing: "0.08em"
+  mono:
     fontFamily: "'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace"
-    fontSize: "0.875rem"
+    fontSize: "0.75rem"
     fontWeight: 400
 rounded:
-  field: "10px"
+  input: "10px"
   inset: "12px"
-  row: "14px"
+  callout: "16px"
   tile: "20px"
-  dialog: "24px"
-  bar: "26px"
-  pane: "28px"
+  stat: "22px"
+  panel: "24px"
+  sheet: "28px"
   full: "9999px"
 spacing:
-  gutter-sm: "12px"
-  gutter: "24px"
-  card-sm: "14px"
-  card: "16px"
-  pane-sm: "16px"
-  pane: "28px"
-  grid-gap-sm: "12px"
-  grid-gap: "16px"
-  page-max: "1400px"
+  xs: "6px"
+  sm: "10px"
+  md: "16px"
+  lg: "20px"
+  xl: "24px"
 components:
-  button-primary:
-    backgroundColor: "{colors.select}"
-    textColor: "{colors.select-ink}"
+  top-bar:
+    backgroundColor: "{colors.panel-strong}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.full}"
-    padding: "0 16px"
-    height: "40px"
-  button-secondary:
+    padding: "6px"
+  panel:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    padding: "0 16px"
-    height: "40px"
-  button-secondary-hover:
-    backgroundColor: "{colors.raise}"
-  segmented-switch:
-    backgroundColor: "{colors.tint-1}"
-    rounded: "{rounded.full}"
-    padding: "4px"
-  segment:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.full}"
-    height: "40px"
-    padding: "0 20px"
-  segment-active:
-    backgroundColor: "{colors.raise}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-  filter-chip:
+    rounded: "{rounded.panel}"
+    padding: "20px"
+  stat-card:
     backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.full}"
-    height: "40px"
-  filter-chip-selected:
-    backgroundColor: "{colors.raise}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.stat}"
+    padding: "16px"
   printer-card:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
     rounded: "{rounded.tile}"
     padding: "16px"
-  overview-pane:
-    backgroundColor: "{colors.panel-strong}"
+  nav-tab:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  nav-tab-active:
+    backgroundColor: "{colors.select}"
+    textColor: "{colors.select-ink}"
+  status-pill-open:
+    textColor: "{colors.open-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    height: "24px"
+    padding: "0 8px"
+  status-pill-busy:
+    textColor: "{colors.busy-ink}"
+    rounded: "{rounded.full}"
+    height: "24px"
+    padding: "0 8px"
+  status-pill-alert:
+    textColor: "{colors.alert-ink}"
+    rounded: "{rounded.full}"
+    height: "24px"
+    padding: "0 8px"
+  status-pill-idle:
+    textColor: "{colors.idle-ink}"
+    rounded: "{rounded.full}"
+    height: "24px"
+    padding: "0 8px"
+  button-primary:
+    backgroundColor: "{colors.select}"
+    textColor: "{colors.select-ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  button-secondary:
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pane}"
-    padding: "28px"
-  filter-bar:
-    backgroundColor: "{colors.panel-strong}"
-    rounded: "{rounded.bar}"
-    padding: "8px"
-  sheet:
-    backgroundColor: "{colors.panel-strong}"
-    rounded: "{rounded.pane}"
-    width: "440px"
-  input:
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  button-secondary-hover:
+    backgroundColor: "{colors.raise}"
+  button-quiet:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  button-quiet-hover:
+    backgroundColor: "{colors.tint-1}"
+    textColor: "{colors.ink}"
+  button-danger:
+    textColor: "{colors.alert-ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 16px"
+  search-field:
+    backgroundColor: "{colors.tint-1}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+    padding: "0 14px"
+  text-input:
     backgroundColor: "{colors.panel-2}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
+    rounded: "{rounded.input}"
     height: "44px"
     padding: "0 12px"
-  progress:
-    backgroundColor: "{colors.tint-2}"
+  segmented-control:
+    backgroundColor: "{colors.tint-1}"
     rounded: "{rounded.full}"
-    height: "6px"
+    padding: "4px"
+  segment-selected:
+    backgroundColor: "{colors.raise}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "40px"
+  colour-chip:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink-3}"
+    rounded: "{rounded.full}"
+    height: "36px"
+  colour-chip-selected:
+    backgroundColor: "{colors.raise}"
+    textColor: "{colors.ink-2}"
+  schedule-row:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.callout}"
+    padding: "8px"
+  schedule-row-hover:
+    backgroundColor: "{colors.tint-1}"
+  dialog:
+    backgroundColor: "{colors.panel-strong}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "24px"
+  sheet:
+    backgroundColor: "{colors.panel-strong}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sheet}"
+    width: "440px"
 ---
 
 # Design System: Polar Plate
 
 ## Overview
 
-**Creative North Star: "The Glass Board"**
+**Creative North Star: "Clear Glass on Cool Air"**
 
-A calm board of frosted panes floating over a faint, fixed aurora of the board's own green and amber plus a daylight blue. Each pane answers one question with one big number, set large in the UI face itself. There is no costume: no LED digits, no dials, no instrument faces, no status pills. The seven-segment laundry-room language is retired and must not come back.
+The makerspace's printers as a calm, modern dashboard: frosted white panels floating directly on a cool neutral field. The backdrop is drawn in CSS (a pale grey gradient with three faint cool glows, cyan from the top-left, periwinkle from the right and mint from the bottom-left, under a fine grain at 5%), never an image, and it exists only so the glass has something to frost. There is no outer window and no decorative motif; the panels themselves are the composition. Dark mode is the same room with the lights down: a true neutral near-black with the glows nearly gone, not a tinted charcoal.
 
-Density is moderate and even. Twenty printers sit in a regular grid of identical cards so they compare at a glance; the overview pane above them gives the fleet in one sentence ("7 of 20 printers open"), one segmented bar, and the signature "freeing up" timeline. Colour is reserved for state, so a screen of mostly grey ink with a few green and amber marks reads correctly before a word is read.
+The density is a dashboard's, not a document's: four summary cards (the public board's theme and staff sign-in tucked into the top-right one; staff get a glass bar with the tabs above), then a card grid of printers beside a schedule and a filament list. Every printer card has the same four rows in every state, so twenty compare at a glance and a row of mixed states stays level. Numbers carry the page: big tabular Geist figures with small units ("34 min", "1 h 06 min"). The neutral greys do all the structural work; hue appears only when it names a printer state, and ONU orange is the colour of "printing" and nothing else on the board.
 
-Light and dark are true opposites, not a dimmed copy: pale cool ground and white glass by day, near-black ground and smoked glass by night, each with its own state shades tuned for contrast.
+The world refuses the instrument costume (no LED digits, no console bands) and the grey admin grid. The staff area is the same frame: the same top bar, now carrying the staff tabs, over the same panels. Signed-in staff see those tabs on the board too, so moving between board and staff never changes the frame.
 
 **Key Characteristics:**
-- Frosted glass panes (translucent fill, lit inner edge, soft shadow) over a fixed aurora.
-- Geist throughout, tabular figures for every number.
-- One big number per printing card, with small units ("34 min", "1 h 06 min").
-- Colour only for state: open, busy, alert, idle, each with an AA ink for text.
-- State as a dot plus a word, identical on the board and in the staff area.
-- Signature: the "freeing up" timeline in the overview.
+- Frosted white panels floating directly on a cool neutral backdrop; no outer window.
+- The glass top bar exists only for staff, to carry the tabs. Students get only two icon buttons (theme, and a user-circle for staff sign in) inside the top-right summary card, so the board spends no height on chrome.
+- Colour means state only: green open, ONU orange printing, red needs attention, cool grey unavailable.
+- A uniform four-row printer card in every state.
+- Geist throughout, tabular figures, big figures with small units.
+- Soft rounding; bars, buttons, pills, chips and tabs are fully round.
 
 ## Colors
 
-A near-neutral glass palette with four state colours and nothing decorative.
+Cool neutral glass and slate inks on a pale grey field, with four state colours that each carry a darker ink for text.
 
-### Primary (state)
-- **Open Green** (open, text in open-ink): free printers. Dots, fleet-bar segment, the timeline's "now" dot, the card's corner wash; open-ink sets the overview count and "Ready to print".
-- **Busy Amber** (busy, text in busy-ink): printing, starting and paused. Progress fills, timeline markers, the first-hour shading, the just-changed ring, the caret and the focus ring.
-- **Alert Red** (alert, text in alert-ink): needs attention. The card's inner outline, error washes, staff connection problems.
-- **Idle Grey** (idle, text in idle-ink): offline and out of service. The struck dot and the muted fleet segment; idle cards get no wash.
+### Primary
+- **ONU Orange** (busy): the "printing" state only: lamp dots, progress fills, the summary bar's printing segment, the just-changed card flash.
+- **Burnt Orange Ink** (busy-ink): orange as text, for any printing-state word that must pass AA.
+- **Focus** (focus): keyboard focus rings and the text caret share the orange value. This is the one sanctioned non-state use, because a focus ring must stand out against neutral glass.
+
+### Secondary
+- **Open Green** (open) / **Deep Open Green** (open-ink): a free printer. The full bar and lamp use open; the open count and "1 open" counts use open-ink.
+- **Signal Red** (alert) / **Deep Signal Red** (alert-ink): needs attention. The card gains a 2px inset red outline at 70%; text uses alert-ink.
+- **Cool Ash** (idle) / **Slate Ink** (idle-ink): offline or out of service. The bar is idle at 60%.
 
 ### Neutral
-- **Cool Ground** (ground): the page behind the aurora.
-- **Frosted Glass** (panel / panel-strong / panel-solid): resting panes; panes over moving content (filter bar, sheets, dialogs, overview); the opaque fallback when transparency is reduced.
-- **Lit Edge** (glass-edge): the 1px inner highlight that makes a pane read as glass.
-- **Tints** (tint-1, tint-2, panel-2): recessed tracks, hover fills, switch wells, inputs.
-- **Raise** (raise): the selected segment, chip or tab lifted out of its well.
-- **Hairlines** (hair, line, line-strong): card footers, sheet dividers, underlines, drag handle.
-- **Ink ramp** (ink, ink-2, ink-3): names and numbers; secondary text and labels; units, ticks, captions.
-- **Selection Ink** (select / select-ink): primary buttons. The neutral ink, never a state colour, marks what is chosen.
-
-### Charts (the validated exception)
-- **Series Amber** for every single-series chart, with an eight-step amber heat ramp for heatmaps.
-- **Finished Blue / Fail Red / Cancel Violet** (series-finished, series-fail, series-cancel) for outcome charts only. This set was checked with the dataviz palette checker against the panel colour; keep it together.
+- **Cool Ground** (ground, bg-top, bg-bottom) with **Cool Glows** (glow-1, glow-2, glow-3) and grain: the page and its backdrop only.
+- **Frosted White** (panel, glass-edge): every panel and card. **Strong Frost** (panel-strong) for surfaces with content moving behind them: the top bar, the sticky filter bar, sheets and dialogs. **Solid White** (panel-solid) replaces all glass when transparency is reduced.
+- **Raised White** (raise): selected segment, selected colour chip, selected filament row, secondary-button hover.
+- **Recesses and washes** (panel-2, tint-1, tint-2): the search well, inputs, segmented tracks, progress tracks, row hovers.
+- **Hairlines** (hair, line, line-strong): rings on wells and selected rows, list rules, input rings.
+- **Ink** (ink), **Slate** (ink-2), **Muted Slate** (ink-3): primary text, secondary text, labels, units and detail lines.
+- **Select** (select / select-ink): the primary button and the active nav tab, near-black on white in light mode and inverted in dark.
+- **Chart series** (series-1, series-amber, series-fail, series-cancel) and a heat ramp (in the sidecar) for staff analytics only.
 
 ### Named Rules
-**The State-Only Rule.** Hue means state. If a colour on the board doesn't mean open, busy, alert or idle, it is filament (a swatch) or a chart. Nothing else is coloured.
+**The State-Only Colour Rule.** Hue on a surface names a printer state. Green, orange, red and grey are never decoration, branding or emphasis; the neutral slates do that work.
 
-**The Ink Rule.** State text always uses the "-ink" shade (open-ink, busy-ink, alert-ink, idle-ink); the bright shade is for dots, bars and washes only.
+**The Two-Inks Rule.** Every state colour has an ink twin. The bright value fills dots, bars and washes; text always uses the -ink value.
 
-**The Neutral Selection Rule.** Selection and the active tab are neutral: raise fill, hairline ring, ink text, or a solid ink button. State colours never mean "selected".
+**The Orange Means Printing Rule.** ONU orange is the printing state. Apart from the focus ring and caret, nothing else on the board is orange.
 
 ## Typography
 
 **Display Font:** Geist Variable (with ui-sans-serif, system-ui)
 **Body Font:** Geist Variable
-**Label/Mono Font:** Geist Mono Variable, only for serials, IP addresses, URLs and error codes in the staff area
+**Label/Mono Font:** Geist Mono Variable, for staff-only codes (serials, access codes, file names)
 
-**Character:** One quiet grotesk carries everything; scale and weight do the work an instrument face used to. Big numbers are tightly tracked, units stay small and grey.
+**Character:** One family doing everything, sharpened by tight negative tracking on the big numbers and relaxed by small, plain units beside them.
 
 ### Hierarchy
-- **Display**: the overview's open count (3.5rem on phones, 4.5rem from sm up), set in open-ink when any printer is free, beside "of N printers open" at 1.125–1.25rem medium ink-2.
-- **Time Left**: the card's one number (2rem phones, 2.25rem up; 3rem in the printer sheet; 1.375rem in timeline rows). Units "h" and "min" at the time-unit size in ink-3. Minutes are zero-padded after an hour ("1 h 06 min").
-- **Headline**: page titles in the staff area (1.5rem phones, 1.75rem up).
-- **Title**: sheet and dialog titles.
-- **Card State**: the card headline when there is no time ("Ready to print", "No signal"), coloured by the Ink Rule.
-- **Card Name**: printer names, clamped to two lines with the space reserved.
-- **Body**: lists, counts, details; 0.8125rem for card details such as "Done 9:21 PM".
-- **Label**: the StatusLine word and the percentage beside progress.
+- **Stat figure** (600, 2.75rem phones to 3.25rem from sm, line-height 1, -0.045em, tabular): the four summary counts.
+- **Time left** (600, 1.75rem to 2rem on cards, 3rem in the printer sheet, 1.125rem in the schedule; -0.035em, tabular), with **time units** (500, max(0.46em, 0.75rem), ink-3) for "h" and "min".
+- **Headline** (600, 1.25rem, -0.02em): dialog titles, empty and error states.
+- **State word** (600, 1.0625rem to 1.1875rem, -0.015em): the card's second row when there is no time to show ("Open", "Offline", "Out of service"), in the state's ink.
+- **Title** (600, 0.9375rem, -0.01em): printer names on cards.
+- **Body** (400, 0.875rem): footers, descriptions, schedule printer names. Long copy caps at 60ch.
+- **Body small** (400, 0.75rem): the card's detail line, the schedule subline (type and % done), filament type beside the card's colour dot, percentages.
+- **Label** (600, 0.75rem, 0.08em, uppercase, ink-3): panel titles and staff page titles; 0.6875rem on summary cards and schedule groups.
 
 ### Named Rules
-**The One Number Rule.** A printing card has exactly one big number: time left. Percent, finish clock and filament stay small.
+**The Tabular Rule.** Every number that updates (counts, minutes, percentages, clock times) is set with tabular figures so live changes never jitter.
 
-**The Tabular Rule.** Every number that can change (counts, times, percents, ticks) is set with tabular figures.
-
-**The Plain Face Rule.** No LED, seven-segment, dial or monospace display faces for status. Big numbers are Geist.
+**The Big Number, Small Unit Rule.** A time is a large figure followed by a unit at under half its size in ink-3. Never set "min" at the figure's size.
 
 ## Layout
 
-A centred column up to 1400px with 12px gutters on phones and 24px from sm up. The order never changes: overview pane, then the sticky filter bar, then the card grid, then a plain footer.
+The page is a centered column, max 1440px, inset 12px on phones, 24px from sm, 40px from lg, with 16px (20px from sm) gaps between bands. Panels sit on the backdrop directly.
 
-- **Overview pane:** stacked on phones; from lg, two columns (availability left, freeing-up right, ratio 1 : 1.15) split by a hairline with 40px between. Phones show two timeline rows, sm and up show three. "Open now" (plain underlined name links separated by middots, up to 12, then "and N more") appears only from lg.
-- **Card grid:** 2 columns on phones, 3 from sm, 4 from lg, 5 from xl; 12px gaps, 16px from sm. Cards stretch to equal height, the filament footer pinned to the bottom.
-- **Filter bar:** sticks to the top (respecting the safe area). The status switch fills the row on phones; the colour chips scroll sideways in one row and fade out at the right edge. Sort only appears from md.
-- **Printer details:** a bottom sheet up to 88% of the viewport on phones, a 440px right drawer from md.
-- **Staff area:** the same 1400px column under a glass top bar; on phones the tabs become a five-column grid of stacked icon-over-label cells.
+- **Top bar:** staff only. Tabs lead the bar from lg (on phones they drop to their own row); the theme button and sign-out sit on the right, with the signed-in email beside them on staff pages. The public board has no bar: the theme button and an icon-only staff sign-in (UserCircle, labelled "Staff sign in") sit in the top-right corner of the top-right summary card (Unavailable on desktop, Printing on phones). While the summary cards aren't shown (loading, error, no printers) they get a plain right-aligned row. There is no live badge; the stale-data warning under the summary cards covers a stalled feed, and the footer's Live/Demo switch names the data source.
+- **Summary:** four stat cards, 2 by 2 on phones, 4 across from lg (10px gaps on phones, 16px from sm).
+- **Body:** from lg a two-column grid, the Printers panel (fluid) beside a 21rem sticky column holding "Next to finish" and "Filament loaded". Below lg the schedule (three rows) moves above the Printers panel and the filament list becomes the colour-chip row inside the filters.
+- **Printers panel:** no title row. The sticky filter bar holds the status switch, the search field (up to 20rem, from sm), Photos and Sort. On phones search sits behind a button and opens as its own row in the bar.
+- **Printer grid:** 2 columns on phones, 3 from sm, 4 from xl; 10px to 14px gaps.
+- **Filters** stick to the top of the viewport while the board scrolls.
+- **Rhythm:** 6, 10, 16, 20, 24px steps. Cards pad 14px on phones and 16px from sm; panels 16px then 20px (the Printers panel tightens to 10px on phones so cards keep their width).
+- **Sheets:** a bottom sheet (max 88dvh) on phones, a 440px right-hand drawer from md.
 
 ## Elevation & Depth
 
-Depth is glass: every surface is a translucent pane with a 1px lit inner edge and a soft, long, low-opacity shadow. Because the aurora is fixed and very soft, resting panes don't need a live blur to look frosted; a real backdrop blur (22px, saturate 1.7) is used only where content moves behind the pane: the sticky filter bar, sheets, dialogs. With reduced transparency, panes go solid and the aurora is removed.
+Depth is frosted glass over a quiet field. Static panels and cards are translucent white with a 1px inset white edge and a soft, cool, two-layer slate shadow; they do not blur. A real backdrop blur (22px, saturate 1.7) is added only where content moves behind a surface: the top bar, the sticky filters, sheets and dialogs. Dark mode swaps the slate shadows for deep black ones and the white edges for faint 8% white ones.
 
 ### Shadow Vocabulary
-- **Pane** (inset 1px glass-edge plus the soft shadow): every resting pane and card.
-- **Pane hover** (a deeper version of the soft shadow): cards on hover, together with a 2px lift.
-- **Raised segment** (a tight 1px–3px shadow plus a hairline ring): the selected segment, Photos switch and active tab.
-- **Marker cut-out** (a 2px ring in panel-solid): timeline markers, so they sit cleanly on the track.
+- **Glass rest** (`inset 0 0 0 1px var(--glass-edge), var(--shadow)`): every panel, card and the top bar.
+- **Glass lift** (`inset 0 0 0 1px var(--glass-edge), var(--shadow-hover)`): printer cards on hover, with a 2px rise.
+- **Selected control** (`0 1px 3px rgb(15 23 42 / 0.12)`, 0.14 on filament rows): selected segment and selected filament row.
+- **Just changed** (`0 0 0 2px var(--busy)`, fading over 2.8s): a card whose state changed.
 
 ### Named Rules
-**The Blur-Only-Where-It-Moves Rule.** Backdrop blur is for panes with content scrolling or sliding behind them. Resting cards use fill, edge and shadow only.
+**The Float On Air Rule.** Panels float directly on the backdrop. There is no outer window or frame, so glass never sits on glass; only bars, sheets and dialogs layer over other glass.
+
+**The Blur Where It Moves Rule.** Backdrop blur is for surfaces with content moving behind them. Static panels rely on translucency and the edge, not blur.
+
+**The Reduced Transparency Rule.** Under prefers-reduced-transparency every glass surface becomes panel-solid, blur is removed, and the backdrop disappears.
 
 ## Shapes
 
-Soft and continuous. Panes are generously rounded and grow rounder with size: cards at the tile radius (20px), the filter bar (26px), the overview, sheets and staff top bar at the pane radius (28px), dialogs (24px). Inside a pane, photos and callouts use the inset radius (12px); tappable rows and inline notices use 14px; text fields use 10px. Every control (buttons, segments, chips, switches, progress lines, the fleet bar, dots) is fully round. Dividers are hairlines, never heavy rules.
+Soft rounding that tightens as surfaces nest: panels and dialogs 24px, summary cards 20px to 22px, printer cards 20px (the tile radius), sheets 28px on their open edge, callouts and schedule rows 16px, photos and insets 12px, form inputs 10px. The top bar is fully round from lg and 24px when it stacks on phones. Buttons, tabs, status pills, segmented controls, chips, the search field, bars and swatches are fully round. Edges are inset hairlines rather than borders.
 
 ## Components
 
-### Status (Lamp and StatusLine)
-Character: state you can read in greyscale.
-- **Lamp:** a solid dot for steady states (open, printing, starting, error); a hollow amber ring when paused; a hollow grey ring struck through at 45 degrees when offline or out of service. 8px on cards and in the switch, 9–10px elsewhere.
-- **StatusLine:** the lamp plus a semibold ink-2 word ("Open", "Printing", "Paused", "Needs attention", "Offline", "Out of service"). The same pair appears on board cards, in the printer sheet, and in the staff Printers table.
+### Top bar and navigation
+- **Bar:** strong frosted glass with blur, 6px padding, fully round from lg. Carries the staff tabs, the theme button and sign-out.
+- **Staff tabs:** five icon-and-label tabs (Board, Printers, Analytics, History, Poster) shown to signed-in staff on every page, the board included. From sm a row of 40px round tabs; on phones a five-column grid of 48px stacked icon-over-label tabs with 18px corners.
+- **States:** rest ink-2; hover tint-1 wash and ink; active is the select fill (near-black with white text, inverted in dark) with the Phosphor icon in its fill weight.
 
-### Printer Card
-Character: twenty identical faces, compared at a glance.
-- **Anatomy, top to bottom:** status line (with a camera glyph at the right when a fresh photo exists and Photos is off); the name, two lines reserved; the big time with a slim progress line, its percent, and "Done <time>" below, or a Card State headline with one detail line; optional camera photo (inset radius); the filament footer above a hairline (swatch plus "Sky Blue PLA").
-- **Spill:** the state colour washes in at about 11% from the top-right corner. Idle cards have none.
-- **States:** hover lifts 2px with the deeper shadow; press settles and scales to 0.985; an error card adds a 2px alert outline inside its edge; a card whose state just changed holds a busy-amber ring that fades over 2.8s. Paused times dim to 60%.
-- **Staff extras:** signed-in staff also see the print's file name (file glyph, ink-3) and any connection problem (warning glyph, alert-ink) in the footer and in the printer sheet. Demo mode hides both so the demo shows exactly what students see.
+### Printer card (signature)
+Frosted card, 20px corners, 14px to 16px padding, 10px between rows, with no colour wash: state colour lives only in the word and the bar. Four fixed rows in every state:
+1. **Name and filament:** printer name (title, truncates) on the left; a 12px colour dot and the filament type (body small, ink-2) on the right.
+2. **The one big thing:** a 32px-high row holding the time left with its percentage right-aligned, or the state word at 1.1875rem ("Open", "Offline", "Out of service"). The word is ink like the time (ink-3 when unavailable, alert-ink for "Needs attention") and the bar under it carries the colour. The percentage is 1rem. A paused time fades to 55%.
+3. **A bar:** 6px, fully round. Working: orange progress on a tint-2 track. Otherwise a full bar in the state colour (open green, alert red, idle at 60%).
+4. **One detail line:** body small, ink-3, a fixed 16px line ("Done 9:00 PM", "Heating up · Done 10:00 PM", "Paused at 66%", "Last seen 8:01 PM"), empty but reserved for open printers.
 
-### Overview Pane
-- The display count, the segmented fleet bar (10px tall, one rounded segment per state in board order, sized by count, 4px gaps) with a dot, a count and a word for each state below, and, from lg, "Open now".
-- A busy-tinted notice appears when the printers stop reporting.
+Staff add a hair-ruled fifth line (file name, or a connection problem in alert-ink). With the Photos switch on, a 16:9 photo slots in under the name row. Hover lifts 2px with the deeper shadow; press scales to 0.985. Errors add the 2px inset red outline.
 
-### Freeing-Up Timeline (signature)
-- **The line:** the next one to six hours as a thin rounded track. The first hour is shaded with a faint amber band; "Now" is an open-green dot with a soft halo at the left edge.
-- **Markers:** each printing printer is a small amber dot at its finish time. Markers that would touch merge into one larger dot showing the count in white. Finishes beyond the horizon are summarised as "+N later".
-- **Ticks:** clock labels every 30 minutes up to two hours, otherwise hourly, in ink-3.
-- **Header:** "Next to finish" (or "Next to free up" when none are open) with "N free up by <time>" on the right, or "first at <time>".
-- **Rows:** below the line, the soonest finishes as tappable rows: name, progress line, time left and finish clock. The line itself is a picture; the rows are the tap path and say the same thing in words.
+### Stat card
+Frosted, 20px to 22px corners: a small uppercase label, the stat figure (with "of 20 printers" or "free up" in ink-2), and a one-line foot. "Open now" carries a segmented availability bar (green, orange, idle at 60%).
 
-### Filter Bar
-- **Style:** a sticky strong-glass pane with blur.
-- **Segmented switch:** Open, Printing, All, each with its lamp and a tabular count, in a tinted well; the selected segment is raised.
-- **Colour chips:** round glass chips with a 22px filament swatch, name and count; selected chips go raise with an ink ring and a small clear button.
-- **Photos switch:** a round glass toggle; on, it is raised with an amber inner ring and a filled amber-ink camera.
+### Next to finish
+A panel set like a calendar day. A "Now 8:48 PM" line in ink-2 with a line-strong rule to the edge, then rows grouped under "Within the hour", "Later today", "Tomorrow". Each row is a four-column grid: clock time (4.5rem column, tabular, never wraps, ink-2), a 5px by 36px bar in the loaded filament's own colour with an inset ring, the printer name over a subline of filament type and "% done" (body small, ink-3), and the time left at 1.125rem. Rows are 16px-rounded buttons that wash with tint-1 on hover. A "See all N" link with an arrow sits in the panel header.
+
+### Filament loaded
+A list of 22px swatches with the colour name, the printer count, and the open count in open-ink. Rows toggle the colour filter: selected rows rise to raise with a hairline ring, a small shadow and a check.
+
+### Filters, segmented controls and colour chips
+- **Filter bar:** strong frosted glass with blur, 20px corners, sticky.
+- **Segmented control:** a tint-1 track with a hairline ring; the selected segment rises to raise with a hairline ring and a small shadow. The status filter's options wear a lamp and a count. The same pattern serves the Live/Demo data toggle and the analytics range.
+- **Colour chips (below lg):** a sideways-scrolling row fading at its right edge. Each chip is a round glass pill holding only a 22px swatch and a tabular count (the colour name is for screen readers and the tooltip). Selected chips rise to raise with a 2px ink ring at 60% and a small clear button.
+
+### Status pill
+Used in the printer sheet and the staff Printers page, not on board cards. An outlined pill: a 1px inset ring of the state colour at 55% (40% when paused, line-strong when unavailable), the -ink colour for the word, and a lamp. The lamp carries state by form as well as colour: solid for open, printing and error; a hollow ring for paused; a struck-through ring for unavailable. 24px high, 28px in the sheet.
+
+### Swatch
+A round filament chip with an inner bottom shade and a 1px inset ring (black at 15%, white at 20% in dark), so white filament still reads. Unknown colour shows a fine diagonal hatch.
 
 ### Buttons
-- **Shape:** fully round, 40px tall, 16px sides, medium 0.875rem.
-- **Primary:** solid selection ink with select-ink text; hover 90% opacity.
-- **Secondary:** glass with ink text; hover raises.
-- **Quiet:** ink-2 text, tinted on hover.
-- **Danger:** alert text and ring until hovered or focused, then filled.
-- **Press:** scales to 0.98. Focus: a 2px focus-amber outline, offset 2px.
+- **Shape:** fully round, 40px high (44px for primary actions on forms), 16px horizontal padding, 0.875rem medium.
+- **Primary:** select on select-ink; hover drops to 90% opacity.
+- **Secondary:** frosted glass, hover to raise.
+- **Quiet:** ink-2 text; tint wash and ink on hover.
+- **Danger:** alert-ink text with a 1px alert ring at 60%, filling red only on hover or focus.
+- **Press:** scale to 0.98; disabled at 50%.
+- **Icon buttons:** 24px to 36px circles on a tint-1, tint-2 or panel-2 well.
 
 ### Inputs / Fields
-- **Style:** 44px tall, recessed panel-2 fill, a line-strong ring, 10px corners.
-- **Focus:** a 2px focus ring. **Error:** a 2px alert ring plus a message with a filled warning glyph.
+- **Search:** a 40px round recessed well (tint-1, hairline ring) in the Printers panel header, magnifier icon, a small round clear button; a 2px focus ring on focus-within.
+- **Text input / select:** 44px, 10px corners, panel-2 recess with a 1px line-strong ring; focus swaps to a 2px focus ring; invalid shows a 2px alert ring and an error line with a filled warning icon in alert-ink.
 
-### Navigation (staff)
-- A glass top bar at the pane radius. The tabs (Board, Printers, Analytics, History, Poster) sit in a tinted well; the active tab is raised with ink text and a filled icon, the rest are ink-2 with regular icons. On phones they become stacked icon-over-label cells.
-
-### Sheet
-- A strong-glass native dialog with blur over a lightly blurred dark backdrop; it slides up 24px (phones) or in 28px from the right (md and up) over 280ms. It has a drag handle on phones, a round close button, the large time and finish clock, a camera photo, and a hairline-divided detail list.
+### Sheets and dialogs
+Native dialog elements over a cool 32% scrim with a 6px blur. Printer details open as a strong-glass sheet (bottom sheet with a grab handle on phones, right drawer from md) sliding in over 280ms on the expo-out curve, leading with the time left at 3rem beside the clock finish time, then a hair-ruled definition list and the live photo. Staff forms open as a centered 24px dialog, max 520px.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** build every surface as a glass pane: translucent fill, 1px lit inner edge, soft shadow, and a solid fallback for reduced transparency.
-- **Do** show state as a lamp plus a word, everywhere, with the word in ink-2 and the lamp carrying the colour.
-- **Do** set text in a state colour only with its "-ink" token.
-- **Do** keep one big tabular Geist number per printing card, with small grey units.
-- **Do** keep selection neutral: raise plus hairline ring, or solid ink.
-- **Do** design light and dark as opposites, each with its own state shades and aurora strength.
-- **Do** keep the timeline's rows as the accessible tap path; the line is aria-hidden.
+- **Do** float panels directly on the backdrop as frosted white glass with the inset edge and soft slate shadow.
+- **Do** put the shared glass top bar on every page, with the staff tabs inside it for signed-in staff.
+- **Do** keep every printer card on the same four rows (name and filament; time or state word; bar; one detail line) in every state.
+- **Do** use a state colour only to mean that state, with its -ink twin for any text.
+- **Do** pair every state colour with a word, so state never depends on colour alone.
+- **Do** set every changing number in tabular Geist, big figure and small ink-3 unit.
+- **Do** add backdrop blur only to surfaces with content moving behind them, and honor reduced transparency and reduced motion.
+- **Do** design dark mode as true neutral near-black, never tinted.
 
 ### Don't:
-- **Don't** reintroduce LED, seven-segment, dial or other instrument faces, or the laundry-room language.
-- **Don't** use status pills or coloured badges for state.
-- **Don't** colour anything that isn't state, filament or a chart.
-- **Don't** add a live backdrop blur to resting cards.
-- **Don't** split the validated outcome palette (finished blue, fail red, cancel violet) or use it for single-series charts.
-- **Don't** show staff-only file names or connection problems in demo mode or to students.
+- **Don't** wrap the page in an outer window or frame, or nest glass panels inside a glass pane.
+- **Don't** use ONU orange for anything but printing (focus ring and caret excepted).
+- **Don't** add decorative backdrop motifs (ribbons, imagery); the backdrop is a gradient, three faint cool glows and a fine grain.
+- **Don't** use LED or segment digits, console bands, or other instrument costume.
+- **Don't** fall back to a grey admin grid or a sidebar; the staff area uses the same top bar and panels.
+- **Don't** use warm brown shadows or scrims; shadows in this world are cool slate.
+- **Don't** give an unavailable printer a coloured wash.

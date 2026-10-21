@@ -1,21 +1,28 @@
-import { CameraIcon, FileIcon, WarningIcon } from '@phosphor-icons/react'
+import { FileIcon, WarningIcon } from '@phosphor-icons/react'
 import * as m from 'motion/react-m'
-import { memo, useState, type CSSProperties } from 'react'
+import { memo, useState } from 'react'
 import type { StaffExtra } from '../data/staffExtras'
-import { filamentText, isWorking, look, spoken, TONE_COLOR } from '../lib/phase'
+import { isWorking, look, spoken, type Tone } from '../lib/phase'
 import type { PrinterView } from '../lib/printers'
 import { freshSnapshot, snapshotUrl } from '../lib/snapshots'
-import { Progress, StatusLine, TimeLeft } from './Status'
+import { Progress, TimeLeft } from './Status'
 import { Swatch } from './Swatch'
 
+// The state word is ink, like the time; the bar under it carries the colour. Only a fault keeps
+// its colour in the word too, so it stands out.
+const WORD: Record<Tone, string> = { open: 'text-ink', busy: 'text-ink', alert: 'text-alert-ink', idle: 'text-ink-3' }
+const BAR: Record<Tone, string> = { open: 'bg-open', busy: 'bg-busy', alert: 'bg-alert', idle: 'bg-idle/60' }
+
 /**
- * One printer. Every card has the same anatomy so twenty of them compare at a glance:
- * status, name, the one number (time left) or a short headline, then the loaded filament.
+ * One printer. Every card has the same four rows in every state, so a row of mixed states stays
+ * level with no gaps: name and filament; the one big thing (time left, or the state in its
+ * colour); a bar (progress, or a full bar in the state's colour); one short line of detail.
  */
 export const PrinterTile = memo(function PrinterTile({
   view,
   now,
   showPhoto = false,
+  staffView = false,
   staff,
   onOpen,
 }: {
@@ -23,7 +30,8 @@ export const PrinterTile = memo(function PrinterTile({
   now: Date
   /** Show the latest camera photo (the board's Photos switch). */
   showPhoto?: boolean
-  /** Staff extras: the print's file name and any connection problem. */
+  /** Signed-in staff: every card gets a line for the print's file name or a connection problem. */
+  staffView?: boolean
   staff?: StaffExtra
   onOpen: (id: string) => void
 }) {
@@ -32,18 +40,19 @@ export const PrinterTile = memo(function PrinterTile({
   const l = look(view, now)
   const working = isWorking(view)
   const out = view.phase === 'offline' || view.phase === 'maintenance'
-  const filament = filamentText(view)
-  const photo = out ? null : freshSnapshot(view.printer.status?.snapshot_at, now)
+  const { filament_type: type, filament_color: hex } = view.printer
+  const photo = showPhoto && !out ? freshSnapshot(view.printer.status?.snapshot_at, now) : null
+  const pct = view.progress != null ? Math.round(view.progress) : null
+  const detail = working ? (view.phase === 'preparing' ? ['Heating up', l.detail].filter(Boolean).join(' · ') : (l.detail ?? l.headline)) : l.detail
 
   return (
-    <m.li layout="position" transition={{ type: 'spring', stiffness: 380, damping: 36 }} className="list-none">
+    <m.li layout="position" transition={{ type: 'spring', stiffness: 380, damping: 36 }} className="flex list-none">
       <button
         type="button"
         onClick={() => onOpen(view.printer.id)}
         aria-label={spoken(view, now)}
-        style={{ '--spill': TONE_COLOR[l.tone] } as CSSProperties}
         className={[
-          'glass glass-lift spill group relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-[var(--radius-tile)] p-3.5 text-left sm:p-4',
+          'glass glass-lift group relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[var(--radius-tile)] p-3.5 text-left sm:p-4',
           'transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
           view.phase === 'error' ? 'outline-2 -outline-offset-2 outline-solid outline-alert/70' : '',
         ].join(' ')}
@@ -52,72 +61,74 @@ export const PrinterTile = memo(function PrinterTile({
           <span key={view.phase} aria-hidden="true" className="just-changed pointer-events-none absolute inset-0 z-10 rounded-[inherit]" />
         )}
 
-        <span className="flex items-center justify-between gap-2">
-          <StatusLine phase={view.phase} label={l.label} />
-          {photo && !showPhoto && <CameraIcon size={15} className="shrink-0 text-ink-3" aria-hidden="true" />}
-        </span>
-
-        <span className="line-clamp-2 min-h-[2.5em] text-[0.9375rem] font-semibold leading-tight tracking-[-0.01em] text-ink [overflow-wrap:anywhere]">
-          {view.printer.label}
-        </span>
-
-        {/* The one number (with its progress), or a short headline. */}
-        <span className="flex flex-col gap-2">
-          {working && l.minutesLeft != null ? (
-            <>
-              <TimeLeft minutes={l.minutesLeft} className={`text-[2rem] sm:text-[2.25rem] ${view.phase === 'paused' ? 'opacity-60' : ''}`} />
-              <span className="flex items-center gap-2.5">
-                <Progress value={view.progress} tone="busy" className="flex-1" />
-                {view.progress != null && (
-                  <span className="tabular shrink-0 text-xs font-semibold text-ink-2" aria-hidden="true">
-                    {Math.round(view.progress)}%
-                  </span>
-                )}
-              </span>
-            </>
-          ) : (
-            <span
-              className={`text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em] ${
-                l.tone === 'open' ? 'text-open-ink' : l.tone === 'alert' ? 'text-alert-ink' : 'text-ink-2'
-              }`}
-            >
-              {l.headline}
+        <span className="flex min-w-0 items-center justify-between gap-2">
+          <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">{view.printer.label}</span>
+          {(hex || type) && (
+            <span className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink-2">
+              <Swatch hex={hex} size={12} />
+              {type}
             </span>
           )}
-          {l.detail && <span className="text-[0.8125rem] leading-snug text-ink-2">{l.detail}</span>}
         </span>
 
-        {photo && showPhoto && (
-          <img
-            src={snapshotUrl(view.printer.id, photo)}
-            alt=""
-            width={1280}
-            height={720}
-            loading="lazy"
-            decoding="async"
-            onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
-            className="aspect-video w-full rounded-[var(--radius-inset)] bg-tint-1 object-cover ring-1 ring-inset ring-hair"
-          />
+        {showPhoto &&
+          (photo ? (
+            <img
+              src={snapshotUrl(view.printer.id, photo)}
+              alt=""
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+              className="aspect-video w-full rounded-[var(--radius-inset)] bg-tint-1 object-cover ring-1 ring-inset ring-hair"
+            />
+          ) : (
+            <span aria-hidden="true" className="grid aspect-video w-full place-items-center rounded-[var(--radius-inset)] bg-tint-1 text-xs text-ink-3">
+              No recent photo
+            </span>
+          ))}
+
+        <span className="flex h-8 items-end justify-between gap-2">
+          {working && l.minutesLeft != null ? (
+            <TimeLeft minutes={l.minutesLeft} className={`text-[1.75rem] sm:text-[2rem] ${view.phase === 'paused' ? 'opacity-55' : ''}`} />
+          ) : (
+            <span className={`truncate text-[1.0625rem] font-semibold leading-tight tracking-[-0.015em] sm:text-[1.1875rem] ${WORD[l.tone]}`}>{l.label}</span>
+          )}
+          {working && pct != null && (
+            <span className="tabular shrink-0 text-base font-semibold leading-none text-ink-2" aria-hidden="true">
+              {pct}%
+            </span>
+          )}
+        </span>
+
+        {working ? (
+          <Progress value={view.progress} tone="busy" />
+        ) : (
+          <span aria-hidden="true" className={`block h-1.5 w-full rounded-full ${BAR[l.tone]}`} />
         )}
 
-        <span className="mt-auto flex flex-col gap-1.5 border-t border-hair pt-3">
-          <span className="flex min-w-0 items-center gap-2 text-[0.8125rem] font-medium text-ink">
-            <Swatch hex={view.printer.filament_color} size={14} />
-            <span className="truncate">{filament ?? 'Filament unknown'}</span>
+        <span className="block min-h-4 truncate text-xs leading-4 text-ink-3">{detail}</span>
+
+        {staffView && (
+          <span className="-mt-0.5 flex min-h-[1.0625rem] min-w-0 items-center gap-1.5 border-t border-hair pt-2 text-xs">
+            {staff?.problem ? (
+              <>
+                <WarningIcon size={13} weight="fill" className="shrink-0 text-alert-ink" aria-hidden="true" />
+                <span className="truncate font-medium text-alert-ink" title={staff.problem}>
+                  {staff.problem}
+                </span>
+              </>
+            ) : staff?.job && working ? (
+              <>
+                <FileIcon size={13} className="shrink-0 text-ink-3" aria-hidden="true" />
+                <span className="truncate text-ink-2" title={staff.job}>
+                  {staff.job}
+                </span>
+              </>
+            ) : null}
           </span>
-          {staff?.job && working && (
-            <span className="flex min-w-0 items-center gap-1.5 text-xs text-ink-3" title={staff.job}>
-              <FileIcon size={13} className="shrink-0" aria-hidden="true" />
-              <span className="truncate">{staff.job}</span>
-            </span>
-          )}
-          {staff?.problem && (
-            <span className="flex min-w-0 items-start gap-1.5 text-xs font-medium text-alert-ink">
-              <WarningIcon size={13} weight="fill" className="mt-px shrink-0" aria-hidden="true" />
-              <span className="line-clamp-2">{staff.problem}</span>
-            </span>
-          )}
-        </span>
+        )}
       </button>
     </m.li>
   )
@@ -126,16 +137,16 @@ export const PrinterTile = memo(function PrinterTile({
 export function TileSkeleton() {
   return (
     <li className="list-none">
-      <div className="glass flex h-full flex-col gap-3 rounded-[var(--radius-tile)] p-3.5 sm:p-4" aria-hidden="true">
-        <div className="h-4 w-16 animate-pulse rounded-full bg-tint-2" />
-        <div className="h-[2.5em] w-3/4 animate-pulse rounded-lg bg-tint-1" />
-        <div className="flex flex-col gap-2">
-          <div className="h-8 w-24 animate-pulse rounded-lg bg-tint-2" />
-          <div className="h-1.5 w-full rounded-full bg-tint-1" />
+      <div className="glass flex flex-col gap-2.5 rounded-[var(--radius-tile)] p-3.5 sm:p-4" aria-hidden="true">
+        <div className="flex justify-between gap-2">
+          <div className="h-4 w-1/2 animate-pulse rounded bg-tint-2" />
+          <div className="h-3 w-10 animate-pulse rounded bg-tint-1" />
         </div>
-        <div className="mt-auto border-t border-hair pt-3">
-          <div className="h-3.5 w-1/2 animate-pulse rounded bg-tint-1" />
+        <div className="flex h-8 items-end">
+          <div className="h-6 w-20 animate-pulse rounded-lg bg-tint-2" />
         </div>
+        <div className="h-1.5 w-full rounded-full bg-tint-1" />
+        <div className="h-4 w-2/3 animate-pulse rounded bg-tint-1" />
       </div>
     </li>
   )
