@@ -1,8 +1,7 @@
-/** "1:42" for the LED readout (hours:minutes), "0:07" under an hour. */
-export function readout(minutes: number): string {
-  const m = Math.max(0, Math.round(minutes))
-  const h = Math.floor(m / 60)
-  return `${h}:${String(m % 60).padStart(2, '0')}`
+/** Hours and minutes: 102 -> { h: 1, m: 42 }. */
+export function hoursMinutes(minutes: number): { h: number; m: number } {
+  const total = Math.max(0, Math.round(minutes))
+  return { h: Math.floor(total / 60), m: total % 60 }
 }
 
 /** "1 h 42 min", "7 min" for screen readers and plain text. */

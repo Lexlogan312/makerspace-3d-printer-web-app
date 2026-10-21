@@ -2,7 +2,7 @@ import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon, XIcon } 
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 /*
-  Staff-area controls. Corner rule: containers 22px, inner windows and inputs 10px,
+  Staff-area controls. Corner rule: cards 20px, dialogs 24px, insets 12px, inputs 10px,
   buttons and chips fully round. One vocabulary everywhere.
 */
 
@@ -15,7 +15,7 @@ const VARIANT: Record<Variant, string> = {
   // Quiet controls on the dark console band.
   glass: 'text-ink-2 hover:bg-tint-2 hover:text-ink',
   // Destructive actions stay outlined until someone means it.
-  danger: 'text-alert ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
+  danger: 'text-alert-ink ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
 }
 
 export function Button({
@@ -66,7 +66,7 @@ export function Field({
         </p>
       )}
       {error && (
-        <p id={errorId} className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert">
+        <p id={errorId} className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
           <WarningCircleIcon size={16} weight="fill" className="mt-px shrink-0" />
           {error}
         </p>
@@ -103,7 +103,7 @@ export function Banner({
   inset?: boolean
 }) {
   const Icon = tone === 'success' ? CheckCircleIcon : tone === 'info' ? InfoIcon : WarningCircleIcon
-  const color = tone === 'error' ? 'text-alert' : tone === 'warning' ? 'text-busy' : tone === 'success' ? 'text-open' : 'text-ink-3'
+  const color = tone === 'error' ? 'text-alert-ink' : tone === 'warning' ? 'text-busy' : tone === 'success' ? 'text-open' : 'text-ink-3'
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}

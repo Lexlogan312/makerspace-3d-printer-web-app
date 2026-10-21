@@ -100,7 +100,7 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
         <Field label="Access code" hint="On the printer: Settings > WLAN. Needed for the relay to connect." error={codeError}>
           {(p) => <TextInput {...p} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoComplete="off" className="font-mono" />}
         </Field>
-        {add.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(add.error)}</p>}
+        {add.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(add.error)}</p>}
         <p className="text-[0.8125rem] text-ink-3">The relay connects within about 30 seconds and fills in the model, firmware and IP.</p>
         <div className="mt-1 flex justify-end gap-2">
           <Button variant="quiet" onClick={onClose}>Cancel</Button>
@@ -191,7 +191,7 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
               </div>
             )}
           </Field>
-          {update.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(update.error)}</p>}
+          {update.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(update.error)}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="quiet" onClick={onClose}>Cancel</Button>
             <Button type="submit" variant="primary" loading={update.isPending}>Save changes</Button>
@@ -207,7 +207,7 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
             <Field label={`Type “${printer.label}” to confirm`}>
               {(p) => <TextInput {...p} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} autoComplete="off" />}
             </Field>
-            {del.isError && <p role="alert" className="text-sm font-medium text-alert">{errorText(del.error)}</p>}
+            {del.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(del.error)}</p>}
             <Button
               variant="danger"
               icon={<TrashIcon size={16} />}
@@ -247,7 +247,7 @@ function ConnectionCell({ p }: { p: StaffPrinter }) {
   return (
     <span className="min-w-0">
       {err ? (
-        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert">
+        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
           <WifiSlashIcon size={16} className="mt-px shrink-0" />
           {err}
         </span>
@@ -308,7 +308,7 @@ export default function FleetPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="fleet-heading" className="text-sm text-ink-2">
               {plural(printers.length - retiredCount, 'printer')} in use
-              {problems > 0 && <span className="font-medium text-alert">, {plural(problems, 'connection problem')}</span>}
+              {problems > 0 && <span className="font-medium text-alert-ink">, {plural(problems, 'connection problem')}</span>}
             </h2>
             {retiredCount > 0 && (
               <label className="flex items-center gap-2 text-sm text-ink-2">

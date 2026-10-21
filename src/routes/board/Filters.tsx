@@ -75,10 +75,10 @@ export function Filters({
           onClick={() => onPhotos(!photos)}
           title={photos ? 'Hide camera photos' : 'Show camera photos of printing printers'}
           className={`flex h-12 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors ${
-            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-2 ring-inset ring-led/70' : 'glass text-ink-2 hover:text-ink'
+            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-2 ring-inset ring-busy/70' : 'glass text-ink-2 hover:text-ink'
           }`}
         >
-          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-led' : ''} />
+          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-busy-ink' : ''} />
           <span className="sr-only sm:not-sr-only">Photos</span>
         </button>
 
@@ -112,13 +112,13 @@ export function Filters({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onColor(on ? null : c.name)}
-                className={`flex h-10 shrink-0 items-center gap-2 rounded-full pl-1.5 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-1 text-[0.8125rem] font-medium sm:h-10 sm:gap-2 sm:pl-1.5 sm:text-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                   on
-                    ? 'bg-raise pr-2 text-ink shadow-tile ring-2 ring-inset ring-ink/60'
-                    : 'glass pr-3.5 text-ink-2 hover:text-ink'
+                    ? 'bg-raise pr-1.5 text-ink shadow-tile ring-2 ring-inset ring-ink/60 sm:pr-2'
+                    : 'glass pr-3 text-ink-2 hover:text-ink sm:pr-3.5'
                 }`}
               >
-                <Swatch hex={c.hex} size={26} />
+                <Swatch hex={c.hex} size={22} />
                 <span className="whitespace-nowrap">{c.name}</span>
                 <span className={`tabular text-xs font-normal ${on ? 'text-ink-2' : 'text-ink-3'}`}>{c.count}</span>
                 {on && (

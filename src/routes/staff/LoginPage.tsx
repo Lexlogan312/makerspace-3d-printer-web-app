@@ -95,7 +95,7 @@ export default function LoginPage() {
             </Field>
           )}
           {error && (
-            <p role="alert" className="text-sm font-medium text-alert">
+            <p role="alert" className="text-sm font-medium text-alert-ink">
               {error}
             </p>
           )}

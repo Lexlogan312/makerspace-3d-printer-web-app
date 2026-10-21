@@ -1,4 +1,4 @@
-import { ChartBarIcon, CircleNotchIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
+import { ChartBarIcon, CircleNotchIcon, SquaresFourIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon } from '@phosphor-icons/react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { AuthShell } from '../../components/AuthShell'
 import { DataModeToggle } from '../../components/DataModeToggle'
@@ -8,6 +8,8 @@ import { signOut, useIsAdmin, useSession } from '../../data/auth'
 import { SHOW_DEMO_NOTICE } from '../../lib/env'
 
 const NAV = [
+  // The board students see, with staff extras (file names, connection problems) while signed in.
+  { to: '/', label: 'Board', icon: SquaresFourIcon, end: true },
   { to: '/staff', label: 'Printers', icon: PrinterIcon, end: true },
   { to: '/staff/analytics', label: 'Analytics', icon: ChartBarIcon, end: false },
   { to: '/staff/history', label: 'History', icon: ClockCounterClockwiseIcon, end: false },
@@ -69,7 +71,7 @@ export default function StaffLayout() {
     <div className="flex min-h-[100dvh] flex-col">
       <ConsoleTop>
         <nav aria-label="Staff" className="flex items-center gap-2 p-2 sm:gap-3 sm:p-2.5">
-          <ul className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-[18px] bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:inline-flex sm:flex-none sm:rounded-full">
+          <ul className="grid min-w-0 flex-1 grid-cols-5 gap-1 rounded-[18px] bg-tint-1 p-1 ring-1 ring-inset ring-hair sm:inline-flex sm:flex-none sm:rounded-full">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <li key={to} className="min-w-0">
                 <NavLink
@@ -85,7 +87,7 @@ export default function StaffLayout() {
                 >
                   {({ isActive }) => (
                     <>
-                      <Icon size={18} weight={isActive ? 'fill' : 'regular'} className={isActive ? 'text-led' : ''} />
+                      <Icon size={18} weight={isActive ? 'fill' : 'regular'} className={isActive ? 'text-ink' : ''} />
                       {label}
                     </>
                   )}
@@ -95,7 +97,9 @@ export default function StaffLayout() {
           </ul>
           <div className="flex shrink-0 items-center sm:ml-auto sm:gap-1">
             <span className="hidden max-w-[22ch] truncate px-2 text-sm text-ink-2 lg:inline">{staff.email}</span>
-            <ThemeButton />
+            <span className="hidden sm:inline-flex">
+              <ThemeButton />
+            </span>
             <Button variant="glass" onClick={() => void doSignOut()} icon={<SignOutIcon size={18} />} className="w-10 px-0! sm:w-auto sm:px-3!" aria-label="Sign out">
               <span className="hidden sm:inline">Sign out</span>
             </Button>
@@ -104,7 +108,7 @@ export default function StaffLayout() {
       </ConsoleTop>
       {staff.demo && SHOW_DEMO_NOTICE && (
         <p className="mx-auto mt-4 w-full max-w-[1400px] px-4 text-sm text-ink-2 sm:px-6 print:hidden">
-          <span className="block rounded-xl border border-dashed border-busy/60 px-4 py-2.5">
+          <span className="block rounded-xl border border-dashed border-line-strong px-4 py-2.5">
             <strong className="font-semibold text-ink">Demo data.</strong> Nothing here is real and changes aren't saved.
           </span>
         </p>
@@ -112,8 +116,11 @@ export default function StaffLayout() {
       <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-3 py-6 sm:px-6">
         <Outlet />
       </main>
-      <footer className="mx-auto flex w-full max-w-[1400px] justify-end px-3 pb-8 text-sm sm:px-6 print:hidden">
+      <footer className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-end gap-x-3 gap-y-2 px-3 pb-8 text-sm sm:px-6 print:hidden">
         <DataModeToggle />
+        <span className="sm:hidden">
+          <ThemeButton tone="ground" label />
+        </span>
       </footer>
     </div>
   )

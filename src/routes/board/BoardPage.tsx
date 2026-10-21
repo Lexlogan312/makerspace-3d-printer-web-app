@@ -1,10 +1,12 @@
-import { ArrowClockwiseIcon, LockSimpleIcon } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, ArrowRightIcon, LockSimpleIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import { LayoutGroup } from 'motion/react'
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
 import { DataModeToggle } from '../../components/DataModeToggle'
-import { ConsoleTop, ThemeButton } from '../../components/SiteHeader'
+import { ThemeButton } from '../../components/SiteHeader'
+import { useIsAdmin, useSession } from '../../data/auth'
+import { useStaffExtras } from '../../data/staffExtras'
 import { useFleet, useNow, type LiveState } from '../../data/fleet'
 import { env, SHOW_DEMO_NOTICE } from '../../lib/env'
 import { ago } from '../../lib/format'
@@ -19,7 +21,7 @@ import {
   type SortMode,
   type StatusFilter,
 } from '../../lib/printers'
-import { ConsoleBand } from './ConsoleBand'
+import { Overview } from './Overview'
 import { Filters } from './Filters'
 import { PrinterSheet } from './PrinterSheet'
 
@@ -31,7 +33,7 @@ const LIVE_TEXT: Record<LiveState, string> = {
 }
 
 function LiveBadge({ live, updated, now }: { live: LiveState; updated: Date | null; now: Date }) {
-  const dot = live === 'live' ? 'bg-open text-open lamp-glow live-pulse' : live === 'demo' ? 'bg-busy' : 'bg-idle'
+  const dot = live === 'live' ? 'bg-open live-pulse' : 'bg-idle'
   return (
     <span className="flex shrink-0 items-center gap-2 text-xs" role="status">
       <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
@@ -76,14 +78,10 @@ export default function BoardPage() {
     }
   }, [sort, photos])
 
-  // The displays power on once, when the first data arrives.
-  const hasData = Boolean(data)
-  const [booted, setBooted] = useState(false)
-  useEffect(() => {
-    if (!hasData) return
-    const t = setTimeout(() => setBooted(true), 2200)
-    return () => clearTimeout(t)
-  }, [hasData])
+  // Signed-in staff see the same board, plus file names and connection problems.
+  const { userId } = useSession()
+  const admin = useIsAdmin(userId).data === true && live !== 'demo'
+  const extras = useStaffExtras(admin).data
 
   const views = useMemo(() => (data ?? []).map((p) => describe(p, now)), [data, now])
   const summary = useMemo(() => summarize(views), [views])
@@ -121,35 +119,46 @@ export default function BoardPage() {
   const ready = !(error && !data) && !isPending && views.length > 0
 
   return (
-    <div className={`flex min-h-[100dvh] flex-col ${booted ? '' : 'boot'}`}>
-      <ConsoleTop>
-        <div className="spill flex flex-col gap-4 p-4 sm:p-7" style={{ '--spill': 'var(--led-green)' } as CSSProperties}>
-          {demo && SHOW_DEMO_NOTICE && (
-            <p className="rounded-[14px] border border-dashed border-led/50 px-3.5 py-2.5 text-sm text-ink-2">
-              <strong className="font-semibold text-ink">Demo data.</strong> These aren't the printers' real states.
-              {env.configured && (
-                <>
-                  {' '}
-                  <a href="/" className="font-medium text-ink underline">
-                    Show live printers
-                  </a>
-                </>
-              )}
-            </p>
-          )}
-          {ready ? (
-            <ConsoleBand summary={summary} views={fleetOrder} now={now} onOpen={openPrinter} status={<LiveBadge live={live} updated={summary.latestUpdate} now={now} />} />
-          ) : isPending ? (
-            <div className="flex items-center gap-5" aria-hidden="true">
-              <div className="window-lit h-[5.4rem] w-[6.5rem] rounded-[16px] sm:h-[7.4rem] sm:w-[9.5rem]" />
-              <div className="flex flex-1 flex-col gap-2.5">
-                <div className="h-7 w-1/2 animate-pulse rounded-lg bg-tint-2" />
-                <div className="h-4 w-2/3 animate-pulse rounded bg-tint-1" />
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </ConsoleTop>
+    <div className="flex min-h-[100dvh] flex-col">
+      <div className="mx-auto w-full max-w-[1400px] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] print:hidden sm:px-6 sm:pt-6">
+        {demo && SHOW_DEMO_NOTICE && (
+          <p className="mb-3 rounded-[14px] border border-dashed border-line-strong px-3.5 py-2.5 text-sm text-ink-2">
+            <strong className="font-semibold text-ink">Demo data.</strong> These aren't the printers' real states.
+            {env.configured && (
+              <>
+                {' '}
+                <a href="/" className="font-medium text-ink underline">
+                  Show live printers
+                </a>
+              </>
+            )}
+          </p>
+        )}
+        {ready ? (
+          <Overview
+            summary={summary}
+            views={fleetOrder}
+            now={now}
+            onOpen={openPrinter}
+            status={<LiveBadge live={live} updated={summary.latestUpdate} now={now} />}
+            staffLink={
+              admin ? (
+                <Link to="/staff" className="inline-flex h-8 items-center gap-1.5 rounded-full bg-tint-1 px-3 text-xs font-semibold text-ink ring-1 ring-inset ring-hair hover:bg-tint-2">
+                  <ShieldCheckIcon size={14} weight="fill" className="text-open-ink" />
+                  Staff view
+                  <ArrowRightIcon size={12} />
+                </Link>
+              ) : null
+            }
+          />
+        ) : isPending ? (
+          <div className="glass glass-strong flex flex-col gap-5 rounded-[28px] p-4 sm:p-7" aria-hidden="true">
+            <div className="h-14 w-2/3 animate-pulse rounded-2xl bg-tint-2 sm:h-16 sm:w-1/3" />
+            <div className="h-2.5 w-full rounded-full bg-tint-1" />
+            <div className="h-4 w-1/2 animate-pulse rounded bg-tint-1" />
+          </div>
+        ) : null}
+      </div>
 
       <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-3 px-3 pb-10 pt-3 sm:gap-5 sm:px-6 sm:pt-4">
         {error && !data ? (
@@ -221,8 +230,8 @@ export default function BoardPage() {
             ) : (
               <LayoutGroup>
                 <ul aria-label="Printers" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-                  {shown.map((v, i) => (
-                    <PrinterTile key={v.printer.id} view={v} now={now} index={i} showPhoto={photos} onOpen={openPrinter} />
+                  {shown.map((v) => (
+                    <PrinterTile key={v.printer.id} view={v} now={now} showPhoto={photos} staff={extras?.get(v.printer.id)} onOpen={openPrinter} />
                   ))}
                 </ul>
               </LayoutGroup>
@@ -237,13 +246,13 @@ export default function BoardPage() {
           <DataModeToggle />
           <ThemeButton tone="ground" label />
           <Link to="/staff" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-ink-2 hover:bg-tint-1 hover:text-ink">
-            <LockSimpleIcon size={14} />
-            Staff sign in
+            {admin ? <ShieldCheckIcon size={14} /> : <LockSimpleIcon size={14} />}
+            {admin ? 'Staff area' : 'Staff sign in'}
           </Link>
         </div>
       </footer>
 
-      <PrinterSheet view={selected} now={now} onClose={closePrinter} />
+      <PrinterSheet view={selected} now={now} staff={selected ? extras?.get(selected.printer.id) : undefined} onClose={closePrinter} />
     </div>
   )
 }

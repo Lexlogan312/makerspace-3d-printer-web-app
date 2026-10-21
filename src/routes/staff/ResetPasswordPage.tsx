@@ -50,7 +50,7 @@ export default function ResetPasswordPage() {
           <Field label="Type it again" error={mismatch ? "The two passwords don't match." : null}>
             {(p) => <TextInput {...p} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
           </Field>
-          {error && <p role="alert" className="text-sm font-medium text-alert">{error}</p>}
+          {error && <p role="alert" className="text-sm font-medium text-alert-ink">{error}</p>}
           <Button type="submit" variant="primary" loading={busy} disabled={!password || tooShort || mismatch || !confirm} className="h-11">
             Save password
           </Button>

@@ -3,21 +3,21 @@ import type { Phase } from '../lib/printers'
 /**
  * The machine's status lamp. State is carried by form as well as colour, so it still reads
  * in greyscale: solid = steady state, ring = paused,
- * struck = not available at all. Lit forms glow (.lamp-glow in index.css).
+ * struck = not available at all.
  */
 export function Lamp({ phase, size = 10 }: { phase: Phase; size?: number }) {
   const style = { width: size, height: size }
   const base = 'relative inline-block shrink-0 rounded-full'
   switch (phase) {
     case 'open':
-      return <span aria-hidden="true" style={style} className={`${base} lamp-glow bg-open text-open`} />
+      return <span aria-hidden="true" style={style} className={`${base} bg-open text-open`} />
     case 'preparing':
     case 'printing':
-      return <span aria-hidden="true" style={style} className={`${base} lamp-glow bg-busy text-busy`} />
+      return <span aria-hidden="true" style={style} className={`${base} bg-busy text-busy`} />
     case 'paused':
       return <span aria-hidden="true" style={style} className={`${base} border-2 border-busy`} />
     case 'error':
-      return <span aria-hidden="true" style={style} className={`${base} lamp-glow bg-alert text-alert`} />
+      return <span aria-hidden="true" style={style} className={`${base} bg-alert text-alert`} />
     case 'offline':
     case 'maintenance':
       return (

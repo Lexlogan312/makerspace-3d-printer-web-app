@@ -47,8 +47,8 @@ export function CameraSnapshot({ printerId, takenAt }: { printerId: string; take
           <div className="aspect-video w-full animate-pulse" aria-hidden="true" />
         )}
         {live && (
-          <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-white backdrop-blur">
-            <span className="live-pulse size-1.5 rounded-full bg-[#45e690]" aria-hidden="true" />
+          <span className="glass glass-strong glass-blur absolute left-2.5 top-2.5 flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold text-ink-2">
+            <span className="live-pulse size-2 rounded-full bg-open" aria-hidden="true" />
             Live
           </span>
         )}

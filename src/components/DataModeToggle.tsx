@@ -38,7 +38,7 @@ export function DataModeToggle() {
               on ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_25_35/0.16)] ring-1 ring-inset ring-hair' : 'text-ink-2 enabled:hover:text-ink'
             }`}
           >
-            <Icon size={14} weight={on ? 'fill' : 'regular'} className={on && id === 'demo' ? 'text-led' : on ? 'text-open' : ''} />
+            <Icon size={14} weight={on ? 'fill' : 'regular'} className={on && id === 'demo' ? 'text-busy-ink' : on ? 'text-open' : ''} />
             {label}
           </button>
         ))}

@@ -1,12 +1,12 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { Lamp } from '../../components/Lamp'
-import { NamePlate } from '../../components/NamePlate'
-import { Readout, SegmentBar } from '../../components/Readout'
+import { WarningIcon } from '@phosphor-icons/react'
+import type { ReactNode } from 'react'
 import { Sheet } from '../../components/Sheet'
-import { CameraSnapshot } from './CameraSnapshot'
+import { Progress, StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
-import { ago } from '../../lib/format'
-import { filamentText, look, SPILL } from '../../lib/phase'
+import type { StaffExtra } from '../../data/staffExtras'
+import { ago, clock, duration } from '../../lib/format'
+import { filamentText, isWorking, look } from '../../lib/phase'
+import { CameraSnapshot } from './CameraSnapshot'
 import { freshSnapshot, useWatchPrinter } from '../../lib/snapshots'
 import type { PrinterView } from '../../lib/printers'
 
@@ -20,10 +20,21 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /** Everything about one printer, without the clutter of the board. */
-export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null; now: Date; onClose: () => void }) {
+export function PrinterSheet({
+  view,
+  now,
+  staff,
+  onClose,
+}: {
+  view: PrinterView | null
+  now: Date
+  /** Staff extras (signed-in admins only): the print's file name and any connection problem. */
+  staff?: StaffExtra
+  onClose: () => void
+}) {
   const l = view ? look(view, now) : null
   const s = view?.printer.status
-  const busy = view && (view.phase === 'printing' || view.phase === 'preparing' || view.phase === 'paused')
+  const busy = view != null && isWorking(view)
   const temps = s && s.nozzle_temper != null && s.bed_temper != null
   const camera = view != null && view.phase !== 'offline' && view.phase !== 'maintenance'
   const photo = camera ? freshSnapshot(s?.snapshot_at, now) : null
@@ -35,9 +46,9 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
       onClose={onClose}
       title={
         view ? (
-          <span className="flex items-center gap-3">
-            <NamePlate className="px-2.5 py-1.5">{view.printer.label}</NamePlate>
-            <Lamp phase={view.phase} size={12} />
+          <span className="flex flex-col items-start gap-2">
+            <StatusLine phase={view.phase} label={look(view, now).label} size="md" />
+            {view.printer.label}
           </span>
         ) : (
           ''
@@ -46,17 +57,43 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
     >
       {view && l && (
         <div className="flex flex-col gap-5 pt-2">
-          <div className="spill rounded-[20px] p-2.5" style={{ '--spill': SPILL[l.tone] } as CSSProperties}>
-            <div className="window-lit flex flex-col gap-3.5 rounded-[13px] p-4">
-              <div className="flex items-end justify-end gap-3">
-                <span className="sr-only">{l.name}</span>
-                <Readout kind={l.window.kind} text={l.window.text} tone={l.tone} className="text-[3.5rem]" />
-              </div>
-              <SegmentBar value={busy ? view.progress : null} tone={l.tone} segments={28} running={view.phase === 'printing'} />
-            </div>
+          <div className="flex flex-col gap-3 border-b border-line pb-5">
+            {busy && l.minutesLeft != null ? (
+              <>
+                <div className="flex items-end justify-between gap-3">
+                  <TimeLeft minutes={l.minutesLeft} className="text-[3rem]" />
+                  <span className="sr-only">{duration(l.minutesLeft)} left</span>
+                  {view.finishAt && (
+                    <span className="pb-1 text-right text-sm leading-tight text-ink-2">
+                      Done
+                      <span className="tabular block text-base font-semibold text-ink">{clock(view.finishAt, now)}</span>
+                    </span>
+                  )}
+                </div>
+                <Progress value={view.progress} tone="busy" />
+                {view.phase === 'paused' && l.detail && <p className="text-sm text-ink-2">{l.detail}</p>}
+              </>
+            ) : (
+              <>
+                <p className={`text-[1.375rem] font-semibold leading-tight tracking-[-0.015em] ${
+                  l.tone === 'open' ? 'text-open-ink' : l.tone === 'alert' ? 'text-alert-ink' : 'text-ink'
+                }`}>
+                  {l.headline}
+                </p>
+                {l.detail && <p className="text-sm text-ink-2">{l.detail}</p>}
+              </>
+            )}
           </div>
 
-          <p className="text-[0.9375rem] leading-relaxed text-ink">{l.detail}.</p>
+          {staff?.problem && (
+            <p className="flex items-start gap-2 rounded-[14px] bg-[color-mix(in_oklab,var(--alert)_12%,transparent)] px-3.5 py-3 text-sm text-ink">
+              <WarningIcon size={18} weight="fill" className="mt-px shrink-0 text-alert-ink" />
+              <span>
+                <span className="font-semibold">Connection: </span>
+                {staff.problem}
+              </span>
+            </p>
+          )}
 
           {photo && <CameraSnapshot printerId={view.printer.id} takenAt={photo} />}
 
@@ -67,6 +104,11 @@ export function PrinterSheet({ view, now, onClose }: { view: PrinterView | null;
                   {Math.round(view.progress)}%
                   {s?.layer_num != null && s.total_layer_num ? `, layer ${s.layer_num} of ${s.total_layer_num}` : ''}
                 </span>
+              </Row>
+            )}
+            {staff?.job && busy && (
+              <Row label="File">
+                <span className="break-all">{staff.job}</span>
               </Row>
             )}
             <Row label="Filament">

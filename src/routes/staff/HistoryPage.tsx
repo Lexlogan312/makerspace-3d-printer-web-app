@@ -9,7 +9,7 @@ import type { PrintJob } from '../../lib/types'
 
 const OUTCOME: Record<string, { label: string; className: string }> = {
   finished: { label: 'Finished', className: 'text-ink' },
-  failed: { label: 'Failed', className: 'font-medium text-alert' },
+  failed: { label: 'Failed', className: 'font-medium text-alert-ink' },
   cancelled: { label: 'Cancelled', className: 'text-ink-2' },
   unknown: { label: 'Unknown', className: 'text-ink-3' },
 }

@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest'
-import { clock, duration, readout } from './format'
+import { clock, duration, hoursMinutes } from './format'
 import { look } from './phase'
 import { describe, filterViews, loadedColors, sortViews, summarize, STALE_AFTER_MS } from './printers'
 import type { PrinterStatusRow, PublicPrinter } from './types'
@@ -101,18 +101,19 @@ suite('board ordering and counts', () => {
     expect(loadedColors(views)[0]).toMatchObject({ name: 'White', count: 4 })
   })
 
-  it('never shows the same thing twice on a tile: the window and the detail line differ', () => {
+  it('never shows the same thing twice on a card: the label, headline and detail differ', () => {
     for (const v of views) {
       const l = look(v, NOW)
-      expect(l.detail.toUpperCase()).not.toBe(l.window.text)
+      expect(l.headline).not.toBe(l.label)
+      expect(l.detail).not.toBe(l.headline)
     }
   })
 })
 
 suite('format', () => {
-  it('formats readouts and durations', () => {
-    expect(readout(102)).toBe('1:42')
-    expect(readout(7)).toBe('0:07')
+  it('formats times and durations', () => {
+    expect(hoursMinutes(102)).toEqual({ h: 1, m: 42 })
+    expect(hoursMinutes(7)).toEqual({ h: 0, m: 7 })
     expect(duration(102)).toBe('1 h 42 min')
     expect(duration(60)).toBe('1 h')
     expect(duration(7)).toBe('7 min')
