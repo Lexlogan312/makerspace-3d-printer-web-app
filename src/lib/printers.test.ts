@@ -1,7 +1,7 @@
 import { describe as suite, expect, it } from 'vitest'
 import { clock, duration, hoursMinutes } from './format'
 import { look } from './phase'
-import { describe, filterViews, loadedColors, sortViews, summarize, STALE_AFTER_MS } from './printers'
+import { describe, filterViews, groupViews, loadedColors, sortViews, summarize, STALE_AFTER_MS } from './printers'
 import type { PrinterStatusRow, PublicPrinter } from './types'
 
 const NOW = new Date('2026-10-05T18:00:00Z')
@@ -87,6 +87,10 @@ suite('board ordering and counts', () => {
   it('puts open printers first, then whatever finishes soonest', () => {
     expect(sortViews(views, 'available').map((v) => v.printer.label)).toEqual(['Bob', 'Cal', 'Amy', 'Zed', 'Dee'])
     expect(sortViews(views, 'name').map((v) => v.printer.label)).toEqual(['Amy', 'Bob', 'Cal', 'Dee', 'Zed'])
+    // Sections: open first, then printing, then unavailable; the order inside follows the board sort.
+    const groups = groupViews(views)
+    expect(groups[0].id).toBe('open')
+    expect(groups.flatMap((g) => g.views.map((v) => v.printer.label))).toEqual(sortViews(views, 'available').map((v) => v.printer.label))
   })
 
   it('summarizes availability and the next print to finish', () => {

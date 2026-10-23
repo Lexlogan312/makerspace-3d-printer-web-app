@@ -4,6 +4,8 @@ import { AuthShell } from '../../components/AuthShell'
 import { DataModeToggle } from '../../components/DataModeToggle'
 import { AppWindow, TopBar } from '../../components/AppWindow'
 import { rememberDemoStaff, SignOutButton, StaffNav } from '../../components/StaffNav'
+import { PageControls } from '../../components/pageControls'
+import { useStaffLive } from '../../data/staffLive'
 import { ThemeButton } from '../../components/SiteHeader'
 import { Button } from '../../components/ui'
 import { signOut, useIsAdmin, useSession } from '../../data/auth'
@@ -12,6 +14,8 @@ import { SHOW_DEMO_NOTICE } from '../../lib/env'
 export default function StaffLayout() {
   const { staff, loading, userId } = useSession()
   const admin = useIsAdmin(userId)
+  // Live updates for every staff page (Realtime; staff only).
+  useStaffLive(admin.data === true)
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -66,7 +70,7 @@ export default function StaffLayout() {
       <AppWindow>
         <TopBar
           nav={<StaffNav />}
-          status={<span className="block max-w-[28ch] truncate text-sm text-ink-3">{staff.email}</span>}
+          rightOnPhones={false}
           right={
             <>
               <ThemeButton tone="ground" />
@@ -80,7 +84,16 @@ export default function StaffLayout() {
           </p>
         )}
         <main className="flex flex-col gap-5 sm:gap-6">
-          <Outlet />
+          <PageControls.Provider
+            value={
+              <>
+                <ThemeButton tone="ground" />
+                <SignOutButton />
+              </>
+            }
+          >
+            <Outlet />
+          </PageControls.Provider>
         </main>
         <footer className="flex justify-end px-2 pb-1 text-sm print:hidden">
           <DataModeToggle />

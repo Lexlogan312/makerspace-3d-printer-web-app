@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { isDemo } from '../lib/env'
 import { supabase } from '../lib/supabase'
+import { BACKUP_REFETCH_MS } from './fleet'
 
 /** What staff see on the board that students don't: the print's file name and connection problems. */
 export interface StaffExtra {
@@ -33,7 +34,7 @@ export function useStaffExtras(enabled: boolean) {
     queryKey: ['staff-extras'],
     queryFn: fetchExtras,
     enabled: enabled && !isDemo(),
-    refetchInterval: 30_000,
+    refetchInterval: BACKUP_REFETCH_MS, // changes arrive through useStaffLive
     staleTime: 15_000,
   })
 }

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isDemo } from '../lib/env'
 import { supabase } from '../lib/supabase'
 import type { DiscoveredPrinter, Heartbeat, MaintenanceStatus, PrintJob, PrinterStatusRow, StaffPrinter } from '../lib/types'
-import { FLEET_KEY } from './fleet'
+import { BACKUP_REFETCH_MS, FLEET_KEY } from './fleet'
 import * as demo from './demoStaff'
 
 /* ---------- Printers ---------- */
@@ -39,7 +39,7 @@ async function fetchStaffFleet(): Promise<StaffPrinter[]> {
 }
 
 export const useStaffFleet = () =>
-  useQuery({ queryKey: ['staff-fleet'], queryFn: fetchStaffFleet, refetchInterval: 20_000 })
+  useQuery({ queryKey: ['staff-fleet'], queryFn: fetchStaffFleet, refetchInterval: isDemo() ? 20_000 : BACKUP_REFETCH_MS })
 
 async function fetchDiscovered(): Promise<DiscoveredPrinter[]> {
   if (isDemo()) return demo.discovered()
@@ -48,7 +48,7 @@ async function fetchDiscovered(): Promise<DiscoveredPrinter[]> {
   return data ?? []
 }
 
-export const useDiscovered = () => useQuery({ queryKey: ['discovered'], queryFn: fetchDiscovered, refetchInterval: 20_000 })
+export const useDiscovered = () => useQuery({ queryKey: ['discovered'], queryFn: fetchDiscovered, refetchInterval: isDemo() ? 20_000 : BACKUP_REFETCH_MS })
 
 async function fetchLatestHeartbeat(): Promise<Heartbeat | null> {
   if (isDemo()) return demo.heartbeat()
@@ -61,7 +61,7 @@ async function fetchLatestHeartbeat(): Promise<Heartbeat | null> {
   return data?.[0] ?? null
 }
 
-export const useHeartbeat = () => useQuery({ queryKey: ['heartbeat'], queryFn: fetchLatestHeartbeat, refetchInterval: 30_000 })
+export const useHeartbeat = () => useQuery({ queryKey: ['heartbeat'], queryFn: fetchLatestHeartbeat, refetchInterval: isDemo() ? 30_000 : BACKUP_REFETCH_MS })
 
 /* ---------- Printer changes ---------- */
 
@@ -149,7 +149,7 @@ export const useJobs = (filters: JobFilters, limit: number) =>
     queryKey: ['jobs', filters, limit],
     queryFn: () => fetchJobs(filters, limit),
     placeholderData: (prev) => prev,
-    refetchInterval: 30_000,
+    refetchInterval: isDemo() ? 30_000 : BACKUP_REFETCH_MS,
   })
 
 /* ---------- Analytics (the admin-only views from migration 02) ---------- */

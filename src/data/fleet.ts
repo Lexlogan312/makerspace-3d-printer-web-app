@@ -7,6 +7,12 @@ import { demoFleet } from './demo'
 
 export const FLEET_KEY = ['fleet'] as const
 
+/**
+ * Realtime delivers every change as it happens; this timed re-download is only a safety net for
+ * anything it missed (a dropped connection, say). Pages also re-download when their tab regains focus.
+ */
+export const BACKUP_REFETCH_MS = 5 * 60_000
+
 // Explicit columns: the board only ever asks for what students are allowed to see.
 const PUBLIC_COLUMNS =
   'id,label,model,maintenance_status,filament_color,filament_color_name,filament_type,' +
@@ -33,7 +39,7 @@ export type LiveState = 'connecting' | 'live' | 'reconnecting' | 'demo'
 
 /**
  * The fleet, kept live: one fetch, then Supabase Realtime patches each printer as the relay
- * writes it. A slow background refetch covers anything Realtime missed.
+ * writes it. A slow background refetch (BACKUP_REFETCH_MS) covers anything Realtime missed.
  */
 export function useFleet() {
   const qc = useQueryClient()
@@ -43,7 +49,7 @@ export function useFleet() {
   const query = useQuery({
     queryKey: FLEET_KEY,
     queryFn: fetchFleet,
-    refetchInterval: demo ? 5000 : 60_000,
+    refetchInterval: demo ? 5000 : BACKUP_REFETCH_MS,
     refetchOnWindowFocus: true,
     retry: (count) => count < 6,
     retryDelay: (attempt) => Math.min(30_000, 1000 * 2 ** attempt),

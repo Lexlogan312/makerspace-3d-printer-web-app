@@ -26,12 +26,15 @@ export function Summary({
   now,
   onOpen,
   corner,
+  cornerWide = true,
 }: {
   summary: FleetSummary
   views: PrinterView[]
   now: Date
   onOpen: (id: string) => void
   corner?: ReactNode
+  /** Whether `corner` also goes in the wide layout's top-right card (not when a top bar holds it). */
+  cornerWide?: boolean
 }) {
   const { total, available, busy, out, latestUpdate } = summary
   const stale = latestUpdate != null && now.getTime() - latestUpdate.getTime() > STALE_AFTER_MS
@@ -43,20 +46,60 @@ export function Summary({
   const attention = views.filter((v) => v.phase === 'error').length
 
   const big = 'tabular text-[2.75rem] font-semibold leading-none tracking-[-0.045em] sm:text-[3.25rem]'
+  const bar = (
+    <span aria-hidden="true" className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+      {available > 0 && <span className="rounded-full bg-open" style={{ flexGrow: available }} />}
+      {busy > 0 && <span className="rounded-full bg-busy" style={{ flexGrow: busy }} />}
+      {out > 0 && <span className="rounded-full bg-idle/60" style={{ flexGrow: out }} />}
+    </span>
+  )
   return (
     <section aria-label="Printer availability" className="flex flex-col gap-3">
-      <div className="relative grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-        {corner && <div className="absolute right-1.5 top-1.5 z-10 flex items-center print:hidden sm:right-2.5 sm:top-2.5">{corner}</div>}
+      {/* Phones and tablets: one compact card. The printing section below is already ordered by
+          finish time, so the schedule isn't repeated here; only the next printer to free up is. */}
+      <div className="glass relative flex flex-col gap-2.5 rounded-[22px] p-4 lg:hidden">
+        {corner && <div className="absolute right-1.5 top-1.5 flex items-center print:hidden">{corner}</div>}
+        <h1 className="flex items-baseline gap-2 pr-24" aria-live="polite">
+          <span className={`tabular text-[2.25rem] font-semibold leading-none tracking-[-0.045em] ${available ? 'text-open-ink' : 'text-ink'}`}>{available}</span>
+          <span className="text-sm font-medium text-ink-2">open of {total}</span>
+        </h1>
+        {bar}
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-ink-2">
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-busy" aria-hidden="true" />
+            <span className="tabular font-semibold text-ink">{busy}</span> printing
+          </span>
+          {out > 0 && (
+            <span className="flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-idle" aria-hidden="true" />
+              <span className="tabular font-semibold text-ink">{out}</span> unavailable
+            </span>
+          )}
+        </p>
+        {upcoming[0] && (
+          <button
+            type="button"
+            onClick={() => onOpen(upcoming[0].printer.id)}
+            className="-mx-2 -mb-1.5 flex min-w-0 items-center justify-between gap-3 rounded-xl border-t border-hair px-2 pb-1.5 pt-2.5 text-left text-[0.8125rem] text-ink-2 hover:bg-tint-1"
+          >
+            <span className="min-w-0 truncate">
+              Next free: <span className="font-semibold text-ink">{upcoming[0].printer.label}</span>
+            </span>
+            <TimeLeft minutes={upcoming[0].minutesLeft ?? 0} className="shrink-0 text-base" />
+            <span className="sr-only">, in {duration(upcoming[0].minutesLeft ?? 0)}</span>
+          </button>
+        )}
+      </div>
+
+      <div className="relative hidden grid-cols-4 gap-4 lg:grid">
+        {corner && cornerWide && <div className="absolute right-1.5 top-1.5 z-10 flex items-center print:hidden sm:right-2.5 sm:top-2.5">{corner}</div>}
         <Stat label="Open now" foot={available ? 'Free to print right now' : 'None free right now'}>
+          {/* One h1 per layout; only one layout is ever displayed. */}
           <h1 className="flex items-baseline gap-2" aria-live="polite">
             <span className={`${big} ${available ? 'text-open-ink' : 'text-ink'}`}>{available}</span>
             <span className="text-sm font-medium text-ink-2">of {total} printers</span>
           </h1>
-          <span aria-hidden="true" className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-            {available > 0 && <span className="rounded-full bg-open" style={{ flexGrow: available }} />}
-            {busy > 0 && <span className="rounded-full bg-busy" style={{ flexGrow: busy }} />}
-            {out > 0 && <span className="rounded-full bg-idle/60" style={{ flexGrow: out }} />}
-          </span>
+          {bar}
         </Stat>
 
         <Stat label="Printing" foot={last?.finishAt ? <>Last one done around <span className="tabular whitespace-nowrap font-medium text-ink">{clock(last.finishAt, now)}</span></> : busy ? 'Finish times not known yet' : 'Nothing printing'}>

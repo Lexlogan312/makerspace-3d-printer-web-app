@@ -1,5 +1,6 @@
 import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon, XIcon } from '@phosphor-icons/react'
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+import { PageControls } from './pageControls'
+import { useContext, useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
 
 /*
   Staff-area controls. Corner rule: cards 20px, dialogs 24px, insets 12px, inputs 10px,
@@ -153,9 +154,14 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
 }
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
+  // On phones the theme and sign-out sit at the end of this row (the top bar holds them on wide screens).
+  const controls = useContext(PageControls)
   return (
     <div className="flex min-h-9 flex-col gap-3 px-1.5 sm:flex-row sm:items-center sm:justify-between">
-      <h1 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">{title}</h1>
+      <div className="flex min-w-0 items-center justify-between gap-2 sm:flex-1">
+        <h1 className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">{title}</h1>
+        {controls && <div className="-my-1 -mr-1.5 flex shrink-0 items-center lg:hidden">{controls}</div>}
+      </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>
   )

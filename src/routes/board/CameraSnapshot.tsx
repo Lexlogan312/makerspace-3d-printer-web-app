@@ -1,4 +1,4 @@
-import { CameraIcon } from '@phosphor-icons/react'
+import { CameraIcon, PlayIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { useNow } from '../../data/fleet'
 import { isDemo } from '../../lib/env'
@@ -11,8 +11,19 @@ const LIVE_WITHIN_MS = 20_000
 /**
  * The printer's latest camera photo. While the details are open the relay refreshes it every few
  * seconds; each new photo is loaded in the background and swapped in, so the view never flickers.
+ * After a few minutes the live refresh pauses (see useWatchPrinter) until the viewer resumes it.
  */
-export function CameraSnapshot({ printerId, takenAt }: { printerId: string; takenAt: string }) {
+export function CameraSnapshot({
+  printerId,
+  takenAt,
+  paused = false,
+  onResume,
+}: {
+  printerId: string
+  takenAt: string
+  paused?: boolean
+  onResume?: () => void
+}) {
   const now = useNow(1000)
   const url = snapshotUrl(printerId, takenAt)
   const [shown, setShown] = useState<string | null>(null)
@@ -36,7 +47,7 @@ export function CameraSnapshot({ printerId, takenAt }: { printerId: string; take
 
   if (failed && !shown) return null
   const age = now.getTime() - new Date(takenAt).getTime()
-  const live = !isDemo() && age < LIVE_WITHIN_MS // the demo photo is a still illustration
+  const live = !isDemo() && !paused && age < LIVE_WITHIN_MS // the demo photo is a still illustration
 
   return (
     <figure className="flex flex-col gap-2">
@@ -53,9 +64,27 @@ export function CameraSnapshot({ printerId, takenAt }: { printerId: string; take
           </span>
         )}
       </div>
-      <figcaption className="flex items-center gap-1.5 text-xs text-ink-3" aria-live="off">
-        <CameraIcon size={14} />
-        {isDemo() ? 'Demo picture, not a real camera photo' : live ? 'Updating every few seconds while you watch' : `Camera photo from ${ago(new Date(takenAt), now)}`}
+      <figcaption className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-ink-3" aria-live="off">
+        <span className="flex items-center gap-1.5">
+          <CameraIcon size={14} />
+          {isDemo()
+            ? 'Demo picture, not a real camera photo'
+            : paused
+              ? `Live view paused. Photo from ${ago(new Date(takenAt), now)}`
+              : live
+                ? 'Updating every few seconds while you watch'
+                : `Camera photo from ${ago(new Date(takenAt), now)}`}
+        </span>
+        {paused && onResume && (
+          <button
+            type="button"
+            onClick={onResume}
+            className="glass flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-ink hover:bg-raise"
+          >
+            <PlayIcon size={12} weight="fill" />
+            Resume live view
+          </button>
+        )}
       </figcaption>
     </figure>
   )

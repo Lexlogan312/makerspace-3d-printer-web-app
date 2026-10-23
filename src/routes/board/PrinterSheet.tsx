@@ -38,7 +38,7 @@ export function PrinterSheet({
   const temps = s && s.nozzle_temper != null && s.bed_temper != null
   const camera = view != null && view.phase !== 'offline' && view.phase !== 'maintenance'
   const photo = camera ? freshSnapshot(s?.snapshot_at, now) : null
-  useWatchPrinter(camera ? view.printer.id : null)
+  const watch = useWatchPrinter(camera ? view.printer.id : null)
 
   return (
     <Sheet
@@ -95,7 +95,7 @@ export function PrinterSheet({
             </p>
           )}
 
-          {photo && <CameraSnapshot printerId={view.printer.id} takenAt={photo} />}
+          {photo && <CameraSnapshot printerId={view.printer.id} takenAt={photo} paused={watch.paused} onResume={watch.resume} />}
 
           <dl className="divide-y divide-line border-y border-line">
             {busy && view.progress != null && (

@@ -18,13 +18,24 @@ export function AppWindow({ children }: { children: ReactNode }) {
  * optional status, and the controls on the right. On phones the tabs drop to their own row under
  * the status and controls. The public board gets only the controls, in the same corner.
  */
-export function TopBar({ nav, status, right }: { nav?: ReactNode; status?: ReactNode; right?: ReactNode }) {
+export function TopBar({
+  nav,
+  status,
+  right,
+  rightOnPhones = true,
+}: {
+  nav?: ReactNode
+  status?: ReactNode
+  right?: ReactNode
+  /** False when the page puts the controls somewhere else on phones (the board's summary card). */
+  rightOnPhones?: boolean
+}) {
   // Without tabs (the public board) there's nothing to frame: just the controls, top right, where
   // the staff bar keeps them too.
   if (!nav && !status) return <div className="-my-1 flex justify-end gap-0.5 print:hidden sm:-my-2">{right}</div>
   return (
     <header className="glass glass-strong glass-blur flex flex-col gap-1.5 rounded-[24px] p-1.5 print:hidden lg:flex-row lg:items-center lg:gap-3 lg:rounded-full">
-      <div className="flex min-w-0 items-center justify-between gap-2 lg:contents">
+      <div className={`min-w-0 items-center justify-between gap-2 lg:contents ${rightOnPhones || status ? 'flex' : 'hidden'}`}>
         <div className={`min-w-0 pl-3 lg:order-2 lg:flex-1 ${nav ? 'lg:flex lg:justify-end lg:pl-0' : ''}`}>{status}</div>
         <div className="flex shrink-0 items-center gap-0.5 lg:order-3">{right}</div>
       </div>

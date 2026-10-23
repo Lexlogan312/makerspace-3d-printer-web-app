@@ -100,6 +100,26 @@ export function sortViews(views: PrinterView[], mode: SortMode): PrinterView[] {
   })
 }
 
+export interface ViewGroup {
+  id: 'open' | 'busy' | 'out'
+  label: string
+  views: PrinterView[]
+}
+
+/**
+ * The board's three sections, always in this order: open (by name), printing (soonest finish
+ * first), unavailable (faults first).
+ */
+export function groupViews(views: PrinterView[]): ViewGroup[] {
+  const mode: SortMode = 'available'
+  const groups: ViewGroup[] = [
+    { id: 'open', label: 'Open', views: sortViews(views.filter(isAvailable), mode) },
+    { id: 'busy', label: 'Printing', views: sortViews(views.filter(isBusy), mode) },
+    { id: 'out', label: 'Unavailable', views: sortViews(views.filter((v) => !isAvailable(v) && !isBusy(v)), mode) },
+  ]
+  return groups.filter((g) => g.views.length > 0)
+}
+
 export interface FleetSummary {
   total: number
   available: number

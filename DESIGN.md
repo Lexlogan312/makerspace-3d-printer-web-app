@@ -263,7 +263,7 @@ Cool neutral glass and slate inks on a pale grey field, with four state colours 
 - **Focus** (focus): keyboard focus rings and the text caret share the orange value. This is the one sanctioned non-state use, because a focus ring must stand out against neutral glass.
 
 ### Secondary
-- **Open Green** (open) / **Deep Open Green** (open-ink): a free printer. The full bar and lamp use open; the open count and "1 open" counts use open-ink.
+- **Open Green** (open) / **Deep Open Green** (open-ink): a free printer. The open check and the lamp use open; the open count and "1 open" counts use open-ink.
 - **Signal Red** (alert) / **Deep Signal Red** (alert-ink): needs attention. The card gains a 2px inset red outline at 70%; text uses alert-ink.
 - **Cool Ash** (idle) / **Slate Ink** (idle-ink): offline or out of service. The bar is idle at 60%.
 
@@ -311,10 +311,10 @@ Cool neutral glass and slate inks on a pale grey field, with four state colours 
 
 The page is a centered column, max 1440px, inset 12px on phones, 24px from sm, 40px from lg, with 16px (20px from sm) gaps between bands. Panels sit on the backdrop directly.
 
-- **Top bar:** staff only. Tabs lead the bar from lg (on phones they drop to their own row); the theme button and sign-out sit on the right, with the signed-in email beside them on staff pages. The public board has no bar: the theme button and an icon-only staff sign-in (UserCircle, labelled "Staff sign in") sit in the top-right corner of the top-right summary card (Unavailable on desktop, Printing on phones). While the summary cards aren't shown (loading, error, no printers) they get a plain right-aligned row. There is no live badge; the stale-data warning under the summary cards covers a stalled feed, and the footer's Live/Demo switch names the data source.
+- **Top bar:** staff only. Tabs lead the bar from lg (on phones they drop to their own row); the theme button and sign-out sit on the right on every page (no email: the board has none, so nothing shifts). The public board has no bar: the theme button and an icon-only staff sign-in (UserCircle, labelled "Staff sign in") sit in the top-right corner of the top-right summary card (Unavailable on desktop, Printing on phones). While the summary cards aren't shown (loading, error, no printers) they get a plain right-aligned row. There is no live badge; the stale-data warning under the summary cards covers a stalled feed, and the footer's Live/Demo switch names the data source.
 - **Summary:** four stat cards, 2 by 2 on phones, 4 across from lg (10px gaps on phones, 16px from sm).
 - **Body:** from lg a two-column grid, the Printers panel (fluid) beside a 21rem sticky column holding "Next to finish" and "Filament loaded". Below lg the schedule (three rows) moves above the Printers panel and the filament list becomes the colour-chip row inside the filters.
-- **Printers panel:** no title row. The sticky filter bar holds the status switch, the search field (up to 20rem, from sm), Photos and Sort. On phones search sits behind a button and opens as its own row in the bar.
+- **Printers panel:** no title row. The sticky filter bar holds the status switch, the search field (filling the space between, from sm) and Photos. On phones search sits behind a button and opens as its own row in the bar.
 - **Printer grid:** 2 columns on phones, 3 from sm, 4 from xl; 10px to 14px gaps.
 - **Filters** stick to the top of the viewport while the board scrolls.
 - **Rhythm:** 6, 10, 16, 20, 24px steps. Cards pad 14px on phones and 16px from sm; panels 16px then 20px (the Printers panel tightens to 10px on phones so cards keep their width).
@@ -351,7 +351,7 @@ Soft rounding that tightens as surfaces nest: panels and dialogs 24px, summary c
 ### Printer card (signature)
 Frosted card, 20px corners, 14px to 16px padding, 10px between rows, with no colour wash: state colour lives only in the word and the bar. Four fixed rows in every state:
 1. **Name and filament:** printer name (title, truncates) on the left; a 12px colour dot and the filament type (body small, ink-2) on the right.
-2. **The one big thing:** a 32px-high row holding the time left with its percentage right-aligned, or the state word at 1.1875rem ("Open", "Offline", "Out of service"). The word is ink like the time (ink-3 when unavailable, alert-ink for "Needs attention") and the bar under it carries the colour. The percentage is 1rem. A paused time fades to 55%.
+2. **The one big thing:** a 32px-high row holding the time left with its percentage right-aligned, or the state word at 1.1875rem ("Open", "Offline", "Out of service"). This full card is for printing printers only. Every other state gets a short card: the same name-and-filament row, then a filled state icon and the state word (green check + "Open" in ink; red warning + "Needs attention" in alert-ink; grey wifi-slash "Offline" or wrench "Out of service" in ink-2), and a detail line only when there is one. No bar, no tint. The word is ink like the time (ink-3 when unavailable, alert-ink for "Needs attention") and the bar under it carries the colour. The percentage is 1rem. A paused time fades to 55%.
 3. **A bar:** 6px, fully round. Working: orange progress on a tint-2 track. Otherwise a full bar in the state colour (open green, alert red, idle at 60%).
 4. **One detail line:** body small, ink-3, a fixed 16px line ("Done 9:00 PM", "Heating up · Done 10:00 PM", "Paused at 66%", "Last seen 8:01 PM"), empty but reserved for open printers.
 
@@ -398,7 +398,7 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 ### Do:
 - **Do** float panels directly on the backdrop as frosted white glass with the inset edge and soft slate shadow.
 - **Do** put the shared glass top bar on every page, with the staff tabs inside it for signed-in staff.
-- **Do** keep every printer card on the same four rows (name and filament; time or state word; bar; one detail line) in every state.
+- **Do** show printers in three sections, always in this order: Open, Printing, Unavailable (each headed with an uppercase label and count; the heading is hidden when only one section shows). There is no sort control: open printers go by name, printing ones by soonest finish, unavailable ones faults first. Cards within a section always share one anatomy, so rows stay level.
 - **Do** use a state colour only to mean that state, with its -ink twin for any text.
 - **Do** pair every state colour with a word, so state never depends on colour alone.
 - **Do** set every changing number in tabular Geist, big figure and small ink-3 unit.
@@ -413,3 +413,10 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 - **Don't** fall back to a grey admin grid or a sidebar; the staff area uses the same top bar and panels.
 - **Don't** use warm brown shadows or scrims; shadows in this world are cool slate.
 - **Don't** give an unavailable printer a coloured wash.
+
+## Phones and tablets (below lg)
+
+- **Summary:** one compact card replaces the four summary cards: the open count (2.25rem, open-ink) "open of 20", the fleet bar, a line of "● 11 printing  ● 2 unavailable", and a tappable "Next free: <printer>" row with its time left. The theme and sign-in (sign-out for staff) sit in its top-right corner.
+- **No "Next to finish" panel:** the Printing section is already ordered by soonest finish, so the schedule would repeat it. The panel, and the filament list, are lg and up only.
+- **Staff bar:** on phones it holds only the tabs. The theme and sign-out sit just below it on the right on every page: in the summary card's corner on the board, at the end of the page-title row on staff pages (passed through the `PageControls` context).
+

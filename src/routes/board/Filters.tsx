@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { SearchField } from '../../components/AppWindow'
 import { Lamp } from '../../components/Lamp'
 import { Swatch } from '../../components/Swatch'
-import type { ColorOption, Phase, SortMode, StatusFilter } from '../../lib/printers'
+import type { ColorOption, Phase, StatusFilter } from '../../lib/printers'
 
 const STATUS: { id: StatusFilter; label: string; lamp?: Phase }[] = [
   { id: 'available', label: 'Open', lamp: 'open' },
@@ -13,7 +13,7 @@ const STATUS: { id: StatusFilter; label: string; lamp?: Phase }[] = [
 
 /**
  * The board's controls: which machines (a frosted segmented switch, each option wearing
- * its lamp), which filament colour, and on wider screens the sort. Sticks to the top while the
+ * its lamp), the search, and which filament colour. Sticks to the top while the
  * board scrolls, so a phone never has to scroll back up to change it.
  */
 export function Filters({
@@ -23,8 +23,6 @@ export function Filters({
   colors,
   color,
   onColor,
-  sort,
-  onSort,
   photos,
   onPhotos,
   query,
@@ -36,8 +34,6 @@ export function Filters({
   colors: ColorOption[]
   color: string | null
   onColor: (c: string | null) => void
-  sort: SortMode
-  onSort: (s: SortMode) => void
   /** Camera thumbnails on printing tiles (off by default: each photo is ~100 KB). */
   photos: boolean
   onPhotos: (on: boolean) => void
@@ -81,7 +77,7 @@ export function Filters({
           })}
         </div>
 
-        <div className="hidden min-w-0 max-w-80 flex-1 sm:block">
+        <div className="hidden min-w-0 flex-1 sm:block">
           <SearchField value={query} onChange={onQuery} placeholder="Search printers" />
         </div>
 
@@ -111,18 +107,6 @@ export function Filters({
           <span className="sr-only sm:not-sr-only">Photos</span>
         </button>
 
-        {/* Phones always sort open-first; the choice only appears where there's room. */}
-        <label className="hidden shrink-0 items-center gap-2 text-sm text-ink-2 md:flex">
-          Sort
-          <select
-            value={sort}
-            onChange={(e) => onSort(e.target.value as SortMode)}
-            className="glass h-10 rounded-full px-3.5 text-sm font-medium text-ink"
-          >
-            <option value="available">Open first</option>
-            <option value="name">Name</option>
-          </select>
-        </label>
         </div>
       </div>
 
