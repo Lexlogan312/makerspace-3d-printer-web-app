@@ -1,6 +1,6 @@
 /**
  * SYNTHETIC staff-area data for demo mode. Made-up but plausible, so the staff screens can be
- * shown and practised on without touching the real database. Never used outside demo mode.
+ * shown and practiced on without touching the real database. Never used outside demo mode.
  */
 import type { DiscoveredPrinter, Heartbeat, JobOutcome, PrintJob, StaffPrinter } from '../lib/types'
 import { FILAMENT_COLORS } from '../lib/filament'
@@ -56,7 +56,7 @@ export function jobs(filters: JobFilters, limit: number): PrintJob[] {
     const p = fleet[Math.floor(r() * fleet.length)]
     const len = 20 + Math.floor(r() * 240)
     const roll = r()
-    const outcome: JobOutcome | null = i < 6 ? null : roll < 0.8 ? 'finished' : roll < 0.9 ? 'cancelled' : roll < 0.97 ? 'failed' : 'unknown'
+    const outcome: JobOutcome | null = i < 6 ? null : roll < 0.8 ? 'finished' : roll < 0.9 ? 'canceled' : roll < 0.97 ? 'failed' : 'unknown'
     const [cname, chex] = colors[Math.floor(r() * colors.length)]
     out.push({
       id: `demo-job-${i}`,
@@ -69,7 +69,7 @@ export function jobs(filters: JobFilters, limit: number): PrintJob[] {
       filament_type: 'PLA',
       filament_color: chex,
       filament_color_name: cname,
-      print_error: outcome === 'failed' ? 0x0500c010 : outcome === 'cancelled' ? 0x0300400c : 0,
+      print_error: outcome === 'failed' ? 0x0500c010 : outcome === 'canceled' ? 0x0300400c : 0,
     })
     t -= (15 + r() * 70) * 60000
   }
@@ -82,7 +82,7 @@ export function jobs(filters: JobFilters, limit: number): PrintJob[] {
 export function analytics(days: string[]): AnalyticsData {
   const r = rng(days.length * 31)
   const labels = demoFleet().map((p) => p.label)
-  const colorNames = ['Black', 'White', 'Grey', 'Sky Blue', 'Orange', 'Sea Green', 'Red', 'Purple']
+  const colorNames = ['Black', 'White', 'Gray', 'Sky Blue', 'Orange', 'Sea Green', 'Red', 'Purple']
   const out: AnalyticsData = { days, uptime: [], fleet: [], perPrinter: [], busy: [], jobs: [], filament: [], reliability: [] }
 
   days.forEach((day, di) => {
@@ -109,8 +109,8 @@ export function analytics(days: string[]): AnalyticsData {
       out.perPrinter.push({ day, printer_id: `demo-${li}`, printer_label: label, printing_hours: Math.round(share * (0.7 + r() * 0.6) * 100) / 100 })
       const started = Math.floor(r() * (weekend ? 2 : 4))
       const failed = r() < 0.08 ? 1 : 0
-      const cancelled = r() < 0.12 ? 1 : 0
-      out.jobs.push({ day, printer_label: label, jobs_started: started + failed + cancelled, finished: started, failed, cancelled, unknown: 0, in_progress: 0, avg_finished_minutes: started ? Math.round(45 + r() * 120) : null })
+      const canceled = r() < 0.12 ? 1 : 0
+      out.jobs.push({ day, printer_label: label, jobs_started: started + failed + canceled, finished: started, failed, canceled, unknown: 0, in_progress: 0, avg_finished_minutes: started ? Math.round(45 + r() * 120) : null })
       const offline = li === 10 ? 3 + r() * 6 : r() < 0.05 ? r() * 2 : 0
       if (offline || failed) out.reliability.push({ day, printer_label: label, offline_hours: Math.round(offline * 100) / 100, errors: failed })
     })

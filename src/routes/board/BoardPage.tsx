@@ -70,7 +70,7 @@ export default function BoardPage() {
   const views = useMemo(() => (data ?? []).map((p) => describe(p, now)), [data, now])
   const summary = useMemo(() => summarize(views), [views])
   const colors = useMemo(() => loadedColors(views), [views])
-  // A filament colour that's no longer loaded anywhere drops out of the filter.
+  // A filament color that's no longer loaded anywhere drops out of the filter.
   const color = chosenColor && colors.some((c) => c.name === chosenColor) ? chosenColor : null
   const shown = useMemo(() => searchViews(filterViews(views, status, color), query), [views, status, color, query])
   const groups = useMemo(() => groupViews(shown), [shown])
@@ -263,8 +263,7 @@ export default function BoardPage() {
           </>
         )}
 
-        <footer className="flex flex-col gap-2 px-2 pb-1 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>Status comes straight from the printers and updates within a few seconds.</p>
+        <footer className="flex justify-end px-2 pb-1 text-sm">
           <DataModeToggle />
         </footer>
       </AppWindow>

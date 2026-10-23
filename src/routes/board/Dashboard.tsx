@@ -6,12 +6,11 @@ import { Swatch } from '../../components/Swatch'
 import { clock, duration } from '../../lib/format'
 import { freeingUp, STALE_AFTER_MS, type ColorOption, type FleetSummary, type PrinterView } from '../../lib/printers'
 
-function Stat({ label, children, foot }: { label: string; children: ReactNode; foot?: ReactNode }) {
+function Stat({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="glass flex min-w-0 flex-col justify-between gap-3 rounded-[20px] p-3.5 sm:rounded-[22px] sm:p-4">
       <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-3">{label}</p>
       <div className="flex min-w-0 flex-col gap-1.5">{children}</div>
-      {foot && <div className="min-w-0 text-[0.8125rem] leading-snug text-ink-2">{foot}</div>}
     </div>
   )
 }
@@ -40,10 +39,6 @@ export function Summary({
   const stale = latestUpdate != null && now.getTime() - latestUpdate.getTime() > STALE_AFTER_MS
   const upcoming = freeingUp(views)
   const soon = upcoming.filter((v) => (v.minutesLeft ?? 0) <= 60)
-  const last = upcoming[upcoming.length - 1]
-  const offline = views.filter((v) => v.phase === 'offline').length
-  const serviced = views.filter((v) => v.phase === 'maintenance').length
-  const attention = views.filter((v) => v.phase === 'error').length
 
   const big = 'tabular text-[2.75rem] font-semibold leading-none tracking-[-0.045em] sm:text-[3.25rem]'
   const bar = (
@@ -93,7 +88,7 @@ export function Summary({
 
       <div className="relative hidden grid-cols-4 gap-4 lg:grid">
         {corner && cornerWide && <div className="absolute right-1.5 top-1.5 z-10 flex items-center print:hidden sm:right-2.5 sm:top-2.5">{corner}</div>}
-        <Stat label="Open now" foot={available ? 'Free to print right now' : 'None free right now'}>
+        <Stat label="Open now">
           {/* One h1 per layout; only one layout is ever displayed. */}
           <h1 className="flex items-baseline gap-2" aria-live="polite">
             <span className={`${big} ${available ? 'text-open-ink' : 'text-ink'}`}>{available}</span>
@@ -102,36 +97,18 @@ export function Summary({
           {bar}
         </Stat>
 
-        <Stat label="Printing" foot={last?.finishAt ? <>Last one done around <span className="tabular whitespace-nowrap font-medium text-ink">{clock(last.finishAt, now)}</span></> : busy ? 'Finish times not known yet' : 'Nothing printing'}>
+        <Stat label="Printing">
           <span className={`${big} text-ink`}>{busy}</span>
         </Stat>
 
-        <Stat
-          label="Within the hour"
-          foot={
-            upcoming[0] ? (
-              <button type="button" onClick={() => onOpen(upcoming[0].printer.id)} className="rounded text-left hover:underline">
-                Next: <span className="font-medium text-ink">{upcoming[0].printer.label}</span>, {duration(upcoming[0].minutesLeft ?? 0)}
-              </button>
-            ) : (
-              'Nothing printing right now'
-            )
-          }
-        >
+        <Stat label="Within the hour">
           <span className="flex items-baseline gap-2">
             <span className={`${big} text-ink`}>{soon.length}</span>
             <span className="text-sm font-medium text-ink-2">{soon.length === 1 ? 'frees up' : 'free up'}</span>
           </span>
         </Stat>
 
-        <Stat
-          label="Unavailable"
-          foot={
-            out
-              ? [offline && `${offline} offline`, serviced && `${serviced} being serviced`, attention && `${attention} need${attention === 1 ? 's' : ''} attention`].filter(Boolean).join(', ')
-              : 'Every printer is working'
-          }
-        >
+        <Stat label="Unavailable">
           <span className={`${big} ${out ? 'text-ink' : 'text-ink-3'}`}>{out}</span>
         </Stat>
       </div>
@@ -148,7 +125,7 @@ export function Summary({
 
 /**
  * The signature: what finishes next, set like a calendar day. A "now" line, then the prints
- * grouped by when they finish; each row is the clock time, a bar in the loaded filament's colour,
+ * grouped by when they finish; each row is the clock time, a bar in the loaded filament's color,
  * the printer and its time left. Tap a row to open the printer.
  */
 export function Schedule({
@@ -192,10 +169,6 @@ export function Schedule({
         <p className="text-sm text-ink-2">Nothing is printing right now.</p>
       ) : (
         <div className="flex flex-col gap-3">
-          <p className="flex items-center gap-2 text-xs font-semibold text-ink-2">
-            <span className="tabular">Now {clock(now, now)}</span>
-            <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
-          </p>
           {groups.map((g) => (
             <div key={g.name} className="flex flex-col gap-0.5">
               <h3 className="px-2 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-3">{g.name}</h3>
@@ -233,7 +206,7 @@ export function Schedule({
   )
 }
 
-/** Filament loaded across the fleet: tap a colour to show the printers that have it. */
+/** Filament loaded across the fleet: tap a color to show the printers that have it. */
 export function FilamentPanel({
   colors,
   views,

@@ -80,10 +80,10 @@ Staff accounts: create the user under Supabase **Authentication > Users**, then 
 Design notes:
 - **The look:** a laundry room. Each printer is a machine with an LED readout of the minutes
   left, and a green lamp means open.
-- **Never colour alone:** state is shown by lamp shape, text and border style too.
+- **Never color alone:** state is shown by lamp shape, text and border style too.
 - **Themes:** light and dark modes follow the device by default and can be switched from the footer.
 - **Motion:** respects the reduce-motion setting.
-- **Finished means open:** a printer that finished, failed or was cancelled shows as open.
+- **Finished means open:** a printer that finished, failed or was canceled shows as open.
 
 ## Fonts
 

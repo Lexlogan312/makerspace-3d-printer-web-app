@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 /*
   Small chart kit for the staff analytics. Follows the dataviz method: thin marks (bars at most
   24px, 4px rounded data end, square at the baseline), 2px surface gaps between stacked
-  segments, hairline solid grid, text in text tokens (never the series colour), a tooltip on
+  segments, hairline solid grid, text in text tokens (never the series color), a tooltip on
   hover AND keyboard focus, and a table view for every chart.
 */
 

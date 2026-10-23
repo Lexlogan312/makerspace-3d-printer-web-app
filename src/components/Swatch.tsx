@@ -1,4 +1,4 @@
-/** A filament colour chip. Light colours get a ring so white still reads on enamel and glass. */
+/** A filament color chip. Light colors get a ring so white still reads on enamel and glass. */
 export function Swatch({ hex, size = 12 }: { hex: string | null; size?: number }) {
   return (
     <span

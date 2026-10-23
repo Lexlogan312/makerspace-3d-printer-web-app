@@ -30,18 +30,18 @@ export function CameraSnapshot({
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    let cancelled = false
+    let canceled = false
     const img = new Image()
     img.onload = () => {
-      if (!cancelled) {
+      if (!canceled) {
         setShown(url)
         setFailed(false)
       }
     }
-    img.onerror = () => !cancelled && setFailed(true)
+    img.onerror = () => !canceled && setFailed(true)
     img.src = url
     return () => {
-      cancelled = true
+      canceled = true
     }
   }, [url])
 

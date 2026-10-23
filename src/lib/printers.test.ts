@@ -51,7 +51,7 @@ suite('describe', () => {
     expect(v.progress).toBe(60)
   })
 
-  it('treats finished, failed and cancelled printers as open', () => {
+  it('treats finished, failed and canceled printers as open', () => {
     expect(describe(printer('A', { gcode_state: 'FINISH' }), NOW).phase).toBe('open')
     expect(describe(printer('A', { gcode_state: 'FAILED', print_error: 0x0300400c }), NOW).phase).toBe('open')
     expect(describe(printer('A', { gcode_state: 'FAILED' }), NOW).phase).toBe('open')
@@ -99,7 +99,7 @@ suite('board ordering and counts', () => {
     expect(s.nextFree?.printer.label).toBe('Amy')
   })
 
-  it('filters by status and colour', () => {
+  it('filters by status and color', () => {
     expect(filterViews(views, 'available', null).map((v) => v.printer.label).sort()).toEqual(['Bob', 'Cal'])
     expect(filterViews(views, 'all', 'Red').map((v) => v.printer.label)).toEqual(['Cal'])
     expect(loadedColors(views)[0]).toMatchObject({ name: 'White', count: 4 })

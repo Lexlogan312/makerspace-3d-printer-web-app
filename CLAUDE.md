@@ -27,5 +27,5 @@ URL for synthetic data (`?live` to leave it).
 ## Rules
 
 - **Public queries list their columns explicitly.** Job names are staff-only.
-- **States are never colour alone.** They also show as lamp shape, text and border style.
+- **States are never color alone.** They also show as lamp shape, text and border style.
 - **No em dashes** in visible copy.

@@ -54,7 +54,7 @@ own names, matching the labels on the machines.
 - **Filament:** almost all Elegoo PLA. Colors are reported as hex and grouped under Elegoo's
   color names (Black, Sky Blue, Sea Green…); other types (PETG, TPU) are possible.
 - **Statuses:** a printer reports idle, preparing, printing, paused, finished, failed or
-  cancelled, or it is offline.
+  canceled, or it is offline.
 - **"Finished" doesn't mean free.** The A1 can't tell whether the print has been taken off the
   plate, so a finished printer may still be occupied.
 - **Maintenance:** staff set each printer to operational, maintenance, or permanently retired.
@@ -90,7 +90,7 @@ own names, matching the labels on the machines.
     job name is removed from the public `printer_status` table, not just hidden.
   - Staff on-duty hours are not part of this version.
 - **Decided (2026-10-06):**
-  - Finished, failed and cancelled printers show as plain open. No "check the plate" state.
+  - Finished, failed and canceled printers show as plain open. No "check the plate" state.
   - No title bar; the live status sits in the console band and the theme switch in the footer.
 - **Open decisions:**
   - Whether to include the H2C.

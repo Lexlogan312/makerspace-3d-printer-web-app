@@ -1,8 +1,8 @@
 import type { Phase } from '../lib/printers'
 
 /**
- * The machine's status lamp. State is carried by form as well as colour, so it still reads
- * in greyscale: solid = steady state, ring = paused,
+ * The machine's status lamp. State is carried by form as well as color, so it still reads
+ * in grayscale: solid = steady state, ring = paused,
  * struck = not available at all.
  */
 export function Lamp({ phase, size = 10 }: { phase: Phase; size?: number }) {

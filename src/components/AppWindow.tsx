@@ -2,7 +2,7 @@ import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 
 /**
- * The page frame: a centred column over the backdrop. Panels float straight on the backdrop; there
+ * The page frame: a centered column over the backdrop. Panels float straight on the backdrop; there
  * is no outer window, so glass never sits on glass.
  */
 export function AppWindow({ children }: { children: ReactNode }) {

@@ -776,7 +776,7 @@
       "name": "Next to Finish Row",
       "kind": "custom",
       "refersTo": "schedule-row",
-      "description": "The signature schedule row: clock time, filament-coloured bar, printer with type and % done, time left.",
+      "description": "The signature schedule row: clock time, filament-colored bar, printer with type and % done, time left.",
       "html": "<button class=\"ds-sched\"><span class=\"ds-clock\">9:11 PM</span><span class=\"ds-fbar\" style=\"background:#22c3e6\"></span><span class=\"ds-who\"><b>Crafting Table</b><small>PLA · 76% done</small></span><span class=\"ds-left\">23<small>min</small></span></button>",
       "css": ".ds-sched{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:3.75rem 5px minmax(0,1fr) auto;align-items:center;column-gap:12px;width:320px;padding:8px;border:0;border-radius:16px;background:transparent;text-align:left;cursor:pointer;color:#0f1218;transition:background-color .15s}.ds-sched:hover{background:rgb(15 23 42 / .045)}.ds-sched:focus-visible{outline:2px solid #f37021;outline-offset:2px}.ds-clock{font-size:.875rem;font-weight:500;color:#485060;font-variant-numeric:tabular-nums}.ds-fbar{width:5px;height:36px;border-radius:9999px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .25)}.ds-who b{display:block;font-size:.875rem;font-weight:600}.ds-who small{display:block;font-size:.75rem;color:#636b7a}.ds-left{font-size:1.125rem;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.ds-left small{margin-left:.14em;font-size:.75rem;font-weight:500;letter-spacing:normal;color:#636b7a}"
     },
@@ -805,10 +805,10 @@
       "css": ".ds-seg{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;padding:4px;border-radius:9999px;background:rgb(15 23 42 / .045);box-shadow:inset 0 0 0 1px rgb(15 23 42 / .08)}.ds-seg-b{display:flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:9999px;background:transparent;font:inherit;font-size:.875rem;font-weight:500;color:#485060;cursor:pointer;transition:background-color .15s,color .15s}.ds-seg-b:hover{color:#0f1218}.ds-seg-b i{width:8px;height:8px;border-radius:50%}.ds-seg-b small{font-size:.75rem;font-variant-numeric:tabular-nums;color:#485060}.ds-seg-on{background:#fff;color:#0f1218;box-shadow:0 1px 3px rgb(15 23 42 / .12),inset 0 0 0 1px rgb(15 23 42 / .08)}.ds-seg-b:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
     },
     {
-      "name": "Colour Chip",
+      "name": "Color Chip",
       "kind": "chip",
-      "refersTo": "colour-chip",
-      "description": "Phone colour filter: a swatch plus a count; selected rises with an ink ring and a clear button.",
+      "refersTo": "color-chip",
+      "description": "Phone color filter: a swatch plus a count; selected rises with an ink ring and a clear button.",
       "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\"><i style=\"background:#e11d1d\"></i><small>3</small></button><button class=\"ds-chip ds-chip-on\"><i style=\"background:#22c3e6\"></i><small>3</small><span class=\"ds-x\">×</span></button></div>",
       "css": ".ds-chip{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 4px;border:0;border-radius:9999px;background:rgb(255 255 255 / .62);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .9),0 1px 2px rgb(15 23 42 / .05),0 10px 30px -14px rgb(15 23 42 / .18);cursor:pointer;transition:transform .15s}.ds-chip:active{transform:scale(.97)}.ds-chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -1px 2px rgb(0 0 0 / .18),inset 0 0 0 1px rgb(0 0 0 / .15)}.ds-chip small{font-size:.75rem;color:#636b7a;font-variant-numeric:tabular-nums}.ds-chip-on{background:#fff;padding-right:6px;box-shadow:inset 0 0 0 2px rgb(15 18 24 / .6),0 1px 2px rgb(15 23 42 / .05)}.ds-chip-on small{color:#485060}.ds-x{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgb(15 23 42 / .085);font-size:12px}.ds-chip:focus-visible{outline:2px solid #f37021;outline-offset:2px}"
     },
@@ -823,24 +823,24 @@
   ],
   "narrative": {
     "northStar": "Clear Glass on Cool Air",
-    "overview": "The makerspace's printers as a calm, modern dashboard: frosted white panels floating directly on a cool neutral field drawn in CSS (a pale grey gradient with two faint cool glows). There is no outer window and no decorative motif; the panels are the composition. Dark mode is a true neutral near-black.\n\nA shared glass top bar, four summary cards, then a card grid of printers beside a schedule and a filament list. Every printer card has the same four rows in every state. Numbers carry the page in big tabular Geist with small units. Neutral slates do all structural work; hue appears only to name a printer state, and ONU orange means printing.\n\nThe world refuses the instrument costume and the grey admin grid. The staff area is the same frame: the same top bar carrying the staff tabs, which follow signed-in staff onto the board.",
+    "overview": "The makerspace's printers as a calm, modern dashboard: frosted white panels floating directly on a cool neutral field drawn in CSS (a pale gray gradient with two faint cool glows). There is no outer window and no decorative motif; the panels are the composition. Dark mode is a true neutral near-black.\n\nA shared glass top bar, four summary cards, then a card grid of printers beside a schedule and a filament list. Every printer card has the same four rows in every state. Numbers carry the page in big tabular Geist with small units. Neutral slates do all structural work; hue appears only to name a printer state, and ONU orange means printing.\n\nThe world refuses the instrument costume and the gray admin grid. The staff area is the same frame: the same top bar carrying the staff tabs, which follow signed-in staff onto the board.",
     "keyCharacteristics": [
       "Frosted white panels floating directly on a cool neutral backdrop; no outer window.",
       "One glass top bar on every page; staff tabs live in it for staff.",
-      "Colour means state only: green open, ONU orange printing, red attention, cool grey unavailable.",
+      "Color means state only: green open, ONU orange printing, red attention, cool gray unavailable.",
       "A uniform four-row printer card in every state.",
       "Geist throughout, tabular figures, big figures with small units.",
       "Soft rounding; bars, buttons, pills, chips and tabs fully round."
     ],
     "rules": [
       {
-        "name": "The State-Only Colour Rule",
-        "body": "Hue on a surface names a printer state. Green, orange, red and grey are never decoration, branding or emphasis.",
+        "name": "The State-Only Color Rule",
+        "body": "Hue on a surface names a printer state. Green, orange, red and gray are never decoration, branding or emphasis.",
         "section": "colors"
       },
       {
         "name": "The Two-Inks Rule",
-        "body": "Every state colour has an ink twin. Bright values fill dots, bars and washes; text uses the -ink value.",
+        "body": "Every state color has an ink twin. Bright values fill dots, bars and washes; text uses the -ink value.",
         "section": "colors"
       },
       {
@@ -878,8 +878,8 @@
       "Do float panels directly on the backdrop as frosted white glass with the inset edge and soft slate shadow.",
       "Do put the shared glass top bar on every page, with the staff tabs inside it for signed-in staff.",
       "Do keep every printer card on the same four rows in every state.",
-      "Do use a state colour only to mean that state, with its -ink twin for any text.",
-      "Do pair every state colour with a word, so state never depends on colour alone.",
+      "Do use a state color only to mean that state, with its -ink twin for any text.",
+      "Do pair every state color with a word, so state never depends on color alone.",
       "Do set every changing number in tabular Geist, big figure and small ink-3 unit.",
       "Do add backdrop blur only where content moves behind, and honor reduced transparency and reduced motion.",
       "Do design dark mode as true neutral near-black, never tinted."
@@ -889,9 +889,9 @@
       "Don't use ONU orange for anything but printing (focus ring and caret excepted).",
       "Don't add decorative backdrop motifs (ribbons, imagery).",
       "Don't use LED or segment digits, console bands, or other instrument costume.",
-      "Don't fall back to a grey admin grid or a sidebar.",
+      "Don't fall back to a gray admin grid or a sidebar.",
       "Don't use warm brown shadows or scrims; shadows are cool slate.",
-      "Don't give an unavailable printer a coloured wash."
+      "Don't give an unavailable printer a colored wash."
     ]
   }
 }

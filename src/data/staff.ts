@@ -160,7 +160,7 @@ export interface AnalyticsData {
   fleet: { day: string; printing_hours: number; printer_count: number; utilization_percent: number }[]
   perPrinter: { day: string; printer_id: string | null; printer_label: string; printing_hours: number }[]
   busy: { day: string; weekday: number; hour: number; busy_printers: number }[]
-  jobs: { day: string; printer_label: string; jobs_started: number; finished: number; failed: number; cancelled: number; unknown: number; in_progress: number; avg_finished_minutes: number | null }[]
+  jobs: { day: string; printer_label: string; jobs_started: number; finished: number; failed: number; canceled: number; unknown: number; in_progress: number; avg_finished_minutes: number | null }[]
   filament: { day: string; filament_type: string; color_name: string; jobs: number; printing_hours: number }[]
   reliability: { day: string; printer_label: string; offline_hours: number; errors: number }[]
 }
@@ -196,7 +196,7 @@ async function fetchAnalytics(rangeDays: number): Promise<AnalyticsData> {
     get('fleet_utilization_daily', 'day,printing_hours,printer_count,utilization_percent'),
     get('printer_utilization_daily', 'day,printer_id,printer_label,printing_hours'),
     get('busy_hours_daily', 'day,weekday,hour,busy_printers'),
-    get('print_jobs_daily', 'day,printer_label,jobs_started,finished,failed,cancelled,unknown,in_progress,avg_finished_minutes'),
+    get('print_jobs_daily', 'day,printer_label,jobs_started,finished,failed,canceled,unknown,in_progress,avg_finished_minutes'),
     get('filament_usage_daily', 'day,filament_type,color_name,jobs,printing_hours'),
     get('printer_reliability_daily', 'day,printer_label,offline_hours,errors'),
   ])
@@ -219,7 +219,7 @@ async function fetchAnalytics(rangeDays: number): Promise<AnalyticsData> {
       jobs_started: num(r.jobs_started),
       finished: num(r.finished),
       failed: num(r.failed),
-      cancelled: num(r.cancelled),
+      canceled: num(r.canceled),
       unknown: num(r.unknown),
       in_progress: num(r.in_progress),
       avg_finished_minutes: numOrNull(r.avg_finished_minutes),

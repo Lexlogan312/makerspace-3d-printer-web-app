@@ -52,7 +52,7 @@ export default function LoginPage() {
   return (
     <AuthShell
       title={mode === 'signin' ? 'Staff sign in' : 'Reset your password'}
-      subtitle={mode === 'signin' ? 'For makerspace staff managing the printers.' : "We'll email you a link to choose a new password."}
+      subtitle={mode === 'signin' ? undefined : "We'll email you a link to choose a new password."}
       footer={
         <Link to="/" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 hover:bg-tint-1 hover:text-ink">
           <ArrowLeftIcon size={14} />

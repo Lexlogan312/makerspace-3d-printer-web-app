@@ -25,7 +25,7 @@ export interface PrinterView {
 
 /** The relay re-sends every printer at least every 30 s, so older than this means trouble. */
 export const STALE_AFTER_MS = 3 * 60 * 1000
-const CANCELLED_ERROR = 0x0300400c // a cancelled print, not a fault
+const CANCELED_ERROR = 0x0300400c // a canceled print, not a fault
 const ACTIVE = new Set(['PREPARE', 'SLICING', 'RUNNING'])
 
 export function describe(printer: PublicPrinter, now: Date): PrinterView {
@@ -58,11 +58,11 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
       remaining == null || state === 'PAUSE' ? null : new Date(lastSeen.getTime() + remaining * 60000)
     const progress = s.mc_percent == null ? null : Math.max(0, Math.min(100, s.mc_percent))
     const phase: Phase =
-      state === 'PAUSE' ? (error && error !== CANCELLED_ERROR ? 'error' : 'paused') : ACTIVE.has(state) && state !== 'RUNNING' ? 'preparing' : 'printing'
+      state === 'PAUSE' ? (error && error !== CANCELED_ERROR ? 'error' : 'paused') : ACTIVE.has(state) && state !== 'RUNNING' ? 'preparing' : 'printing'
     return { ...base, phase, minutesLeft, finishAt, progress }
   }
 
-  // Idle, finished, failed and cancelled all mean the machine is free.
+  // Idle, finished, failed and canceled all mean the machine is free.
   return { ...base, phase: 'open' }
 }
 

@@ -6,9 +6,9 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
-  World: modern glass. A cool neutral backdrop with two faint colour glows, so the frosted panels
-  have something to frost. Geist with tabular figures. Colour only says state: green open, ONU
-  orange printing, red needs attention, grey unavailable; each has a darker "ink" for text (AA).
+  World: modern glass. A cool neutral backdrop with two faint color glows, so the frosted panels
+  have something to frost. Geist with tabular figures. Color only says state: green open, ONU
+  orange printing, red needs attention, gray unavailable; each has a darker "ink" for text (AA).
   Dark mode is a true neutral near-black, not tinted.
 */
 :root {
@@ -158,7 +158,7 @@ body {
   min-height: 100dvh;
 }
 /* The backdrop: a soft neutral gradient with three faint cool glows and a fine grain, so the glass
-   has something to frost without the page turning colourful. Fixed, so it doesn't scroll. */
+   has something to frost without the page turning colorful. Fixed, so it doesn't scroll. */
 body::before {
   content: '';
   position: fixed;
@@ -233,7 +233,7 @@ textarea {
     display: none;
   }
 }
-/* A card's state colour, as a faint wash from its top corner. */
+/* A card's state color, as a faint wash from its top corner. */
 .spill {
   background-image: radial-gradient(90% 75% at 100% 0%, color-mix(in oklab, var(--spill, transparent) 11%, transparent), transparent 70%);
 }
@@ -302,7 +302,7 @@ dialog.sheet[open] > .sheet-body {
 
 /* Centered dialogs (staff forms). */
 dialog.panel-dialog {
-  margin: auto; /* the CSS reset zeroes dialog margins, which un-centres them */
+  margin: auto; /* the CSS reset zeroes dialog margins, which un-centers them */
   border: 0;
   padding: 0;
   background: transparent;

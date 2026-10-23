@@ -14,7 +14,7 @@ const NAMES = [
 ]
 
 const COLORS: [string, string][] = [
-  ['Black', '#000000'], ['White', '#FFFFFF'], ['Grey', '#8F949B'], ['Sky Blue', '#32D0EC'],
+  ['Black', '#000000'], ['White', '#FFFFFF'], ['Gray', '#8F949B'], ['Sky Blue', '#32D0EC'],
   ['Orange', '#FD7C18'], ['Sea Green', '#08B690'], ['Red', '#EA140E'], ['Purple', '#603BA0'],
 ]
 

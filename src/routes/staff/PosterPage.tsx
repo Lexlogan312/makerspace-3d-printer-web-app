@@ -22,13 +22,9 @@ export default function PosterPage() {
             Print poster
           </Button>
         </PageTitle>
-        <p className="mt-2 max-w-[70ch] text-sm text-ink-2">
-          Print this on letter paper and post it at the makerspace door and by the printers. The code opens{' '}
-          <span className="font-mono text-ink">{url}</span>. Set the address with <span className="font-mono">VITE_SITE_URL</span> before printing.
-        </p>
       </div>
 
-      {/* The poster itself: fixed light colours so it prints the same in dark mode. */}
+      {/* The poster itself: fixed light colors so it prints the same in dark mode. */}
       <article
         aria-label="Poster preview"
         className="mx-auto flex aspect-[8.5/11] w-full max-w-[560px] flex-col items-center justify-between rounded-[var(--radius-tile)] bg-white p-[7%] text-[#111417] shadow-tile ring-1 ring-black/10 print:max-w-none print:rounded-none print:shadow-none print:ring-0"

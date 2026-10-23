@@ -10,7 +10,7 @@ import type { PrintJob } from '../../lib/types'
 const OUTCOME: Record<string, { label: string; className: string }> = {
   finished: { label: 'Finished', className: 'text-ink' },
   failed: { label: 'Failed', className: 'font-medium text-alert-ink' },
-  cancelled: { label: 'Cancelled', className: 'text-ink-2' },
+  canceled: { label: 'Canceled', className: 'text-ink-2' },
   unknown: { label: 'Unknown', className: 'text-ink-3' },
 }
 
@@ -46,9 +46,6 @@ export default function HistoryPage() {
   return (
     <>
       <PageTitle title="Print history" />
-      <p className="-mt-3 max-w-[70ch] text-sm text-ink-3">
-        Every print the relay has seen. Job names can identify students, so this page is staff-only.
-      </p>
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="flex flex-col gap-1.5 text-sm font-medium sm:w-64">
@@ -79,7 +76,7 @@ export default function HistoryPage() {
             <option value="in_progress">Printing now</option>
             <option value="finished">Finished</option>
             <option value="failed">Failed</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="canceled">Canceled</option>
             <option value="unknown">Unknown</option>
           </Select>
         </label>

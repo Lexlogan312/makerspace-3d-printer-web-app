@@ -5,8 +5,8 @@
 export const FILAMENT_COLORS: Record<string, string> = {
   Black: '#000000',
   White: '#FFFFFF',
-  Grey: '#8F949B',
-  'Space Grey': '#7E7E7E',
+  Gray: '#8F949B',
+  'Space Gray': '#7E7E7E',
   Translucent: '#FDFCF1',
   Red: '#EA140E',
   Orange: '#FD7C18',

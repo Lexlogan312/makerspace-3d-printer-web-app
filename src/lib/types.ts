@@ -54,7 +54,7 @@ export interface DiscoveredPrinter {
   last_seen: string
 }
 
-export type JobOutcome = 'finished' | 'failed' | 'cancelled' | 'unknown'
+export type JobOutcome = 'finished' | 'failed' | 'canceled' | 'unknown'
 
 export interface PrintJob {
   id: string

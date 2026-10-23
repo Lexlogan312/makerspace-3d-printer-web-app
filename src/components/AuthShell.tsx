@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 
 /**
  * The frame for pages outside the board and the staff area (sign in, password reset, errors):
- * one frosted pane, centred, with the site's mark so people know where they are.
+ * one frosted pane, centered, with the site's mark so people know where they are.
  */
 export function AuthShell({
   title,

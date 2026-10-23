@@ -1,10 +1,10 @@
 import { clock, duration } from './format'
 import type { Phase, PrinterView } from './printers'
 
-/** Colour family for a state: open (green), busy (amber), alert (red), idle (grey). */
+/** Color family for a state: open (green), busy (amber), alert (red), idle (gray). */
 export type Tone = 'open' | 'busy' | 'alert' | 'idle'
 
-/** A state's colour as a CSS variable, for washes and bars (the --spill variable). */
+/** A state's color as a CSS variable, for washes and bars (the --spill variable). */
 export const TONE_COLOR: Record<Tone, string> = {
   open: 'var(--open)',
   busy: 'var(--busy)',

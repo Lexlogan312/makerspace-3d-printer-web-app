@@ -1,5 +1,5 @@
 import { CameraIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SearchField } from '../../components/AppWindow'
 import { Lamp } from '../../components/Lamp'
 import { Swatch } from '../../components/Swatch'
@@ -13,7 +13,7 @@ const STATUS: { id: StatusFilter; label: string; lamp?: Phase }[] = [
 
 /**
  * The board's controls: which machines (a frosted segmented switch, each option wearing
- * its lamp), the search, and which filament colour. Sticks to the top while the
+ * its lamp), the search, and which filament color. Sticks to the top while the
  * board scrolls, so a phone never has to scroll back up to change it.
  */
 export function Filters({
@@ -43,8 +43,30 @@ export function Filters({
   // Phones keep the search behind a button so it doesn't cost a row; it stays open while it has text.
   const [searching, setSearching] = useState(false)
   const showSearch = searching || query !== ''
+
+  // Plain at the top of the panel; frosted only while it's stuck to the top of the screen, so the
+  // controls stay readable over the cards scrolling underneath.
+  const bar = useRef<HTMLDivElement>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    const top = parseFloat(getComputedStyle(el).top) || 0
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(entry.intersectionRatio < 1 && entry.boundingClientRect.top <= top + 1),
+      { rootMargin: `-${top + 1}px 0px 0px 0px`, threshold: [1] },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="glass glass-strong glass-blur sticky top-[max(0.5rem,env(safe-area-inset-top))] z-20 flex flex-col gap-2 rounded-[20px] p-1.5">
+    <div
+      ref={bar}
+      className={`sticky top-[max(0.5rem,env(safe-area-inset-top))] z-20 -mx-1.5 -mt-1.5 flex flex-col gap-2 rounded-[20px] p-1.5 transition-[background-color,box-shadow] duration-150 ${
+        stuck ? 'glass glass-strong glass-blur' : ''
+      }`}
+    >
       <div className="flex items-center justify-between gap-2">
         {/* Status: a segmented control (radio group) on frosted glass. */}
         <div
@@ -116,11 +138,11 @@ export function Filters({
         </div>
       )}
 
-      {/* Filament colour: one row that scrolls sideways, fading at the edge when there's more. */}
+      {/* Filament color: one row that scrolls sideways, fading at the edge when there's more. */}
       {colors.length > 0 && (
         <div
           role="group"
-          aria-label="Filament colour"
+          aria-label="Filament color"
           className="-mx-1.5 -mb-1.5 flex min-w-0 gap-2 overflow-x-auto px-1.5 pb-1.5 pt-0.5 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] lg:hidden"
         >
           {colors.map((c) => {

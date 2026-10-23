@@ -17,7 +17,7 @@ const PILL: Record<Phase, string> = {
 
 /**
  * A printer's state as an outlined pill with a dot and a word, the same on the board and in the
- * staff area. The word always names the state, so colour is never the only signal; the dot is
+ * staff area. The word always names the state, so color is never the only signal; the dot is
  * hollow when paused and struck through when unavailable.
  */
 export function StatusLine({ phase, label, size = 'sm' }: { phase: Phase; label: string; size?: 'sm' | 'md' }) {

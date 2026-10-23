@@ -48,18 +48,18 @@ function derive(a: AnalyticsData) {
   const printerCount = a.fleet[0]?.printer_count ?? 0
   const fleetUtil = printerCount ? (printingHours / (24 * n * printerCount)) * 100 : null
 
-  const jobsByDay = new Map<string, { finished: number; failed: number; cancelled: number }>()
+  const jobsByDay = new Map<string, { finished: number; failed: number; canceled: number }>()
   for (const r of a.jobs) {
-    const e = jobsByDay.get(r.day) ?? { finished: 0, failed: 0, cancelled: 0 }
+    const e = jobsByDay.get(r.day) ?? { finished: 0, failed: 0, canceled: 0 }
     e.finished += r.finished
     e.failed += r.failed
-    e.cancelled += r.cancelled
+    e.canceled += r.canceled
     jobsByDay.set(r.day, e)
   }
-  const jobDays = a.days.map((d) => ({ x: d, values: jobsByDay.get(d) ?? { finished: 0, failed: 0, cancelled: 0 } }))
+  const jobDays = a.days.map((d) => ({ x: d, values: jobsByDay.get(d) ?? { finished: 0, failed: 0, canceled: 0 } }))
   const finished = a.jobs.reduce((s, r) => s + r.finished, 0)
   const failed = a.jobs.reduce((s, r) => s + r.failed, 0)
-  const cancelled = a.jobs.reduce((s, r) => s + r.cancelled, 0)
+  const canceled = a.jobs.reduce((s, r) => s + r.canceled, 0)
   const started = a.jobs.reduce((s, r) => s + r.jobs_started, 0)
   const success = finished + failed ? (finished / (finished + failed)) * 100 : null
 
@@ -85,7 +85,7 @@ function derive(a: AnalyticsData) {
     .filter((r) => r.value > 0 || r.errors > 0)
     .sort((x, y) => y.value - x.value || y.errors - x.errors)
 
-  return { uptime, worstP95, fleetDays, downtimeDays, fleetUtil, printingHours, jobDays, started, finished, failed, cancelled, success, busy, perPrinter, filament, reliability }
+  return { uptime, worstP95, fleetDays, downtimeDays, fleetUtil, printingHours, jobDays, started, finished, failed, canceled, success, busy, perPrinter, filament, reliability }
 }
 
 export default function AnalyticsPage() {
@@ -115,7 +115,6 @@ export default function AnalyticsPage() {
           ))}
         </div>
       </PageTitle>
-      <p className="-mt-3 text-sm text-ink-3">Full 24-hour days, Eastern time. Today counts up to now.</p>
 
       {q.isError && !q.data && (
         <Banner tone="error" title="Couldn't load analytics">{explain(q.error as { message?: string })}</Banner>
@@ -126,22 +125,22 @@ export default function AnalyticsPage() {
         <div className={`flex flex-col gap-4 transition-opacity ${dimmed ? 'opacity-60' : ''}`}>
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard
-              title="Fleet utilization"
-              subtitle="Share of printer-hours spent printing, per day"
-              figure={d.fleetUtil == null ? undefined : { value: pct(d.fleetUtil), caption: `over the range, ${Math.round(d.printingHours)} printing hours` }}
+              title="How busy the printers were"
+              subtitle="Each day, the share of time the printers spent printing (all printers together)"
+              figure={d.fleetUtil == null ? undefined : { value: pct(d.fleetUtil), caption: `of the time, ${Math.round(d.printingHours)} hours of printing in all` }}
               table={{ columns: ['Day', 'Utilization'], rows: d.fleetDays.map((r) => [dayLabel(r.x), pct(r.values.util)]) }}
             >
               <Columns data={d.fleetDays} series={[{ key: 'util', label: 'Utilization', color: 'var(--series-amber)' }]} xLabel={dayLabel} format={pct} />
             </ChartCard>
             <ChartCard
               title="Relay uptime"
-              subtitle="Minutes per day the relay wasn't reporting. The 95% goal allows 72."
+              subtitle="Minutes each day the board wasn't getting updates from the printers"
               figure={
                 d.uptime == null
                   ? { value: 'No data yet' }
                   : {
                       value: `${fixed(d.uptime, d.uptime > 99.9 ? 2 : 1)}% up`,
-                      caption: d.worstP95 == null ? undefined : `updates reach the board within ${fixed(d.worstP95 / 1000)} s (95th percentile, worst day; goal under 10 s)`,
+                      caption: d.worstP95 == null ? undefined : `almost every update reached the board within ${fixed(d.worstP95 / 1000)} s`,
                     }
               }
               table={{ columns: ['Day', 'Minutes down'], rows: d.downtimeDays.map((r) => [dayLabel(r.x), Math.round(r.values.down)]) }}
@@ -151,14 +150,13 @@ export default function AnalyticsPage() {
                 series={[{ key: 'down', label: 'Minutes down', color: 'var(--ink-3)' }]}
                 xLabel={dayLabel}
                 format={(v) => `${Math.round(v)} min`}
-                target={{ value: 72, label: '95% goal' }}
               />
             </ChartCard>
           </div>
 
           <ChartCard
             title="Busiest times"
-            subtitle="Average number of printers printing, by weekday and hour"
+            subtitle="How many printers were printing at each hour of the week, on average"
             table={{
               columns: ['Day', ...Array.from({ length: 24 }, (_, h) => `${h}:00`)],
               rows: d.busy.map((row, i) => [WEEKDAYS[i], ...row.map((v) => fixed(v))]),
@@ -170,18 +168,21 @@ export default function AnalyticsPage() {
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard
               title="Print outcomes"
-              subtitle={`${d.finished} finished, ${d.failed} failed, ${d.cancelled} cancelled`}
-              figure={{ value: `${d.started} prints`, caption: d.success == null ? undefined : `${pct(d.success)} succeeded (cancels not counted as failures)` }}
+              subtitle="Prints started each day, by how they ended"
+              figure={{
+                value: `${d.started} prints`,
+                caption: `${d.finished} finished, ${d.failed} failed, ${d.canceled} canceled${d.success == null ? '' : `: ${pct(d.success)} worked (a cancel isn't a failure)`}`,
+              }}
               legend={
                 <>
                   <LegendKey color="var(--series-1)" label="Finished" />
                   <LegendKey color="var(--series-fail)" label="Failed" />
-                  <LegendKey color="var(--series-cancel)" label="Cancelled" />
+                  <LegendKey color="var(--series-cancel)" label="Canceled" />
                 </>
               }
               table={{
-                columns: ['Day', 'Finished', 'Failed', 'Cancelled'],
-                rows: d.jobDays.map((r) => [dayLabel(r.x), r.values.finished, r.values.failed, r.values.cancelled]),
+                columns: ['Day', 'Finished', 'Failed', 'Canceled'],
+                rows: d.jobDays.map((r) => [dayLabel(r.x), r.values.finished, r.values.failed, r.values.canceled]),
               }}
             >
               <Columns
@@ -189,16 +190,16 @@ export default function AnalyticsPage() {
                 series={[
                   { key: 'finished', label: 'Finished', color: 'var(--series-1)' },
                   { key: 'failed', label: 'Failed', color: 'var(--series-fail)' },
-                  { key: 'cancelled', label: 'Cancelled', color: 'var(--series-cancel)' },
+                  { key: 'canceled', label: 'Canceled', color: 'var(--series-cancel)' },
                 ]}
                 xLabel={dayLabel}
                 format={(v) => String(Math.round(v))}
               />
             </ChartCard>
             <ChartCard
-              title="Filament used"
-              subtitle="Printing hours by loaded colour"
-              table={{ columns: ['Colour', 'Printing hours', 'Prints'], rows: d.filament.map((f) => [f.name, fixed(f.hours), f.jobs]) }}
+              title="Filament colors"
+              subtitle="Hours spent printing with each color"
+              table={{ columns: ['Color', 'Printing hours', 'Prints'], rows: d.filament.map((f) => [f.name, fixed(f.hours), f.jobs]) }}
             >
               {d.filament.length ? (
                 <HBars
@@ -213,15 +214,15 @@ export default function AnalyticsPage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard
-              title="Utilization by printer"
-              subtitle="Share of the range each printer spent printing"
+              title="Busiest printers"
+              subtitle="Share of the time each printer spent printing"
               table={{ columns: ['Printer', 'Utilization', 'Printing hours'], rows: d.perPrinter.map((p) => [p.label, pct(p.value), p.note.slice(1, -1)]) }}
             >
               {d.perPrinter.length ? <HBars rows={d.perPrinter} format={pct} max={Math.max(25, ...d.perPrinter.map((p) => p.value))} limit={8} /> : <p className="text-sm text-ink-3">No printing in this range yet.</p>}
             </ChartCard>
             <ChartCard
-              title="Reliability"
-              subtitle="Hours offline and errors, per printer"
+              title="Printer problems"
+              subtitle="Hours each printer was offline, and how many errors it had"
               table={{ columns: ['Printer', 'Hours offline', 'Errors'], rows: d.reliability.map((r) => [r.label, fixed(r.value), r.errors]) }}
             >
               {d.reliability.length ? (
