@@ -1,16 +1,16 @@
-import { EyeIcon, EyeSlashIcon, PencilSimpleIcon, PlusIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react'
+import { ArchiveIcon, ArrowCounterClockwiseIcon, EyeIcon, EyeSlashIcon, PencilSimpleIcon, PlusIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react'
 import { useMemo, useState, type FormEvent } from 'react'
 import { PrinterStatusControls } from '../../components/PrinterStatusControls'
 import { StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
-import { Banner, Button, Dialog, Field, PageTitle, Select, TextInput } from '../../components/ui'
+import { Banner, Button, Dialog, Field, PageTitle, TextInput } from '../../components/ui'
 import { useNow } from '../../data/fleet'
-import { DemoWriteError, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useStaffFleet, useUpdatePrinter } from '../../data/staff'
+import { DemoWriteError, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useSetPrinterStatus, useStaffFleet, useUpdatePrinter } from '../../data/staff'
 import { ago, clock, plural } from '../../lib/format'
 import { describe } from '../../lib/printers'
 import { isWorking, look } from '../../lib/phase'
 import { explain } from '../../lib/supabase'
-import type { DiscoveredPrinter, MaintenanceStatus, StaffPrinter } from '../../lib/types'
+import type { DiscoveredPrinter, StaffPrinter } from '../../lib/types'
 
 /** In service or reserved: either way the relay keeps it connected. */
 const inUse = (p: StaffPrinter) => p.maintenance_status === 'operational' || p.maintenance_status === 'reserved'
@@ -119,16 +119,18 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
 function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null; onClose: () => void }) {
   const update = useUpdatePrinter()
   const del = useDeletePrinter()
-  const [state, setState] = useState<{ for: string | null; label: string; status: MaintenanceStatus; note: string; code: string }>({ for: null, label: '', status: 'operational', note: '', code: '' })
+  const retire = useSetPrinterStatus()
+  const [state, setState] = useState<{ for: string | null; label: string; code: string }>({ for: null, label: '', code: '' })
   const [showCode, setShowCode] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState('')
 
   if (printer && state.for !== printer.id) {
-    setState({ for: printer.id, label: printer.label, status: printer.maintenance_status, note: printer.status_note ?? '', code: printer.connection?.access_code ?? '' })
+    setState({ for: printer.id, label: printer.label, code: printer.connection?.access_code ?? '' })
     setShowCode(false)
     setConfirmDelete('')
     update.reset()
     del.reset()
+    retire.reset()
   }
 
   const labelError = !state.label.trim() ? 'The name can’t be empty.' : null
@@ -141,8 +143,6 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
       {
         id: printer.id,
         label: state.label,
-        maintenance_status: state.status,
-        status_note: state.note,
         access_code: state.code !== (printer.connection?.access_code ?? '') ? state.code : undefined,
       },
       { onSuccess: onClose },
@@ -156,40 +156,6 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
           <Field label="Name" hint="Exactly as on the printer's label." error={labelError}>
             {(p) => <TextInput {...p} value={state.label} onChange={(e) => setState({ ...state, label: e.target.value })} maxLength={60} />}
           </Field>
-          <Field
-            label="Status"
-            hint={
-              state.status === 'maintenance'
-                ? 'Students see it as out of service. It stays connected.'
-                : state.status === 'reserved'
-                  ? 'Students see it as reserved and not available. It keeps printing and reporting as usual.'
-                  : state.status === 'offline_permanent'
-                  ? 'Hidden from students and disconnected. Its print history is kept.'
-                  : 'Shown to students with its live status.'
-            }
-          >
-            {(p) => (
-              <Select {...p} value={state.status} onChange={(e) => setState({ ...state, status: e.target.value as MaintenanceStatus })}>
-                <option value="operational">In service</option>
-                <option value="reserved">Reserved (for a class, say)</option>
-                <option value="maintenance">Out of service (maintenance)</option>
-                <option value="offline_permanent">Retired</option>
-              </Select>
-            )}
-          </Field>
-          {(state.status === 'reserved' || state.status === 'maintenance') && (
-            <Field label="Note for students (optional)" hint="Shown on the board under the printer's status.">
-              {(p) => (
-                <TextInput
-                  {...p}
-                  value={state.note}
-                  onChange={(e) => setState({ ...state, note: e.target.value })}
-                  maxLength={120}
-                  placeholder={state.status === 'reserved' ? 'ENGR 1050, Tue/Thu' : 'Nozzle replacement, back Friday'}
-                />
-              )}
-            </Field>
-          )}
           <Field label="Access code" hint="Change this only if the code on the printer screen changed." error={codeError}>
             {(p) => (
               <div className="relative">
@@ -229,12 +195,49 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
             <Button type="submit" variant="primary" loading={update.isPending}>Save changes</Button>
           </div>
 
+          {/* Retiring takes a printer out of use but keeps its history; set apart from the form. */}
+          <div className="mt-8 flex flex-col gap-3 rounded-xl border border-line-strong p-4">
+            {printer.maintenance_status === 'offline_permanent' ? (
+              <>
+                <p className="text-sm font-semibold text-ink">This printer is retired</p>
+                <p className="text-[0.8125rem] leading-relaxed text-ink-2">
+                  It's hidden from students and the relay doesn't connect to it. Its print history is kept.
+                </p>
+                <Button
+                  icon={<ArrowCounterClockwiseIcon size={16} />}
+                  loading={retire.isPending}
+                  onClick={() => retire.mutate({ id: printer.id, status: 'operational' }, { onSuccess: onClose })}
+                  className="w-fit"
+                >
+                  Return to service
+                </Button>
+              </>
+            ) : (
+              <>
+                <p className="text-sm font-semibold text-ink">Retire this printer</p>
+                <p className="text-[0.8125rem] leading-relaxed text-ink-2">
+                  For a printer that's leaving the makerspace. It's hidden from students and disconnected, and its print
+                  history is kept. You can return it to service later.
+                </p>
+                <Button
+                  icon={<ArchiveIcon size={16} />}
+                  loading={retire.isPending}
+                  onClick={() => retire.mutate({ id: printer.id, status: 'offline_permanent' }, { onSuccess: onClose })}
+                  className="w-fit"
+                >
+                  Retire printer
+                </Button>
+              </>
+            )}
+            {retire.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(retire.error)}</p>}
+          </div>
+
           {/* Destructive action, set well apart from everything else. */}
-          <div className="mt-8 flex flex-col gap-3 rounded-xl border border-dashed border-alert/50 p-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-dashed border-alert/50 p-4">
             <p className="text-sm font-semibold text-ink">Delete this printer</p>
             <p className="text-[0.8125rem] leading-relaxed text-ink-2">
               Deleting removes its status and event history for good. Its past print jobs stay in the totals. To take a
-              printer out of use but keep its history, set its status to <strong className="text-ink">Retired</strong> instead.
+              printer out of use but keep its history, <strong className="text-ink">retire</strong> it instead.
             </p>
             <Field label={`Type “${printer.label}” to confirm`}>
               {(p) => <TextInput {...p} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} autoComplete="off" />}

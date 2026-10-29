@@ -22,7 +22,7 @@ export function AuthShell({
         <Link to="/" className="flex w-fit items-center gap-2.5 rounded-lg">
           <img src="/icon-192.png" alt="" width={40} height={40} className="size-10 object-contain" />
           <span className="leading-tight">
-            <span className="block text-sm font-semibold">Makerspace Printers</span>
+            <span className="block text-sm font-semibold">Makerspace 3D Printer Dashboard</span>
             <span className="block text-xs text-ink-3">Ohio Northern University</span>
           </span>
         </Link>

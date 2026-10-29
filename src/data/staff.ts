@@ -105,11 +105,9 @@ export function useSetPrinterStatus() {
 
 export function useUpdatePrinter() {
   return useInvalidating(
-    async (input: { id: string; label: string; maintenance_status: MaintenanceStatus; status_note?: string; access_code?: string }) => {
-      const { error } = await supabase
-        .from('printers')
-        .update({ label: input.label.trim(), maintenance_status: input.maintenance_status, status_note: noteFor(input.maintenance_status, input.status_note) })
-        .eq('id', input.id)
+    // Name and access code only; status is changed with useSetPrinterStatus.
+    async (input: { id: string; label: string; access_code?: string }) => {
+      const { error } = await supabase.from('printers').update({ label: input.label.trim() }).eq('id', input.id)
       if (error) throw error
       if (input.access_code !== undefined) {
         const { error: e2 } = await supabase

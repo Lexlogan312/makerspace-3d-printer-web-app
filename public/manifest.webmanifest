@@ -1,6 +1,6 @@
 {
-  "name": "Makerspace Printers",
-  "short_name": "Printers",
+  "name": "Makerspace 3D Printer Dashboard",
+  "short_name": "3D Printers",
   "description": "Which ONU Makerspace 3D printers are open, live.",
   "start_url": "/",
   "scope": "/",
