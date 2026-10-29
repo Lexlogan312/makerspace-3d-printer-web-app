@@ -122,11 +122,14 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
   const retire = useSetPrinterStatus()
   const [state, setState] = useState<{ for: string | null; label: string; code: string }>({ for: null, label: '', code: '' })
   const [showCode, setShowCode] = useState(false)
+  // The footer: the form's own buttons, or a short confirmation for Retire or Delete.
+  const [confirm, setConfirm] = useState<'none' | 'retire' | 'delete'>('none')
   const [confirmDelete, setConfirmDelete] = useState('')
 
   if (printer && state.for !== printer.id) {
     setState({ for: printer.id, label: printer.label, code: printer.connection?.access_code ?? '' })
     setShowCode(false)
+    setConfirm('none')
     setConfirmDelete('')
     update.reset()
     del.reset()
@@ -135,6 +138,8 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
 
   const labelError = !state.label.trim() ? 'The name can’t be empty.' : null
   const codeError = state.code && !/^[0-9a-zA-Z]{8}$/.test(state.code.trim()) ? 'The access code is 8 characters.' : null
+  const retired = printer?.maintenance_status === 'offline_permanent'
+  const failure = update.error ?? retire.error ?? del.error
 
   const save = (e: FormEvent) => {
     e.preventDefault()
@@ -153,106 +158,116 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
     <Dialog open={Boolean(printer)} onClose={onClose} title={printer ? `Edit ${printer.label}` : 'Edit printer'}>
       {printer && (
         <form onSubmit={save} className="flex flex-col gap-4" noValidate>
-          <Field label="Name" hint="Exactly as on the printer's label." error={labelError}>
-            {(p) => <TextInput {...p} value={state.label} onChange={(e) => setState({ ...state, label: e.target.value })} maxLength={60} />}
-          </Field>
-          <Field label="Access code" hint="Change this only if the code on the printer screen changed." error={codeError}>
-            {(p) => (
-              <div className="relative">
-                <TextInput
-                  {...p}
-                  type={showCode ? 'text' : 'password'}
-                  value={state.code}
-                  onChange={(e) => setState({ ...state, code: e.target.value })}
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="pr-11 font-mono"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowCode(!showCode)}
-                  aria-label={showCode ? 'Hide access code' : 'Show access code'}
-                  className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-3 hover:text-ink"
-                >
-                  {showCode ? <EyeSlashIcon size={18} /> : <EyeIcon size={18} />}
-                </button>
+          <p className="-mt-3 text-[0.8125rem] leading-relaxed text-ink-3 sm:truncate">
+            Bambu Lab {printer.model} · <span className="font-mono">{printer.serial}</span> ·{' '}
+            <span className="font-mono">{printer.connection?.host ?? 'no IP yet'}</span> · firmware{' '}
+            <span className="font-mono">{printer.firmware_version ?? 'unknown'}</span>
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
+            <Field label="Name" hint="As on the printer's label." error={labelError}>
+              {(p) => <TextInput {...p} value={state.label} onChange={(e) => setState({ ...state, label: e.target.value })} maxLength={60} />}
+            </Field>
+            <Field label="Access code" hint="Only if it changed." error={codeError}>
+              {(p) => (
+                <div className="relative">
+                  <TextInput
+                    {...p}
+                    type={showCode ? 'text' : 'password'}
+                    value={state.code}
+                    onChange={(e) => setState({ ...state, code: e.target.value })}
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="pr-11 font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCode(!showCode)}
+                    aria-label={showCode ? 'Hide access code' : 'Show access code'}
+                    className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-3 hover:text-ink"
+                  >
+                    {showCode ? <EyeSlashIcon size={18} /> : <EyeIcon size={18} />}
+                  </button>
+                </div>
+              )}
+            </Field>
+          </div>
+
+          {failure && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(failure)}</p>}
+
+          <div className="mt-1 border-t border-line pt-4">
+            {confirm === 'none' && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex gap-1">
+                  {retired ? (
+                    <Button
+                      variant="quiet"
+                      icon={<ArrowCounterClockwiseIcon size={16} />}
+                      loading={retire.isPending}
+                      onClick={() => retire.mutate({ id: printer.id, status: 'operational' }, { onSuccess: onClose })}
+                      title="Show it to students and reconnect it"
+                    >
+                      Return to service
+                    </Button>
+                  ) : (
+                    <Button variant="quiet" icon={<ArchiveIcon size={16} />} onClick={() => setConfirm('retire')}>
+                      Retire
+                    </Button>
+                  )}
+                  <Button variant="quiet" icon={<TrashIcon size={16} />} onClick={() => setConfirm('delete')} className="text-alert-ink!">
+                    Delete
+                  </Button>
+                </div>
+                <div className="ml-auto flex gap-2">
+                  <Button variant="quiet" onClick={onClose}>Cancel</Button>
+                  <Button type="submit" variant="primary" loading={update.isPending}>Save</Button>
+                </div>
               </div>
             )}
-          </Field>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xl bg-panel-2 px-3.5 py-3 text-[0.8125rem]">
-            <dt className="text-ink-3">Model</dt>
-            <dd className="text-ink">Bambu Lab {printer.model}</dd>
-            <dt className="text-ink-3">Serial</dt>
-            <dd className="font-mono text-ink">{printer.serial}</dd>
-            <dt className="text-ink-3">IP address</dt>
-            <dd className="font-mono text-ink">{printer.connection?.host ?? 'Not seen yet'}</dd>
-            <dt className="text-ink-3">Firmware</dt>
-            <dd className="font-mono text-ink">{printer.firmware_version ?? 'Unknown'}</dd>
-          </dl>
-                    {update.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(update.error)}</p>}
-          <div className="flex justify-end gap-2">
-            <Button variant="quiet" onClick={onClose}>Cancel</Button>
-            <Button type="submit" variant="primary" loading={update.isPending}>Save changes</Button>
-          </div>
 
-          {/* Retiring takes a printer out of use but keeps its history; set apart from the form. */}
-          <div className="mt-8 flex flex-col gap-3 rounded-xl border border-line-strong p-4">
-            {printer.maintenance_status === 'offline_permanent' ? (
-              <>
-                <p className="text-sm font-semibold text-ink">This printer is retired</p>
-                <p className="text-[0.8125rem] leading-relaxed text-ink-2">
-                  It's hidden from students and the relay doesn't connect to it. Its print history is kept.
+            {confirm === 'retire' && (
+              <div className="flex flex-col gap-3">
+                <p className="text-sm leading-relaxed text-ink-2">
+                  <strong className="font-semibold text-ink">Retire {printer.label}?</strong> It's hidden from students and
+                  disconnected. Its print history is kept, and you can return it to service later.
                 </p>
-                <Button
-                  icon={<ArrowCounterClockwiseIcon size={16} />}
-                  loading={retire.isPending}
-                  onClick={() => retire.mutate({ id: printer.id, status: 'operational' }, { onSuccess: onClose })}
-                  className="w-fit"
-                >
-                  Return to service
-                </Button>
-              </>
-            ) : (
-              <>
-                <p className="text-sm font-semibold text-ink">Retire this printer</p>
-                <p className="text-[0.8125rem] leading-relaxed text-ink-2">
-                  For a printer that's leaving the makerspace. It's hidden from students and disconnected, and its print
-                  history is kept. You can return it to service later.
-                </p>
-                <Button
-                  icon={<ArchiveIcon size={16} />}
-                  loading={retire.isPending}
-                  onClick={() => retire.mutate({ id: printer.id, status: 'offline_permanent' }, { onSuccess: onClose })}
-                  className="w-fit"
-                >
-                  Retire printer
-                </Button>
-              </>
+                <div className="flex justify-end gap-2">
+                  <Button variant="quiet" onClick={() => setConfirm('none')}>Back</Button>
+                  <Button
+                    variant="primary"
+                    icon={<ArchiveIcon size={16} />}
+                    loading={retire.isPending}
+                    onClick={() => retire.mutate({ id: printer.id, status: 'offline_permanent' }, { onSuccess: onClose })}
+                  >
+                    Retire printer
+                  </Button>
+                </div>
+              </div>
             )}
-            {retire.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(retire.error)}</p>}
-          </div>
 
-          {/* Destructive action, set well apart from everything else. */}
-          <div className="flex flex-col gap-3 rounded-xl border border-dashed border-alert/50 p-4">
-            <p className="text-sm font-semibold text-ink">Delete this printer</p>
-            <p className="text-[0.8125rem] leading-relaxed text-ink-2">
-              Deleting removes its status and event history for good. Its past print jobs stay in the totals. To take a
-              printer out of use but keep its history, <strong className="text-ink">retire</strong> it instead.
-            </p>
-            <Field label={`Type “${printer.label}” to confirm`}>
-              {(p) => <TextInput {...p} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} autoComplete="off" />}
-            </Field>
-            {del.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(del.error)}</p>}
-            <Button
-              variant="danger"
-              icon={<TrashIcon size={16} />}
-              disabled={confirmDelete !== printer.label}
-              loading={del.isPending}
-              onClick={() => del.mutate(printer.id, { onSuccess: onClose })}
-              className="w-fit"
-            >
-              Delete printer
-            </Button>
+            {confirm === 'delete' && (
+              <div className="flex flex-col gap-3">
+                <p className="text-sm leading-relaxed text-ink-2">
+                  <strong className="font-semibold text-ink">Delete {printer.label} for good?</strong> Its status and event
+                  history are erased; past print jobs stay in the totals. To keep its history, retire it instead.
+                </p>
+                <Field label={`Type “${printer.label}” to confirm`}>
+                  {(p) => <TextInput {...p} value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} autoComplete="off" autoFocus />}
+                </Field>
+                <div className="flex justify-end gap-2">
+                  <Button variant="quiet" onClick={() => { setConfirm('none'); setConfirmDelete('') }}>Back</Button>
+                  <Button
+                    variant="danger"
+                    icon={<TrashIcon size={16} />}
+                    disabled={confirmDelete !== printer.label}
+                    loading={del.isPending}
+                    onClick={() => del.mutate(printer.id, { onSuccess: onClose })}
+                  >
+                    Delete printer
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </form>
       )}
