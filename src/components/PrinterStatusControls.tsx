@@ -80,7 +80,7 @@ export function PrinterStatusControls({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div role="radiogroup" aria-label={`Status of ${printer.label}`} className="inline-flex w-fit gap-1 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair">
+      <div role="radiogroup" aria-label={`Status of ${printer.label}`} className="grid w-full grid-cols-3 gap-1 rounded-full bg-tint-1 p-1 ring-1 ring-inset ring-hair">
         {OPTIONS.map(({ status, label, icon: Icon }) => {
           const on = current === status
           return (
@@ -91,12 +91,13 @@ export function PrinterStatusControls({
               aria-checked={on}
               disabled={set.isPending}
               onClick={() => choose(status)}
-              className={`flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium transition-colors disabled:opacity-60 ${
+              className={`flex h-9 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1.5 text-[0.8125rem] font-medium transition-colors disabled:opacity-60 ${
                 on ? 'bg-select text-select-ink' : 'text-ink-2 hover:bg-tint-2 hover:text-ink'
               }`}
             >
-              <Icon size={14} weight={on ? 'fill' : 'regular'} />
-              {label}
+              {/* Phones: no icon, so the three labels fit side by side without widening the sheet. */}
+              <Icon size={14} weight={on ? 'fill' : 'regular'} className="hidden shrink-0 min-[400px]:block" />
+              <span className="truncate">{label}</span>
             </button>
           )
         })}

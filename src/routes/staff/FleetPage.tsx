@@ -131,9 +131,8 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
           </Field>
         </div>
         {add.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(add.error)}</p>}
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">
-          <p className="text-[0.8125rem] text-ink-3">The relay connects within about 30 seconds.</p>
-          <div className="ml-auto flex gap-2">
+        <div className="mt-1 flex justify-end border-t border-line pt-4">
+          <div className="flex gap-2">
             <Button variant="quiet" onClick={onClose}>Cancel</Button>
             <Button type="submit" variant="primary" loading={add.isPending}>Add printer</Button>
           </div>

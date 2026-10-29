@@ -154,7 +154,7 @@ export function Filters({
                 aria-pressed={on}
                 title={c.name}
                 onClick={() => onColor(on ? null : c.name)}
-                className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-1 text-[0.8125rem] font-medium sm:h-10 sm:gap-2 sm:pl-1.5 sm:text-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                className={`relative flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-1 text-[0.8125rem] font-medium sm:h-10 sm:gap-2 sm:pl-1.5 sm:text-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                   on
                     ? 'bg-raise pr-1.5 text-ink shadow-tile ring-2 ring-inset ring-ink/60 sm:pr-2'
                     : 'glass pr-2.5 text-ink-2 hover:text-ink sm:pr-3'
