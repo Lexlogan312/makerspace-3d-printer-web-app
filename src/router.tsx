@@ -11,7 +11,6 @@ const ResetPasswordPage = lazy(() => import('./routes/staff/ResetPasswordPage'))
 const FleetPage = lazy(() => import('./routes/staff/FleetPage'))
 const AnalyticsPage = lazy(() => import('./routes/staff/AnalyticsPage'))
 const HistoryPage = lazy(() => import('./routes/staff/HistoryPage'))
-const PosterPage = lazy(() => import('./routes/staff/PosterPage'))
 
 function Lazy({ children }: { children: ReactNode }) {
   return (
@@ -64,7 +63,6 @@ export const router = createBrowserRouter([
       { index: true, element: <Lazy><FleetPage /></Lazy> },
       { path: 'analytics', element: <Lazy><AnalyticsPage /></Lazy> },
       { path: 'history', element: <Lazy><HistoryPage /></Lazy> },
-      { path: 'poster', element: <Lazy><PosterPage /></Lazy> },
     ],
   },
   { path: '*', element: <ErrorPage notFound />, errorElement: <ErrorPage /> },

@@ -8,9 +8,9 @@ import * as demo from './demoStaff'
 /* ---------- Printers ---------- */
 
 const STAFF_COLUMNS =
-  'id,serial,label,model,maintenance_status,firmware_version,filament_color,filament_color_name,filament_type,created_at,updated_at,' +
+  'id,serial,label,model,maintenance_status,status_note,firmware_version,filament_color,filament_color_name,filament_type,created_at,updated_at,' +
   'connection:printer_connections(host,access_code,last_error),' +
-  'status:printer_status(printer_id,gcode_state,mc_percent,mc_remaining_time,layer_num,total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error)'
+  'status:printer_status(printer_id,gcode_state,mc_percent,mc_remaining_time,layer_num,total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at,job_name)'
 
 const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v)
 
@@ -86,12 +86,29 @@ function useInvalidating<T>(fn: (input: T) => Promise<void>) {
   })
 }
 
+/** The note only means something with Reserved or Out of service; anything else clears it. */
+function noteFor(status: MaintenanceStatus, note: string | undefined): string | null {
+  const trimmed = note?.trim()
+  return (status === 'reserved' || status === 'maintenance') && trimmed ? trimmed.slice(0, 120) : null
+}
+
+/** One-step status change for the quick buttons: In service, Reserved, Out of service (with an optional note). */
+export function useSetPrinterStatus() {
+  return useInvalidating(async (input: { id: string; status: MaintenanceStatus; note?: string }) => {
+    const { error } = await supabase
+      .from('printers')
+      .update({ maintenance_status: input.status, status_note: noteFor(input.status, input.note) })
+      .eq('id', input.id)
+    if (error) throw error
+  })
+}
+
 export function useUpdatePrinter() {
   return useInvalidating(
-    async (input: { id: string; label: string; maintenance_status: MaintenanceStatus; access_code?: string }) => {
+    async (input: { id: string; label: string; maintenance_status: MaintenanceStatus; status_note?: string; access_code?: string }) => {
       const { error } = await supabase
         .from('printers')
-        .update({ label: input.label.trim(), maintenance_status: input.maintenance_status })
+        .update({ label: input.label.trim(), maintenance_status: input.maintenance_status, status_note: noteFor(input.maintenance_status, input.status_note) })
         .eq('id', input.id)
       if (error) throw error
       if (input.access_code !== undefined) {

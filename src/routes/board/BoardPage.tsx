@@ -243,7 +243,7 @@ export default function BoardPage() {
                           </h3>
                           <ul aria-label={`${g.label} printers`} className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 xl:grid-cols-4">
                             {g.views.map((v) => (
-                              <PrinterTile key={v.printer.id} view={v} now={now} showPhoto={photos} staffView={admin} staff={extras?.get(v.printer.id)} onOpen={openPrinter} />
+                              <PrinterTile key={v.printer.id} view={v} now={now} showPhoto={photos} staff={extras?.get(v.printer.id)} onOpen={openPrinter} />
                             ))}
                           </ul>
                         </section>
@@ -268,7 +268,7 @@ export default function BoardPage() {
         </footer>
       </AppWindow>
 
-      <PrinterSheet view={selected} now={now} staff={selected ? extras?.get(selected.printer.id) : undefined} onClose={closePrinter} />
+      <PrinterSheet view={selected} now={now} staff={selected ? extras?.get(selected.printer.id) : undefined} canManage={staffNav} onClose={closePrinter} />
     </div>
   )
 }

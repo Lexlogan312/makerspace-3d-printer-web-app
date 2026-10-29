@@ -1,5 +1,6 @@
 import { WarningIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import { PrinterStatusControls } from '../../components/PrinterStatusControls'
 import { Sheet } from '../../components/Sheet'
 import { Progress, StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
@@ -24,12 +25,15 @@ export function PrinterSheet({
   view,
   now,
   staff,
+  canManage = false,
   onClose,
 }: {
   view: PrinterView | null
   now: Date
-  /** Staff extras (signed-in admins only): the print's file name and any connection problem. */
+  /** Staff extras (signed-in admins only): any connection problem. */
   staff?: StaffExtra
+  /** Signed-in staff: quick In service / Reserved / Out of service buttons. */
+  canManage?: boolean
   onClose: () => void
 }) {
   const l = view ? look(view, now) : null
@@ -106,9 +110,9 @@ export function PrinterSheet({
                 </span>
               </Row>
             )}
-            {staff?.job && busy && (
+            {s?.job_name && busy && (
               <Row label="File">
-                <span className="break-all">{staff.job}</span>
+                <span className="break-all">{s.job_name}</span>
               </Row>
             )}
             <Row label="Filament">
@@ -127,6 +131,13 @@ export function PrinterSheet({
             <Row label="Model">Bambu Lab {view.printer.model}</Row>
             <Row label="Last update">{view.lastSeen ? ago(view.lastSeen, now) : 'Never'}</Row>
           </dl>
+
+          {canManage && (
+            <section aria-labelledby="sheet-staff" className="flex flex-col gap-2.5">
+              <h3 id="sheet-staff" className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-3">Staff</h3>
+              <PrinterStatusControls printer={view.printer} />
+            </section>
+          )}
 
         </div>
       )}

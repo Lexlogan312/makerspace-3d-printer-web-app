@@ -15,9 +15,9 @@ export const BACKUP_REFETCH_MS = 5 * 60_000
 
 // Explicit columns: the board only ever asks for what students are allowed to see.
 const PUBLIC_COLUMNS =
-  'id,label,model,maintenance_status,filament_color,filament_color_name,filament_type,' +
+  'id,label,model,maintenance_status,status_note,filament_color,filament_color_name,filament_type,' +
   'status:printer_status(printer_id,gcode_state,mc_percent,mc_remaining_time,layer_num,' +
-  'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at)'
+  'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at,job_name)'
 
 async function fetchFleet(): Promise<PublicPrinter[]> {
   if (isDemo()) return demoFleet()

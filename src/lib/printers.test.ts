@@ -1,7 +1,7 @@
 import { describe as suite, expect, it } from 'vitest'
 import { clock, duration, hoursMinutes } from './format'
 import { look } from './phase'
-import { describe, filterViews, groupViews, loadedColors, sortViews, summarize, STALE_AFTER_MS } from './printers'
+import { describe, filterViews, groupViews, isAvailable, loadedColors, sortViews, summarize, STALE_AFTER_MS } from './printers'
 import type { PrinterStatusRow, PublicPrinter } from './types'
 
 const NOW = new Date('2026-10-05T18:00:00Z')
@@ -66,6 +66,12 @@ suite('describe', () => {
 
   it('lets maintenance override everything', () => {
     expect(describe(printer('A', { gcode_state: 'RUNNING' }, { maintenance_status: 'maintenance' }), NOW).phase).toBe('maintenance')
+  })
+
+  it('shows reserved printers as reserved and unavailable, whatever they are doing', () => {
+    const v = describe(printer('A', { gcode_state: 'IDLE' }, { maintenance_status: 'reserved' }), NOW)
+    expect(v.phase).toBe('reserved')
+    expect(isAvailable(v)).toBe(false)
   })
 
   it('flags a paused print with an error as needing attention, and keeps paused time frozen', () => {

@@ -18,18 +18,21 @@ const COLORS: [string, string][] = [
   ['Orange', '#FD7C18'], ['Sea Green', '#08B690'], ['Red', '#EA140E'], ['Purple', '#603BA0'],
 ]
 
-type Plan = { state: string; remaining?: number; total?: number; online?: boolean; maintenance?: boolean; error?: number }
+type Plan = { state: string; remaining?: number; total?: number; online?: boolean; maintenance?: boolean; reserved?: string; error?: number }
 
-// A believable spread: some open, most printing, a couple finished, one offline, one in service.
+// A believable spread: some open, most printing, a couple finished, one offline, one out of service,
+// one reserved for a class.
 const PLANS: Plan[] = [
   { state: 'IDLE' }, { state: 'RUNNING', remaining: 23, total: 95 }, { state: 'RUNNING', remaining: 104, total: 240 },
   { state: 'FINISH' }, { state: 'RUNNING', remaining: 8, total: 61 }, { state: 'IDLE' },
   { state: 'RUNNING', remaining: 47, total: 130 }, { state: 'PREPARE', remaining: 72, total: 72 },
   { state: 'IDLE' }, { state: 'RUNNING', remaining: 215, total: 380 }, { state: 'IDLE', online: false },
   { state: 'RUNNING', remaining: 34, total: 88 }, { state: 'FAILED', error: 0x0300400c }, { state: 'IDLE', maintenance: true },
-  { state: 'RUNNING', remaining: 156, total: 210 }, { state: 'IDLE' }, { state: 'PAUSE', remaining: 41, total: 120 },
+  { state: 'RUNNING', remaining: 156, total: 210 }, { state: 'IDLE', reserved: 'ENGR 1050, Tue/Thu' }, { state: 'PAUSE', remaining: 41, total: 120 },
   { state: 'RUNNING', remaining: 12, total: 45 }, { state: 'FINISH' }, { state: 'RUNNING', remaining: 66, total: 150 },
 ]
+
+const DEMO_FILES = ['bracket_v3.gcode.3mf', 'gear housing.gcode.3mf', 'Benchy.gcode.3mf', 'phone stand.gcode.3mf', 'cable clip x6.gcode.3mf']
 
 const startedAt = Date.now()
 
@@ -56,7 +59,8 @@ export function demoFleet(now = Date.now()): PublicPrinter[] {
       id: `demo-${i}`,
       label,
       model: 'A1',
-      maintenance_status: plan.maintenance ? 'maintenance' : 'operational',
+      maintenance_status: plan.maintenance ? 'maintenance' : plan.reserved ? 'reserved' : 'operational',
+      status_note: plan.maintenance ? 'Nozzle replacement, back Friday' : (plan.reserved ?? null),
       filament_color: colorHex,
       filament_color_name: colorName,
       filament_type: i === 9 ? 'PETG' : 'PLA',
@@ -75,6 +79,7 @@ export function demoFleet(now = Date.now()): PublicPrinter[] {
         print_error: plan.error ?? 0,
         // Printing printers have a camera photo (demo mode shows an illustration, see lib/snapshots.ts)
         snapshot_at: state === 'RUNNING' || state === 'PAUSE' ? lastSeen.toISOString() : null,
+        job_name: ['RUNNING', 'PREPARE', 'PAUSE'].includes(state) ? DEMO_FILES[i % DEMO_FILES.length] : null,
       },
     }
   })

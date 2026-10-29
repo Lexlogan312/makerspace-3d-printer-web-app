@@ -1,5 +1,6 @@
 import { EyeIcon, EyeSlashIcon, PencilSimpleIcon, PlusIcon, TrashIcon, WifiSlashIcon } from '@phosphor-icons/react'
 import { useMemo, useState, type FormEvent } from 'react'
+import { PrinterStatusControls } from '../../components/PrinterStatusControls'
 import { StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
 import { Banner, Button, Dialog, Field, PageTitle, Select, TextInput } from '../../components/ui'
@@ -11,6 +12,9 @@ import { isWorking, look } from '../../lib/phase'
 import { explain } from '../../lib/supabase'
 import type { DiscoveredPrinter, MaintenanceStatus, StaffPrinter } from '../../lib/types'
 
+/** In service or reserved: either way the relay keeps it connected. */
+const inUse = (p: StaffPrinter) => p.maintenance_status === 'operational' || p.maintenance_status === 'reserved'
+
 const errorText = (e: unknown) => (e instanceof DemoWriteError ? e.message : explain(e as { message?: string; code?: string }))
 
 /* ---------- Relay health ---------- */
@@ -18,8 +22,9 @@ const errorText = (e: unknown) => (e instanceof DemoWriteError ? e.message : exp
 function RelayHealth({ printers, now }: { printers: StaffPrinter[]; now: Date }) {
   const hb = useHeartbeat()
   const active = printers.filter((p) => p.maintenance_status !== 'offline_permanent')
-  const connected = active.filter((p) => describe(p, now).phase !== 'offline' && p.maintenance_status === 'operational').length
-  const operational = active.filter((p) => p.maintenance_status === 'operational').length
+  // Connected = reporting fresh data (checked as if in service, since Reserved changes the phase shown).
+  const connected = active.filter((p) => inUse(p) && describe({ ...p, maintenance_status: 'operational' }, now).phase !== 'offline').length
+  const operational = active.filter(inUse).length
   const last = hb.data ? new Date(hb.data.ts) : null
   const stale = !last || now.getTime() - last.getTime() > 3 * 60_000
 
@@ -114,12 +119,12 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
 function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null; onClose: () => void }) {
   const update = useUpdatePrinter()
   const del = useDeletePrinter()
-  const [state, setState] = useState<{ for: string | null; label: string; status: MaintenanceStatus; code: string }>({ for: null, label: '', status: 'operational', code: '' })
+  const [state, setState] = useState<{ for: string | null; label: string; status: MaintenanceStatus; note: string; code: string }>({ for: null, label: '', status: 'operational', note: '', code: '' })
   const [showCode, setShowCode] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState('')
 
   if (printer && state.for !== printer.id) {
-    setState({ for: printer.id, label: printer.label, status: printer.maintenance_status, code: printer.connection?.access_code ?? '' })
+    setState({ for: printer.id, label: printer.label, status: printer.maintenance_status, note: printer.status_note ?? '', code: printer.connection?.access_code ?? '' })
     setShowCode(false)
     setConfirmDelete('')
     update.reset()
@@ -137,6 +142,7 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
         id: printer.id,
         label: state.label,
         maintenance_status: state.status,
+        status_note: state.note,
         access_code: state.code !== (printer.connection?.access_code ?? '') ? state.code : undefined,
       },
       { onSuccess: onClose },
@@ -155,7 +161,9 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
             hint={
               state.status === 'maintenance'
                 ? 'Students see it as out of service. It stays connected.'
-                : state.status === 'offline_permanent'
+                : state.status === 'reserved'
+                  ? 'Students see it as reserved and not available. It keeps printing and reporting as usual.'
+                  : state.status === 'offline_permanent'
                   ? 'Hidden from students and disconnected. Its print history is kept.'
                   : 'Shown to students with its live status.'
             }
@@ -163,11 +171,25 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
             {(p) => (
               <Select {...p} value={state.status} onChange={(e) => setState({ ...state, status: e.target.value as MaintenanceStatus })}>
                 <option value="operational">In service</option>
+                <option value="reserved">Reserved (for a class, say)</option>
                 <option value="maintenance">Out of service (maintenance)</option>
                 <option value="offline_permanent">Retired</option>
               </Select>
             )}
           </Field>
+          {(state.status === 'reserved' || state.status === 'maintenance') && (
+            <Field label="Note for students (optional)" hint="Shown on the board under the printer's status.">
+              {(p) => (
+                <TextInput
+                  {...p}
+                  value={state.note}
+                  onChange={(e) => setState({ ...state, note: e.target.value })}
+                  maxLength={120}
+                  placeholder={state.status === 'reserved' ? 'ENGR 1050, Tue/Thu' : 'Nozzle replacement, back Friday'}
+                />
+              )}
+            </Field>
+          )}
           <Field label="Access code" hint="Change this only if the code on the printer screen changed." error={codeError}>
             {(p) => (
               <div className="relative">
@@ -273,7 +295,7 @@ export default function FleetPage() {
     [printers, showRetired],
   )
   const retiredCount = printers.filter((p) => p.maintenance_status === 'offline_permanent').length
-  const problems = printers.filter((p) => p.maintenance_status === 'operational' && p.connection?.last_error).length
+  const problems = printers.filter((p) => inUse(p) && p.connection?.last_error).length
   const recentDiscovered = (discovered.data ?? []).filter((d) => now.getTime() - new Date(d.last_seen).getTime() < 15 * 60_000)
 
   return (
@@ -329,6 +351,7 @@ export default function FleetPage() {
                   </Button>
                 </div>
                 <StatusCell p={p} now={now} />
+                {p.maintenance_status !== 'offline_permanent' && <PrinterStatusControls printer={p} />}
                 <ConnectionCell p={p} />
                 {p.current_job?.job_name && <p className="truncate text-[0.8125rem] text-ink-2">Printing {p.current_job.job_name}</p>}
               </li>
@@ -337,7 +360,7 @@ export default function FleetPage() {
 
           {/* Tablet and up: a table. */}
           <div className="hidden overflow-x-auto glass rounded-[var(--radius-tile)] lg:block">
-            <table className="w-full min-w-[880px] text-left">
+            <table className="w-full min-w-[1000px] text-left">
               <thead className="border-b border-line bg-panel-2 text-xs font-medium text-ink-3">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">Name</th>
@@ -356,7 +379,12 @@ export default function FleetPage() {
                       <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{p.label}</span>
                       <span className="block font-mono text-xs font-normal text-ink-3">{p.serial}</span>
                     </th>
-                    <td className="max-w-[16rem] px-4 py-3 align-top"><StatusCell p={p} now={now} /></td>
+                    <td className="min-w-[19.5rem] px-4 py-3 align-top">
+                      <div className="flex flex-col gap-2.5">
+                        <StatusCell p={p} now={now} />
+                        {p.maintenance_status !== 'offline_permanent' && <PrinterStatusControls printer={p} />}
+                      </div>
+                    </td>
                     <td className="max-w-[18rem] px-4 py-3 align-top"><ConnectionCell p={p} /></td>
                     <td className="max-w-[14rem] px-4 py-3 align-top text-sm">
                       {p.current_job?.job_name ? (

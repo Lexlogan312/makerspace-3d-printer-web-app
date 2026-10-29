@@ -30,7 +30,7 @@ export function staffFleet(): StaffPrinter[] {
     },
     current_job:
       p.status && ['RUNNING', 'PREPARE', 'PAUSE'].includes(p.status.gcode_state ?? '')
-        ? { job_name: ['bracket_v3.gcode.3mf', 'gear housing.gcode.3mf', 'Benchy.gcode.3mf', 'phone stand.gcode.3mf'][i % 4], started_at: new Date(Date.now() - (30 + i * 9) * 60000).toISOString() }
+        ? { job_name: p.status.job_name ?? null, started_at: new Date(Date.now() - (30 + i * 9) * 60000).toISOString() }
         : null,
   }))
 }

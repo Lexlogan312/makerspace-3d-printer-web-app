@@ -1,4 +1,4 @@
-import { CheckCircleIcon, FileIcon, WarningCircleIcon, WarningIcon, WifiSlashIcon, WrenchIcon, type Icon } from '@phosphor-icons/react'
+import { CalendarCheckIcon, CheckCircleIcon, FileIcon, WarningCircleIcon, WarningIcon, WifiSlashIcon, WrenchIcon, type Icon } from '@phosphor-icons/react'
 import * as m from 'motion/react-m'
 import { memo, useState, type ReactNode } from 'react'
 import type { StaffExtra } from '../data/staffExtras'
@@ -14,11 +14,13 @@ const STATE: Partial<Record<Phase, { icon: Icon; tint: string; word: string }>> 
   error: { icon: WarningCircleIcon, tint: 'text-alert', word: 'text-alert-ink' },
   offline: { icon: WifiSlashIcon, tint: 'text-idle-ink', word: 'text-ink-2' },
   maintenance: { icon: WrenchIcon, tint: 'text-idle-ink', word: 'text-ink-2' },
+  reserved: { icon: CalendarCheckIcon, tint: 'text-idle-ink', word: 'text-ink-2' },
 }
 
 /**
  * One printer. The board shows them in sections, so each section can use the card it needs:
- * printing printers get the full card (name and filament; time left; progress; when it's done),
+ * printing printers get the full card (name and filament; time left; progress; when it's done;
+ * the file name),
  * every other state a short one (name and filament; an icon and the state; a detail line when
  * there is one). Cards within a section always match, so rows stay level.
  */
@@ -26,7 +28,6 @@ export const PrinterTile = memo(function PrinterTile({
   view,
   now,
   showPhoto = false,
-  staffView = false,
   staff,
   onOpen,
 }: {
@@ -34,8 +35,7 @@ export const PrinterTile = memo(function PrinterTile({
   now: Date
   /** Show the latest camera photo (the board's Photos switch). */
   showPhoto?: boolean
-  /** Signed-in staff: printing cards get a line for the print's file name. */
-  staffView?: boolean
+  /** Staff extras (signed in): a connection problem, shown in place of the file name. */
   staff?: StaffExtra
   onOpen: (id: string) => void
 }) {
@@ -47,6 +47,7 @@ export const PrinterTile = memo(function PrinterTile({
   const { filament_type: type, filament_color: hex } = view.printer
   const photo = showPhoto && !out ? freshSnapshot(view.printer.status?.snapshot_at, now) : null
   const pct = view.progress != null ? Math.round(view.progress) : null
+  const job = view.printer.status?.job_name ?? null
 
   const photoEl = photo ? (
     <img
@@ -128,19 +129,18 @@ export const PrinterTile = memo(function PrinterTile({
 
       <span className="block min-h-4 truncate text-xs leading-4 text-ink-3">{detail}</span>
 
-      {staffView && (
-        <span className="-mt-0.5 flex min-h-[1.0625rem] min-w-0 items-center gap-1.5 border-t border-hair pt-2 text-xs">
-          {problem ??
-            (staff?.job ? (
-              <>
-                <FileIcon size={13} className="shrink-0 text-ink-3" aria-hidden="true" />
-                <span className="truncate text-ink-2" title={staff.job}>
-                  {staff.job}
-                </span>
-              </>
-            ) : null)}
-        </span>
-      )}
+      {/* The file name, on every printing card (kept even when empty, so the cards stay level). */}
+      <span className="-mt-0.5 flex min-h-[1.0625rem] min-w-0 items-center gap-1.5 border-t border-hair pt-2 text-xs">
+        {problem ??
+          (job ? (
+            <>
+              <FileIcon size={13} className="shrink-0 text-ink-3" aria-hidden="true" />
+              <span className="truncate text-ink-2" title={job}>
+                {job}
+              </span>
+            </>
+          ) : null)}
+      </span>
     </Shell>
   )
 })

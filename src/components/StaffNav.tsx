@@ -1,4 +1,4 @@
-import { ChartBarIcon, ClockCounterClockwiseIcon, PrinterIcon, QrCodeIcon, SignOutIcon, SquaresFourIcon } from '@phosphor-icons/react'
+import { ChartBarIcon, ClockCounterClockwiseIcon, PrinterIcon, SignOutIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { NavLink, useNavigate } from 'react-router'
 import { signOut } from '../data/auth'
 
@@ -8,7 +8,6 @@ const NAV = [
   { to: '/staff', label: 'Printers', icon: PrinterIcon, end: true },
   { to: '/staff/analytics', label: 'Analytics', icon: ChartBarIcon, end: false },
   { to: '/staff/history', label: 'History', icon: ClockCounterClockwiseIcon, end: false },
-  { to: '/staff/poster', label: 'Poster', icon: QrCodeIcon, end: false },
 ]
 
 /** In the demo everyone is staff; the board only shows the tabs after someone opens the staff area. */
@@ -32,7 +31,7 @@ export function cameFromDemoStaff() {
 export function StaffNav() {
   return (
     <nav aria-label="Staff">
-      <ul className="grid grid-cols-5 gap-1 sm:flex">
+      <ul className="grid grid-cols-4 gap-1 sm:flex">
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <li key={to} className="min-w-0">
             <NavLink

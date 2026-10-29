@@ -13,6 +13,7 @@ const PILL: Record<Phase, string> = {
   error: 'ring-[color-mix(in_oklab,var(--alert)_55%,transparent)] text-alert-ink',
   offline: 'ring-line-strong text-idle-ink',
   maintenance: 'ring-line-strong text-idle-ink',
+  reserved: 'ring-line-strong text-idle-ink',
 }
 
 /**

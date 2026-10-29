@@ -12,6 +12,7 @@ export type Phase =
   | 'error' //         stopped and needs staff
   | 'offline' //       no signal, or no update for a while
   | 'maintenance' //   staff marked it out of service
+  | 'reserved' //      staff reserved it (for a class, say)
 
 export interface PrinterView {
   printer: PublicPrinter
@@ -40,6 +41,7 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
     lastSeen,
   }
 
+  if (printer.maintenance_status === 'reserved') return { ...base, phase: 'reserved' }
   if (printer.maintenance_status !== 'operational') return { ...base, phase: 'maintenance' }
   if (!s || !lastSeen) return base
   const stale = now.getTime() - lastSeen.getTime() > STALE_AFTER_MS
@@ -69,7 +71,7 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
 /** Free to walk up to and use. */
 export const isAvailable = (v: PrinterView) => v.phase === 'open'
 export const isBusy = (v: PrinterView) => v.phase === 'printing' || v.phase === 'preparing' || v.phase === 'paused'
-export const isOut = (v: PrinterView) => v.phase === 'offline' || v.phase === 'maintenance' || v.phase === 'error'
+export const isOut = (v: PrinterView) => v.phase === 'offline' || v.phase === 'maintenance' || v.phase === 'reserved' || v.phase === 'error'
 
 const PHASE_ORDER: Record<Phase, number> = {
   open: 0,
@@ -77,8 +79,9 @@ const PHASE_ORDER: Record<Phase, number> = {
   printing: 2,
   paused: 3,
   error: 4,
-  offline: 5,
-  maintenance: 6,
+  reserved: 5,
+  offline: 6,
+  maintenance: 7,
 }
 
 const byLabel = (a: PrinterView, b: PrinterView) =>
@@ -172,7 +175,7 @@ export interface ColorOption {
 export function loadedColors(views: PrinterView[]): ColorOption[] {
   const map = new Map<string, ColorOption>()
   for (const v of views) {
-    if (v.phase === 'maintenance') continue
+    if (v.phase === 'maintenance' || v.phase === 'reserved') continue
     const name = v.printer.filament_color_name
     if (!name) continue
     const entry = map.get(name) ?? { name, hex: v.printer.filament_color, count: 0 }

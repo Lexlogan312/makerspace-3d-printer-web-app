@@ -420,3 +420,10 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 - **No "Next to finish" panel:** the Printing section is already ordered by soonest finish, so the schedule would repeat it. The panel, and the filament list, are lg and up only.
 - **Staff bar:** on phones it holds only the tabs. The theme and sign-out sit just below it on the right on every page: in the summary card's corner on the board, at the end of the page-title row on staff pages (passed through the `PageControls` context).
 
+## Printer status for staff (from the technician's questionnaire)
+
+- **Reserved** is a fourth staff-set status next to In service, Out of service and Retired. On the board it sits in the Unavailable section with a calendar-check icon, the gray state word and the staff note as its detail line ("ENGR 1050, Tue/Thu"). Out of service shows its note the same way.
+- **Quick status switch:** a three-option segmented control (In service, Reserved, Out of service) under each printer's status on the staff Printers page and in the printer details for staff. In service applies at once; the other two open a small dialog for an optional note.
+- **File names are public:** every printing card ends with a file line (file icon and name) under a hairline, kept even when empty so the cards stay level. A staff connection problem replaces it for signed-in staff.
+- The door-poster page is gone (QR codes weren't wanted).
+

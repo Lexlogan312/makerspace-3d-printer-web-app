@@ -5,8 +5,8 @@ to see which 3D printers are open, when prints finish, and what filament is load
 in to manage printers and see usage analytics.
 
 - **Public board** (`/`): no login. Phone-first and updates live.
-- **Staff area** (`/staff`): printers (add, rename, maintenance, retire, access codes,
-  connection problems), analytics, print history, and the printable door poster.
+- **Staff area** (`/staff`): printers (add, rename, reserve, out of service, retire, access
+  codes, connection problems), analytics and print history.
 
 The data comes from Supabase, written by the
 [printer relay](https://github.com/Lexlogan312/Makerspace-Printer-Relay-DRAFT) running on the
@@ -45,7 +45,6 @@ which is handy for presentations and staff training.
 3. In **Supabase > Authentication > URL Configuration**, set the **Site URL** to the same
    address and add `https://<your-site>/staff/reset-password` to **Redirect URLs**, so
    password-reset emails work.
-4. Print the door poster from **Staff > Poster** once `VITE_SITE_URL` is set.
 
 ## Database requirements
 
@@ -73,7 +72,7 @@ Staff accounts: create the user under Supabase **Authentication > Users**, then 
 | `src/data/staff.ts` | Staff data: printers, discovery, heartbeats, history, analytics, and changes |
 | `src/data/demo*.ts` | The synthetic demo data (only used in demo mode) |
 | `src/routes/board/` | The public board: counter band, filters, printer tiles, detail sheet |
-| `src/routes/staff/` | Staff pages: printers, analytics, history, door poster, sign in |
+| `src/routes/staff/` | Staff pages: printers, analytics, history, sign in |
 | `src/charts/charts.tsx` | Small chart kit for analytics, each chart with a table view |
 | `src/index.css` | Design tokens (light and dark), fonts, and shared effects |
 

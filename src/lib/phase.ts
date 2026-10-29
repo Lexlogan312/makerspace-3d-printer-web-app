@@ -49,7 +49,15 @@ export function look(v: PrinterView, now: Date): PhaseLook {
         minutesLeft: null, detail: v.lastSeen ? `Last seen ${clock(v.lastSeen, now)}` : null,
       }
     case 'maintenance':
-      return { name: 'Out of service', label: 'Out of service', tone: 'idle', headline: 'Being serviced', minutesLeft: null, detail: 'Staff are working on it' }
+      return {
+        name: 'Out of service', label: 'Out of service', tone: 'idle', headline: 'Being serviced',
+        minutesLeft: null, detail: v.printer.status_note || 'Staff are working on it',
+      }
+    case 'reserved':
+      return {
+        name: 'Reserved', label: 'Reserved', tone: 'idle', headline: 'Reserved by staff',
+        minutesLeft: null, detail: v.printer.status_note || 'Ask makerspace staff',
+      }
   }
 }
 
@@ -66,6 +74,7 @@ export function spoken(v: PrinterView, now: Date): string {
   if (v.progress != null && (v.phase === 'printing' || v.phase === 'preparing')) parts.push(`${Math.round(v.progress)}% done`)
   if (!isWorking(v)) parts.push(l.headline)
   if (l.detail) parts.push(l.detail)
+  if (isWorking(v) && v.printer.status?.job_name) parts.push(`File ${v.printer.status.job_name}`)
   const f = filamentText(v)
   if (f) parts.push(f)
   if (v.printer.status?.snapshot_at && v.phase !== 'offline' && v.phase !== 'maintenance') {
@@ -88,4 +97,5 @@ export const PHASE_FILTER_LABEL: Record<Phase, string> = {
   error: 'Needs attention',
   offline: 'Offline',
   maintenance: 'Out of service',
+  reserved: 'Reserved',
 }

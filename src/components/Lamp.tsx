@@ -2,7 +2,7 @@ import type { Phase } from '../lib/printers'
 
 /**
  * The machine's status lamp. State is carried by form as well as color, so it still reads
- * in grayscale: solid = steady state, ring = paused,
+ * in grayscale: solid = steady state, ring = paused or reserved,
  * struck = not available at all.
  */
 export function Lamp({ phase, size = 10 }: { phase: Phase; size?: number }) {
@@ -18,6 +18,8 @@ export function Lamp({ phase, size = 10 }: { phase: Phase; size?: number }) {
       return <span aria-hidden="true" style={style} className={`${base} border-2 border-busy`} />
     case 'error':
       return <span aria-hidden="true" style={style} className={`${base} bg-alert text-alert`} />
+    case 'reserved':
+      return <span aria-hidden="true" style={style} className={`${base} border-2 border-idle`} />
     case 'offline':
     case 'maintenance':
       return (

@@ -1,6 +1,7 @@
 /** Rows as they come from Supabase (see the relay repo's docs/database.md). */
 
-export type MaintenanceStatus = 'operational' | 'maintenance' | 'offline_permanent'
+/** 'maintenance' is shown as Out of service; 'offline_permanent' as Retired (hidden from students). */
+export type MaintenanceStatus = 'operational' | 'reserved' | 'maintenance' | 'offline_permanent'
 
 export interface PrinterStatusRow {
   printer_id: string
@@ -17,6 +18,8 @@ export interface PrinterStatusRow {
   print_error: number
   /** When the relay last saved a camera photo (printing printers only; see migration 07). */
   snapshot_at?: string | null
+  /** The file name of the print in progress (public, at the technician's request; migration 12). */
+  job_name?: string | null
 }
 
 /** A printer as the public board sees it. */
@@ -25,6 +28,8 @@ export interface PublicPrinter {
   label: string
   model: string
   maintenance_status: MaintenanceStatus
+  /** Shown to students with Reserved or Out of service, e.g. "ENGR 1050, Tue/Thu". */
+  status_note?: string | null
   filament_color: string | null
   filament_color_name: string | null
   filament_type: string | null
