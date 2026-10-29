@@ -444,10 +444,10 @@ export default function FleetPage() {
           <div className="hidden glass rounded-[var(--radius-tile)] lg:block">
             <table className="w-full table-fixed text-left">
               <colgroup>
-                <col className="w-[27%]" />
-                <col className="w-[33%]" />
-                <col className="w-[24%]" />
-                <col className="w-[16%]" />
+                <col className="w-[26%]" />
+                <col className="w-[28%]" />
+                <col className="w-[28%]" />
+                <col className="w-[18%]" />
                 <col className="w-[13.5rem]" />
               </colgroup>
               <thead className="border-b border-line text-xs font-medium text-ink-3">
