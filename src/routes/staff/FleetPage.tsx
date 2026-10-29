@@ -58,6 +58,22 @@ function RelayHealth({ printers, now }: { printers: StaffPrinter[]; now: Date })
 
 /* ---------- Add / edit ---------- */
 
+/** A printer's fixed details as one compact strip of labeled cells (2x2 on phones). */
+function DetailStrip({ items }: { items: [label: string, value: string, mono?: boolean][] }) {
+  return (
+    <dl className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-panel-2 px-3.5 py-2.5 ring-1 ring-inset ring-line sm:flex sm:justify-between">
+      {items.map(([label, value, mono = true]) => (
+        <div key={label} className="flex min-w-0 flex-col gap-0.5">
+          <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</dt>
+          <dd className={`truncate text-[0.8125rem] text-ink ${mono ? 'font-mono' : ''}`} title={value}>
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
 function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: () => void; prefill: DiscoveredPrinter | null }) {
   const add = useAddPrinter()
   const [serial, setSerial] = useState('')
@@ -76,9 +92,9 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
     add.reset()
   }
 
-  const serialError = touched && !/^[0-9A-Z]{10,20}$/i.test(serial.trim()) ? 'Enter the full serial number (letters and digits, on the back of the printer).' : null
-  const labelError = touched && !label.trim() ? 'Give the printer the name on its label.' : null
-  const codeError = touched && !/^[0-9a-zA-Z]{8}$/.test(code.trim()) ? 'The access code is 8 characters, shown on the printer screen.' : null
+  const serialError = touched && !/^[0-9A-Z]{10,20}$/i.test(serial.trim()) ? 'Enter the full serial number (letters and digits).' : null
+  const labelError = touched && !label.trim() ? 'Enter the name on its label.' : null
+  const codeError = touched && !/^[0-9a-zA-Z]{8}$/.test(code.trim()) ? 'It\u2019s 8 characters.' : null
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -91,25 +107,36 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
     <Dialog open={open} onClose={onClose} title="Add a printer">
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {prefill && (
-          <p className="rounded-xl bg-panel-2 p-3 text-sm text-ink-2">
-            Found on the printer network: {prefill.model ?? 'printer'} <span className="font-mono text-ink">{prefill.dev_name}</span> at{' '}
-            <span className="font-mono">{prefill.ip}</span>.
-          </p>
+          <>
+            <p className="-mt-3 text-sm text-ink-2">Found on the printer network.</p>
+            <DetailStrip
+              items={[
+                ['Model', prefill.model ? `Bambu Lab ${prefill.model}` : 'Unknown', false],
+                ['Network name', prefill.dev_name ?? 'Unknown'],
+                ['IP address', prefill.ip ?? 'Unknown'],
+                ['Firmware', prefill.firmware_version ?? 'Unknown'],
+              ]}
+            />
+          </>
         )}
-        <Field label="Serial number" error={serialError}>
+        <Field label="Serial number" hint={prefill ? undefined : 'On the back of the printer.'} error={serialError}>
           {(p) => <TextInput {...p} value={serial} onChange={(e) => setSerial(e.target.value)} autoCapitalize="characters" spellCheck={false} className="font-mono" />}
         </Field>
-        <Field label="Name" hint="Exactly as on the printer's label. Students see this name." error={labelError}>
-          {(p) => <TextInput {...p} value={label} onChange={(e) => setLabel(e.target.value)} maxLength={60} />}
-        </Field>
-        <Field label="Access code" hint="On the printer: Settings > WLAN. Needed for the relay to connect." error={codeError}>
-          {(p) => <TextInput {...p} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoComplete="off" className="font-mono" />}
-        </Field>
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
+          <Field label="Name" hint="As on the printer's label." error={labelError}>
+            {(p) => <TextInput {...p} value={label} onChange={(e) => setLabel(e.target.value)} maxLength={60} />}
+          </Field>
+          <Field label="Access code" hint="Settings > WLAN." error={codeError}>
+            {(p) => <TextInput {...p} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoComplete="off" className="font-mono" />}
+          </Field>
+        </div>
         {add.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(add.error)}</p>}
-        <p className="text-[0.8125rem] text-ink-3">The relay connects within about 30 seconds and fills in the model, firmware and IP.</p>
-        <div className="mt-1 flex justify-end gap-2">
-          <Button variant="quiet" onClick={onClose}>Cancel</Button>
-          <Button type="submit" variant="primary" loading={add.isPending}>Add printer</Button>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">
+          <p className="text-[0.8125rem] text-ink-3">The relay connects within about 30 seconds.</p>
+          <div className="ml-auto flex gap-2">
+            <Button variant="quiet" onClick={onClose}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={add.isPending}>Add printer</Button>
+          </div>
         </div>
       </form>
     </Dialog>
@@ -159,22 +186,14 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
       {printer && (
         <form onSubmit={save} className="flex flex-col gap-4" noValidate>
 
-          {/* The printer's fixed details, as one compact strip. */}
-          <dl className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-panel-2 px-3.5 py-2.5 ring-1 ring-inset ring-line sm:flex sm:justify-between">
-            {[
-              ['Model', `Bambu Lab ${printer.model}`],
+          <DetailStrip
+            items={[
+              ['Model', `Bambu Lab ${printer.model}`, false],
               ['Serial', printer.serial],
               ['IP address', printer.connection?.host ?? 'Not seen yet'],
               ['Firmware', printer.firmware_version ?? 'Unknown'],
-            ].map(([label, value]) => (
-              <div key={label} className="flex min-w-0 flex-col gap-0.5">
-                <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</dt>
-                <dd className={`truncate text-[0.8125rem] text-ink ${label === 'Model' ? '' : 'font-mono'}`} title={value}>
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+            ]}
+          />
 
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
             <Field label="Name" hint="As on the printer's label." error={labelError}>
