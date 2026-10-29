@@ -1,12 +1,11 @@
-import { ChartBarIcon, ClockCounterClockwiseIcon, SignOutIcon, SquaresFourIcon } from '@phosphor-icons/react'
+import { ChartBarIcon, ClockCounterClockwiseIcon, PrinterIcon, SignOutIcon, SquaresFourIcon } from '@phosphor-icons/react'
 import { NavLink, useNavigate } from 'react-router'
 import { signOut } from '../data/auth'
-import { Printer3dIcon } from './Printer3dIcon'
 
 const NAV = [
   // The board students see, with staff extras (file names, connection problems) while signed in.
   { to: '/', label: 'Board', icon: SquaresFourIcon, end: true },
-  { to: '/staff', label: 'Printers', icon: Printer3dIcon, end: true },
+  { to: '/staff', label: 'Printers', icon: PrinterIcon, end: true },
   { to: '/staff/analytics', label: 'Analytics', icon: ChartBarIcon, end: false },
   { to: '/staff/history', label: 'History', icon: ClockCounterClockwiseIcon, end: false },
 ]

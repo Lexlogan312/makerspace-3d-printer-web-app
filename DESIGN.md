@@ -431,6 +431,6 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 
 - **Table:** five columns: Printer (name, with IP and serial in small mono underneath), Status (state pill and time left; a connection problem replaces the detail line in alert-ink), Current job, Filament, and a fixed-width actions column. Model, serial, IP and firmware live in the Edit dialog. Rows tint on hover; retired rows fade to 60%.
 - **Status menu:** in the table and phone cards the quick status switch is a single outlined button showing the current status (icon, label, caret) that opens a small glass menu of In service, Reserved and Out of service. The printer details keep the full three-option switch.
-- **Icons:** Phosphor throughout, except the Printers tab, which uses Material Design Icons' 3D-printer nozzle (outline; solid when active), since Phosphor has no 3D printer. The public sign-in button is Phosphor's sign-in arrow.
-- **App icon and share image:** the white 3D-printer nozzle on ONU orange.
+- **Icons:** Phosphor throughout.
+- **App icon and share image:** the ONU athletics logo (the polar bear over "ONU"), centered on a square; on a white square for iOS and Android's maskable icon.
 

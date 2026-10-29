@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, SignInIcon } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, UserCircleIcon } from '@phosphor-icons/react'
 import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -120,7 +120,7 @@ export default function BoardPage() {
         title="Staff sign in"
         className="grid size-10 place-items-center rounded-full text-ink-2 hover:bg-tint-1 hover:text-ink"
       >
-        <SignInIcon size={20} />
+        <UserCircleIcon size={20} />
       </Link>
     </>
   )

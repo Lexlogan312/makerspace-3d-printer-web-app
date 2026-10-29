@@ -20,7 +20,7 @@ export function AuthShell({
     <main className="mx-auto flex min-h-[100dvh] w-full max-w-[26rem] flex-col justify-center gap-5 px-3 py-[max(1.5rem,env(safe-area-inset-top))] sm:px-0">
       <section className="glass glass-strong flex flex-col gap-6 rounded-[28px] p-6 sm:p-8">
         <Link to="/" className="flex w-fit items-center gap-2.5 rounded-lg">
-          <img src="/icon.svg" alt="" width={32} height={32} className="size-8 rounded-[9px]" />
+          <img src="/icon-192.png" alt="" width={40} height={40} className="size-10 object-contain" />
           <span className="leading-tight">
             <span className="block text-sm font-semibold">Makerspace Printers</span>
             <span className="block text-xs text-ink-3">Ohio Northern University</span>
