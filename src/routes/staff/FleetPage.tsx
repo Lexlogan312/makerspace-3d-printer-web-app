@@ -158,11 +158,6 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
     <Dialog open={Boolean(printer)} onClose={onClose} title={printer ? `Edit ${printer.label}` : 'Edit printer'}>
       {printer && (
         <form onSubmit={save} className="flex flex-col gap-4" noValidate>
-          <p className="-mt-3 text-[0.8125rem] leading-relaxed text-ink-3 sm:truncate">
-            Bambu Lab {printer.model} · <span className="font-mono">{printer.serial}</span> ·{' '}
-            <span className="font-mono">{printer.connection?.host ?? 'no IP yet'}</span> · firmware{' '}
-            <span className="font-mono">{printer.firmware_version ?? 'unknown'}</span>
-          </p>
 
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
             <Field label="Name" hint="As on the printer's label." error={labelError}>
@@ -433,7 +428,9 @@ export default function FleetPage() {
                   <tr key={p.id} className={`transition-colors hover:bg-tint-1 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
                     <th scope="row" className="px-5 py-3.5 align-top font-normal">
                       <span className="block truncate font-semibold text-ink" title={p.label}>{p.label}</span>
-                      <span className="block truncate font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'} · {p.serial}</span>
+                      <span className="block truncate font-mono text-xs text-ink-3" title={`Bambu Lab ${p.model} · firmware ${p.firmware_version ?? 'unknown'}`}>
+                        {p.connection?.host ?? 'No IP yet'} · {p.serial}
+                      </span>
                     </th>
                     <td className="px-4 py-3.5 align-top"><StatusCell p={p} now={now} /></td>
                     <td className="px-4 py-3.5 align-top"><JobCell p={p} now={now} /></td>
