@@ -444,10 +444,10 @@ export default function FleetPage() {
           <div className="hidden glass rounded-[var(--radius-tile)] lg:block">
             <table className="w-full table-fixed text-left">
               <colgroup>
-                <col className="w-[22%]" />
-                <col className="w-[36%]" />
+                <col className="w-[27%]" />
+                <col className="w-[33%]" />
                 <col className="w-[24%]" />
-                <col className="w-[18%]" />
+                <col className="w-[16%]" />
                 <col className="w-[13.5rem]" />
               </colgroup>
               <thead className="border-b border-line text-xs font-medium text-ink-3">
@@ -463,7 +463,7 @@ export default function FleetPage() {
                 {visible.map((p) => (
                   <tr key={p.id} className={`transition-colors hover:bg-tint-1 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
                     <th scope="row" className="px-5 py-3 font-normal">
-                      <span className="block truncate font-semibold text-ink" title={p.label}>{p.label}</span>
+                      <span className="line-clamp-2 font-semibold leading-snug text-ink [overflow-wrap:anywhere]" title={p.label}>{p.label}</span>
                     </th>
                     <td className="px-4 py-3"><StatusCell p={p} now={now} /></td>
                     <td className="px-4 py-3"><JobCell p={p} now={now} /></td>
