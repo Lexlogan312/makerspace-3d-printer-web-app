@@ -307,24 +307,28 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
 
 /* ---------- Page ---------- */
 
-/** State and time left, with the one-line detail; a connection problem shows here in red. */
+/**
+ * One line: the state, time left and its detail ("Done 10:53 PM"). A connection problem replaces the
+ * detail, in red, with the printer's IP (the one time the IP is worth seeing in the table).
+ */
 function StatusCell({ p, now }: { p: StaffPrinter; now: Date }) {
   const v = describe(p, now)
   const l = look(v, now)
   const problem = p.maintenance_status !== 'offline_permanent' ? p.connection?.last_error : null
   return (
-    <span className="flex min-w-0 flex-col items-start gap-1">
-      <span className="flex items-center gap-2">
-        <StatusLine phase={v.phase} label={p.maintenance_status === 'offline_permanent' ? 'Retired' : l.label} />
-        {isWorking(v) && l.minutesLeft != null && <TimeLeft minutes={l.minutesLeft} className="text-base" />}
-      </span>
+    <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+      <StatusLine phase={v.phase} label={p.maintenance_status === 'offline_permanent' ? 'Retired' : l.label} />
+      {isWorking(v) && l.minutesLeft != null && <TimeLeft minutes={l.minutesLeft} className="text-base" />}
       {problem ? (
-        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
+        <span className="flex min-w-0 items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
           <WifiSlashIcon size={15} className="mt-0.5 shrink-0" />
-          {problem}
+          <span>
+            {problem}
+            <span className="font-mono font-normal text-ink-3"> · {p.connection?.host ?? 'no IP yet'}</span>
+          </span>
         </span>
       ) : (
-        l.detail && <span className="block max-w-full truncate text-[0.8125rem] text-ink-3">{l.detail}</span>
+        l.detail && <span className="min-w-0 truncate text-[0.8125rem] text-ink-3">{l.detail}</span>
       )}
     </span>
   )
@@ -423,11 +427,8 @@ export default function FleetPage() {
           <ul className="grid gap-2.5 md:grid-cols-2 md:gap-3 lg:hidden">
             {visible.map((p) => (
               <li key={p.id} className={`flex flex-col gap-3 glass rounded-[var(--radius-tile)] p-4 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="min-w-0">
-                    <span className="block font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</span>
-                    <span className="block font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'}</span>
-                  </span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="min-w-0 font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</span>
                   <RowActions p={p} onEdit={() => setEditing(p)} />
                 </div>
                 <StatusCell p={p} now={now} />
@@ -443,10 +444,10 @@ export default function FleetPage() {
           <div className="hidden glass rounded-[var(--radius-tile)] lg:block">
             <table className="w-full table-fixed text-left">
               <colgroup>
-                <col className="w-[26%]" />
-                <col className="w-[30%]" />
+                <col className="w-[22%]" />
+                <col className="w-[36%]" />
                 <col className="w-[24%]" />
-                <col className="w-[20%]" />
+                <col className="w-[18%]" />
                 <col className="w-[13.5rem]" />
               </colgroup>
               <thead className="border-b border-line text-xs font-medium text-ink-3">
@@ -461,16 +462,13 @@ export default function FleetPage() {
               <tbody className="divide-y divide-line">
                 {visible.map((p) => (
                   <tr key={p.id} className={`transition-colors hover:bg-tint-1 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
-                    <th scope="row" className="px-5 py-3.5 align-top font-normal">
+                    <th scope="row" className="px-5 py-3 font-normal">
                       <span className="block truncate font-semibold text-ink" title={p.label}>{p.label}</span>
-                      <span className="block truncate font-mono text-xs text-ink-3" title={`Bambu Lab ${p.model} · firmware ${p.firmware_version ?? 'unknown'}`}>
-                        {p.connection?.host ?? 'No IP yet'} · {p.serial}
-                      </span>
                     </th>
-                    <td className="px-4 py-3.5 align-top"><StatusCell p={p} now={now} /></td>
-                    <td className="px-4 py-3.5 align-top"><JobCell p={p} now={now} /></td>
-                    <td className="px-4 py-3.5 align-top"><FilamentCell p={p} /></td>
-                    <td className="px-5 py-2.5 align-top"><RowActions p={p} onEdit={() => setEditing(p)} /></td>
+                    <td className="px-4 py-3"><StatusCell p={p} now={now} /></td>
+                    <td className="px-4 py-3"><JobCell p={p} now={now} /></td>
+                    <td className="px-4 py-3"><FilamentCell p={p} /></td>
+                    <td className="px-5 py-2.5"><RowActions p={p} onEdit={() => setEditing(p)} /></td>
                   </tr>
                 ))}
               </tbody>
