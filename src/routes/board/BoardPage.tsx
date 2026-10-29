@@ -1,4 +1,4 @@
-import { ArrowClockwiseIcon, UserCircleIcon } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon, SignInIcon } from '@phosphor-icons/react'
 import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -113,13 +113,14 @@ export default function BoardPage() {
   ) : (
     <>
       <ThemeButton tone="ground" />
+      {/* Straight to sign-in (not /staff), so staff come back to the board afterwards. */}
       <Link
-        to="/staff"
+        to="/staff/login"
         aria-label="Staff sign in"
         title="Staff sign in"
         className="grid size-10 place-items-center rounded-full text-ink-2 hover:bg-tint-1 hover:text-ink"
       >
-        <UserCircleIcon size={20} />
+        <SignInIcon size={20} />
       </Link>
     </>
   )

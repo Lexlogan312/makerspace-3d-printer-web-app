@@ -11,7 +11,8 @@ export default function LoginPage() {
   const { staff } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
-  const from = (location.state as { from?: string } | null)?.from ?? '/staff'
+  // After signing in, staff land on the board (with the staff tabs), unless they were sent here from a staff page.
+  const from = (location.state as { from?: string } | null)?.from ?? '/'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)

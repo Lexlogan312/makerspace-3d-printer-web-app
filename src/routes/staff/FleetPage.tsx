@@ -213,7 +213,17 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
               </div>
             )}
           </Field>
-          {update.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(update.error)}</p>}
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xl bg-panel-2 px-3.5 py-3 text-[0.8125rem]">
+            <dt className="text-ink-3">Model</dt>
+            <dd className="text-ink">Bambu Lab {printer.model}</dd>
+            <dt className="text-ink-3">Serial</dt>
+            <dd className="font-mono text-ink">{printer.serial}</dd>
+            <dt className="text-ink-3">IP address</dt>
+            <dd className="font-mono text-ink">{printer.connection?.host ?? 'Not seen yet'}</dd>
+            <dt className="text-ink-3">Firmware</dt>
+            <dd className="font-mono text-ink">{printer.firmware_version ?? 'Unknown'}</dd>
+          </dl>
+                    {update.isError && <p role="alert" className="text-sm font-medium text-alert-ink">{errorText(update.error)}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="quiet" onClick={onClose}>Cancel</Button>
             <Button type="submit" variant="primary" loading={update.isPending}>Save changes</Button>
@@ -249,34 +259,55 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
 
 /* ---------- Page ---------- */
 
+/** State and time left, with the one-line detail; a connection problem shows here in red. */
 function StatusCell({ p, now }: { p: StaffPrinter; now: Date }) {
   const v = describe(p, now)
   const l = look(v, now)
+  const problem = p.maintenance_status !== 'offline_permanent' ? p.connection?.last_error : null
   return (
     <span className="flex min-w-0 flex-col items-start gap-1">
       <span className="flex items-center gap-2">
-        <StatusLine phase={v.phase} label={l.label} />
+        <StatusLine phase={v.phase} label={p.maintenance_status === 'offline_permanent' ? 'Retired' : l.label} />
         {isWorking(v) && l.minutesLeft != null && <TimeLeft minutes={l.minutesLeft} className="text-base" />}
       </span>
-      {l.detail && <span className="block max-w-full truncate text-[0.8125rem] text-ink-3">{l.detail}</span>}
+      {problem ? (
+        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
+          <WifiSlashIcon size={15} className="mt-0.5 shrink-0" />
+          {problem}
+        </span>
+      ) : (
+        l.detail && <span className="block max-w-full truncate text-[0.8125rem] text-ink-3">{l.detail}</span>
+      )}
     </span>
   )
 }
 
-function ConnectionCell({ p }: { p: StaffPrinter }) {
-  if (p.maintenance_status === 'offline_permanent') return <span className="text-sm text-ink-3">Retired</span>
-  const err = p.connection?.last_error
+function JobCell({ p, now }: { p: StaffPrinter; now: Date }) {
+  if (!p.current_job?.job_name) return <span className="text-sm text-ink-3">–</span>
   return (
-    <span className="min-w-0">
-      {err ? (
-        <span className="flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-alert-ink">
-          <WifiSlashIcon size={16} className="mt-px shrink-0" />
-          {err}
-        </span>
-      ) : (
-        <span className="text-sm text-ink">Connected</span>
-      )}
-      <span className="block font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'}</span>
+    <span className="block min-w-0">
+      <span className="block truncate text-sm text-ink" title={p.current_job.job_name}>{p.current_job.job_name}</span>
+      <span className="block text-xs text-ink-3">started {ago(new Date(p.current_job.started_at), now)}</span>
+    </span>
+  )
+}
+
+function FilamentCell({ p }: { p: StaffPrinter }) {
+  const text = [p.filament_color_name, p.filament_type].filter(Boolean).join(' ') || 'Unknown'
+  return (
+    <span className="flex min-w-0 items-center gap-2 text-sm text-ink-2" title={text}>
+      <Swatch hex={p.filament_color} />
+      <span className="truncate">{text}</span>
+    </span>
+  )
+}
+
+/** The row's actions: the status menu (not for retired printers) and Edit. */
+function RowActions({ p, onEdit }: { p: StaffPrinter; onEdit: () => void }) {
+  return (
+    <span className="flex items-center justify-end gap-1">
+      {p.maintenance_status !== 'offline_permanent' && <PrinterStatusControls printer={p} compact />}
+      <Button variant="quiet" className="w-9 px-0!" onClick={onEdit} icon={<PencilSimpleIcon size={16} />} aria-label={`Edit ${p.label}`} title="Edit" />
     </span>
   )
 }
@@ -343,71 +374,53 @@ export default function FleetPage() {
           {/* Phones: one card per printer. */}
           <ul className="grid gap-2.5 md:grid-cols-2 md:gap-3 lg:hidden">
             {visible.map((p) => (
-              <li key={p.id} className="flex flex-col gap-3 glass rounded-[var(--radius-tile)] p-4">
+              <li key={p.id} className={`flex flex-col gap-3 glass rounded-[var(--radius-tile)] p-4 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <p className="font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</p>
-                  <Button variant="quiet" className="-mr-2 -mt-2 px-3" onClick={() => setEditing(p)} icon={<PencilSimpleIcon size={16} />}>
-                    Edit
-                  </Button>
+                  <span className="min-w-0">
+                    <span className="block font-semibold leading-tight [overflow-wrap:anywhere]">{p.label}</span>
+                    <span className="block font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'}</span>
+                  </span>
+                  <RowActions p={p} onEdit={() => setEditing(p)} />
                 </div>
                 <StatusCell p={p} now={now} />
-                {p.maintenance_status !== 'offline_permanent' && <PrinterStatusControls printer={p} />}
-                <ConnectionCell p={p} />
-                {p.current_job?.job_name && <p className="truncate text-[0.8125rem] text-ink-2">Printing {p.current_job.job_name}</p>}
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-hair pt-3">
+                  <FilamentCell p={p} />
+                  {p.current_job?.job_name && <span className="min-w-0 truncate text-[0.8125rem] text-ink-2">{p.current_job.job_name}</span>}
+                </div>
               </li>
             ))}
           </ul>
 
-          {/* Tablet and up: a table. */}
-          <div className="hidden overflow-x-auto glass rounded-[var(--radius-tile)] lg:block">
-            <table className="w-full min-w-[1000px] text-left">
-              <thead className="border-b border-line bg-panel-2 text-xs font-medium text-ink-3">
+          {/* Wide screens: a table. */}
+          <div className="hidden glass rounded-[var(--radius-tile)] lg:block">
+            <table className="w-full table-fixed text-left">
+              <colgroup>
+                <col className="w-[26%]" />
+                <col className="w-[30%]" />
+                <col className="w-[24%]" />
+                <col className="w-[20%]" />
+                <col className="w-[13.5rem]" />
+              </colgroup>
+              <thead className="border-b border-line text-xs font-medium text-ink-3">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-medium">Name</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Printer</th>
                   <th scope="col" className="px-4 py-3 font-medium">Status</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Connection</th>
                   <th scope="col" className="px-4 py-3 font-medium">Current job</th>
                   <th scope="col" className="px-4 py-3 font-medium">Filament</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Firmware</th>
-                  <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
+                  <th scope="col" className="px-5 py-3"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {visible.map((p) => (
-                  <tr key={p.id} className={p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}>
-                    <th scope="row" className="max-w-[16rem] px-4 py-3 align-top">
-                      <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{p.label}</span>
-                      <span className="block font-mono text-xs font-normal text-ink-3">{p.serial}</span>
+                  <tr key={p.id} className={`transition-colors hover:bg-tint-1 ${p.maintenance_status === 'offline_permanent' ? 'opacity-60' : ''}`}>
+                    <th scope="row" className="px-5 py-3.5 align-top font-normal">
+                      <span className="block truncate font-semibold text-ink" title={p.label}>{p.label}</span>
+                      <span className="block truncate font-mono text-xs text-ink-3">{p.connection?.host ?? 'No IP yet'} · {p.serial}</span>
                     </th>
-                    <td className="min-w-[19.5rem] px-4 py-3 align-top">
-                      <div className="flex flex-col gap-2.5">
-                        <StatusCell p={p} now={now} />
-                        {p.maintenance_status !== 'offline_permanent' && <PrinterStatusControls printer={p} />}
-                      </div>
-                    </td>
-                    <td className="max-w-[18rem] px-4 py-3 align-top"><ConnectionCell p={p} /></td>
-                    <td className="max-w-[14rem] px-4 py-3 align-top text-sm">
-                      {p.current_job?.job_name ? (
-                        <>
-                          <span className="block truncate text-ink" title={p.current_job.job_name}>{p.current_job.job_name}</span>
-                          <span className="block text-xs text-ink-3">started {ago(new Date(p.current_job.started_at), now)}</span>
-                        </>
-                      ) : (
-                        <span className="text-ink-3">None</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 align-top text-sm">
-                      <span className="flex items-center gap-2 whitespace-nowrap text-ink-2">
-                        <Swatch hex={p.filament_color} />
-                        {[p.filament_color_name, p.filament_type].filter(Boolean).join(' ') || 'Unknown'}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 align-top font-mono text-xs text-ink-2">{p.firmware_version ?? 'Unknown'}</td>
-                    <td className="px-2 py-2 text-right align-top">
-                      <Button variant="quiet" className="px-3" onClick={() => setEditing(p)} icon={<PencilSimpleIcon size={16} />}>
-                        Edit<span className="sr-only"> {p.label}</span>
-                      </Button>
-                    </td>
+                    <td className="px-4 py-3.5 align-top"><StatusCell p={p} now={now} /></td>
+                    <td className="px-4 py-3.5 align-top"><JobCell p={p} now={now} /></td>
+                    <td className="px-4 py-3.5 align-top"><FilamentCell p={p} /></td>
+                    <td className="px-5 py-2.5 align-top"><RowActions p={p} onEdit={() => setEditing(p)} /></td>
                   </tr>
                 ))}
               </tbody>
