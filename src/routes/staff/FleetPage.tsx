@@ -159,6 +159,23 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
       {printer && (
         <form onSubmit={save} className="flex flex-col gap-4" noValidate>
 
+          {/* The printer's fixed details, as one compact strip. */}
+          <dl className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-panel-2 px-3.5 py-2.5 ring-1 ring-inset ring-line sm:flex sm:justify-between">
+            {[
+              ['Model', `Bambu Lab ${printer.model}`],
+              ['Serial', printer.serial],
+              ['IP address', printer.connection?.host ?? 'Not seen yet'],
+              ['Firmware', printer.firmware_version ?? 'Unknown'],
+            ].map(([label, value]) => (
+              <div key={label} className="flex min-w-0 flex-col gap-0.5">
+                <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</dt>
+                <dd className={`truncate text-[0.8125rem] text-ink ${label === 'Model' ? '' : 'font-mono'}`} title={value}>
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
             <Field label="Name" hint="As on the printer's label." error={labelError}>
               {(p) => <TextInput {...p} value={state.label} onChange={(e) => setState({ ...state, label: e.target.value })} maxLength={60} />}
