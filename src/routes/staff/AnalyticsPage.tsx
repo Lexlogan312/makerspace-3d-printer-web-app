@@ -61,7 +61,6 @@ function derive(a: AnalyticsData) {
   const failed = a.jobs.reduce((s, r) => s + r.failed, 0)
   const canceled = a.jobs.reduce((s, r) => s + r.canceled, 0)
   const started = a.jobs.reduce((s, r) => s + r.jobs_started, 0)
-  const success = finished + failed ? (finished / (finished + failed)) * 100 : null
 
   // Average busy printers by weekday and hour, over the occurrences of each weekday in the range.
   const occurrences = new Array(8).fill(0)
@@ -85,7 +84,7 @@ function derive(a: AnalyticsData) {
     .filter((r) => r.value > 0 || r.errors > 0)
     .sort((x, y) => y.value - x.value || y.errors - x.errors)
 
-  return { uptime, worstP95, fleetDays, downtimeDays, fleetUtil, printingHours, jobDays, started, finished, failed, canceled, success, busy, perPrinter, filament, reliability }
+  return { uptime, worstP95, fleetDays, downtimeDays, fleetUtil, printingHours, jobDays, started, finished, failed, canceled, busy, perPrinter, filament, reliability }
 }
 
 export default function AnalyticsPage() {
@@ -171,7 +170,7 @@ export default function AnalyticsPage() {
               subtitle="Prints per day, by result"
               figure={{
                 value: `${d.started} prints`,
-                caption: `${d.finished} finished, ${d.failed} failed, ${d.canceled} canceled${d.success == null ? '' : `: ${pct(d.success)} worked (a cancel isn't a failure)`}`,
+                caption: `${d.finished} finished, ${d.failed} failed, ${d.canceled} canceled`,
               }}
               legend={
                 <>
