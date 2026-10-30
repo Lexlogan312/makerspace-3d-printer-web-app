@@ -1,4 +1,6 @@
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
+// The project's base address. Pasting the REST address instead (".../rest/v1") is an easy mistake,
+// and the client adds that part itself, so strip it (and any trailing slash).
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '') || undefined
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 
 if (key?.startsWith('sb_secret_')) {
