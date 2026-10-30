@@ -4,7 +4,10 @@ import { Link, useNavigate } from 'react-router'
 import { Banner, Button, Field, TextInput } from '../../components/ui'
 import { supabase } from '../../lib/supabase'
 
-/** Where the password-reset email lands. Supabase signs the visitor in from the link. */
+/**
+ * Choose a new password: where a password-reset email lands (Supabase signs the visitor in from the
+ * link), and the account menu's Change password for staff who are already signed in.
+ */
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
   const [ready, setReady] = useState(false)
@@ -12,6 +15,7 @@ export default function ResetPasswordPage() {
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => setReady(Boolean(data.session)))
@@ -31,7 +35,8 @@ export default function ResetPasswordPage() {
     const { error } = await supabase.auth.updateUser({ password })
     setBusy(false)
     if (error) return setError(error.message)
-    navigate('/staff', { replace: true })
+    setDone(true)
+    setTimeout(() => navigate('/', { replace: true }), 1500)
   }
 
   return (
@@ -42,6 +47,10 @@ export default function ResetPasswordPage() {
             Request a new reset link
           </Link>
         </Banner>
+      ) : done ? (
+        <Banner inset tone="success" title="Password changed">
+          Taking you back to the board…
+        </Banner>
       ) : (
         <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-4" noValidate>
           <Field label="New password" hint="At least 10 characters." error={tooShort ? 'Use at least 10 characters.' : null}>
@@ -51,9 +60,14 @@ export default function ResetPasswordPage() {
             {(p) => <TextInput {...p} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
           </Field>
           {error && <p role="alert" className="text-sm font-medium text-alert-ink">{error}</p>}
-          <Button type="submit" variant="primary" loading={busy} disabled={!password || tooShort || mismatch || !confirm} className="h-11">
-            Save password
-          </Button>
+          <div className="flex items-center justify-between gap-3">
+            <Link to="/" className="text-sm font-medium text-ink-2 hover:text-ink">
+              Cancel
+            </Link>
+            <Button type="submit" variant="primary" loading={busy} disabled={!password || tooShort || mismatch || !confirm} className="h-11">
+              Save password
+            </Button>
+          </div>
         </form>
       )}
     </AuthShell>

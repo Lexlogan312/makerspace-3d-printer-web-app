@@ -34,7 +34,7 @@ export function TopBar({
   // the staff bar keeps them too.
   if (!nav && !status) return <div className="-my-1 flex justify-end gap-0.5 print:hidden sm:-my-2">{right}</div>
   return (
-    <header className="glass glass-strong glass-blur flex flex-col gap-1.5 rounded-[24px] p-1.5 print:hidden lg:flex-row lg:items-center lg:gap-3 lg:rounded-full">
+    <header className="glass glass-strong glass-blur relative z-30 flex flex-col gap-1.5 rounded-[24px] p-1.5 print:hidden lg:flex-row lg:items-center lg:gap-3 lg:rounded-full">
       <div className={`min-w-0 items-center justify-between gap-2 lg:contents ${rightOnPhones || status ? 'flex' : 'hidden'}`}>
         <div className={`min-w-0 pl-3 lg:order-2 lg:flex-1 ${nav ? 'lg:flex lg:justify-end lg:pl-0' : ''}`}>{status}</div>
         <div className="flex shrink-0 items-center gap-0.5 lg:order-3">{right}</div>

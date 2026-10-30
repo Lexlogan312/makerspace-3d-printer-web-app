@@ -434,3 +434,7 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 - **Icons:** Phosphor throughout.
 - **App icon and share image:** the ONU athletics logo (the polar bear over "ONU"), centered on a square; on a white square for iOS and Android's maskable icon.
 
+## Account menu
+
+Signed-in staff see a user-circle button where Sign out used to be (staff bar, board corner, phone title rows). It opens a small solid menu: "Signed in as" with the email, Change password (opens /staff/reset-password, which works for anyone signed in, not only from a reset email) and Sign out. The menu is solid rather than frosted, because a blur nested inside the frosted top bar can't see past it.
+
