@@ -2,49 +2,79 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { AuthShell } from '../../components/AuthShell'
 import { Link, useNavigate } from 'react-router'
 import { Banner, Button, Field, TextInput } from '../../components/ui'
+import { clearRecovery, isRecovery } from '../../lib/recovery'
 import { supabase } from '../../lib/supabase'
 
 /**
- * Choose a new password: where a password-reset email lands (Supabase signs the visitor in from the
- * link), and the account menu's Change password for staff who are already signed in.
+ * Set a new password, two ways:
+ * - Forgot password: the reset email's link signs the person in (Supabase marks it as a recovery),
+ *   and they choose a new password without the old one.
+ * - Change password (the account menu): they're signed in normally, so they must also give their
+ *   current password, so someone at an unattended signed-in computer can't take the account over.
  */
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
   const [ready, setReady] = useState(false)
+  const [recovery, setRecovery] = useState(isRecovery)
+  const [email, setEmail] = useState<string | null>(null)
+  const [current, setCurrent] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [wrongCurrent, setWrongCurrent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
 
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => setReady(Boolean(data.session)))
+    void supabase.auth.getSession().then(({ data }) => {
+      setReady(Boolean(data.session))
+      setEmail(data.session?.user.email ?? null)
+    })
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
       if (event === 'PASSWORD_RECOVERY' || session) setReady(true)
+      if (session?.user.email) setEmail(session.user.email)
     })
     return () => data.subscription.unsubscribe()
   }, [])
 
   const tooShort = password.length > 0 && password.length < 10
   const mismatch = confirm.length > 0 && confirm !== password
+  const sameAsCurrent = !recovery && password.length > 0 && password === current
+  const missing = !password || !confirm || (!recovery && !current)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (tooShort || mismatch || !password) return
+    if (tooShort || mismatch || sameAsCurrent || missing) return
     setBusy(true)
+    setError(null)
+    setWrongCurrent(false)
+    if (!recovery) {
+      // Check the current password by signing in with it (same account, so nothing else changes).
+      if (!email) {
+        setBusy(false)
+        return setError("Couldn't tell which account is signed in. Sign out and in again, then try once more.")
+      }
+      const check = await supabase.auth.signInWithPassword({ email, password: current })
+      if (check.error) {
+        setBusy(false)
+        return setWrongCurrent(true)
+      }
+    }
     const { error } = await supabase.auth.updateUser({ password })
     setBusy(false)
     if (error) return setError(error.message)
+    clearRecovery()
     setDone(true)
     setTimeout(() => navigate('/', { replace: true }), 1500)
   }
 
   return (
-    <AuthShell title="Choose a new password">
+    <AuthShell title={recovery ? 'Choose a new password' : 'Change your password'}>
       {!ready ? (
-        <Banner inset tone="warning" title="This link has expired or was already used">
+        <Banner inset tone="warning" title="This reset link has expired, or you're signed out">
           <Link to="/staff/login" className="font-medium text-ink underline">
-            Request a new reset link
+            Sign in, or request a new reset link
           </Link>
         </Banner>
       ) : done ? (
@@ -53,7 +83,14 @@ export default function ResetPasswordPage() {
         </Banner>
       ) : (
         <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-4" noValidate>
-          <Field label="New password" hint="At least 10 characters." error={tooShort ? 'Use at least 10 characters.' : null}>
+          {!recovery && (
+            <Field label="Current password" error={wrongCurrent ? "That's not your current password." : null}>
+              {(p) => (
+                <TextInput {...p} type="password" autoComplete="current-password" value={current} onChange={(e) => { setCurrent(e.target.value); setWrongCurrent(false) }} autoFocus />
+              )}
+            </Field>
+          )}
+          <Field label="New password" hint="At least 10 characters." error={tooShort ? 'Use at least 10 characters.' : sameAsCurrent ? "That's the same as your current password." : null}>
             {(p) => <TextInput {...p} type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />}
           </Field>
           <Field label="Type it again" error={mismatch ? "The two passwords don't match." : null}>
@@ -64,7 +101,7 @@ export default function ResetPasswordPage() {
             <Link to="/" className="text-sm font-medium text-ink-2 hover:text-ink">
               Cancel
             </Link>
-            <Button type="submit" variant="primary" loading={busy} disabled={!password || tooShort || mismatch || !confirm} className="h-11">
+            <Button type="submit" variant="primary" loading={busy} disabled={missing || tooShort || mismatch || sameAsCurrent} className="h-11">
               Save password
             </Button>
           </div>

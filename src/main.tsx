@@ -5,15 +5,16 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import './index.css'
 import { router } from './router'
+import { markRecovery } from './lib/recovery'
 import { supabase } from './lib/supabase'
 
 // A password-reset link can land on any page: Supabase sends people to the Site URL when the
 // reset page isn't on its list of allowed redirects. Wherever it lands, go to the page that sets
 // the new password (Supabase has already signed them in from the link).
 supabase.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/staff/reset-password') {
-    void router.navigate('/staff/reset-password', { replace: true })
-  }
+  if (event !== 'PASSWORD_RECOVERY') return
+  markRecovery()
+  if (window.location.pathname !== '/staff/reset-password') void router.navigate('/staff/reset-password', { replace: true })
 })
 
 const queryClient = new QueryClient({
