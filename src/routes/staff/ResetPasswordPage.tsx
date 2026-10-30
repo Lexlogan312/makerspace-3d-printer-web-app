@@ -7,8 +7,8 @@ import { supabase } from '../../lib/supabase'
 
 /**
  * Set a new password, two ways:
- * - Forgot password: the reset email's link signs the person in (Supabase marks it as a recovery),
- *   and they choose a new password without the old one.
+ * - Forgot password, or a new staff member's invitation: the email's link signs the person in, and
+ *   they choose a password without being asked for an old one (see lib/authLanding.ts).
  * - Change password (the account menu): they're signed in normally, so they must also give their
  *   current password, so someone at an unattended signed-in computer can't take the account over.
  */
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthShell title={recovery ? 'Choose a new password' : 'Change your password'}>
+    <AuthShell title={recovery ? 'Choose your password' : 'Change your password'}>
       {!ready ? (
         <Banner inset tone="warning" title="This reset link has expired, or you're signed out">
           <Link to="/staff/login" className="font-medium text-ink underline">

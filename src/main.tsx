@@ -1,3 +1,5 @@
+// First: note an invitation or reset link before the Supabase client clears it from the address.
+import './lib/authLanding'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { StrictMode } from 'react'
@@ -5,16 +7,17 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import './index.css'
 import { router } from './router'
-import { markRecovery } from './lib/recovery'
+import { isRecovery, markRecovery } from './lib/recovery'
 import { supabase } from './lib/supabase'
 
-// A password-reset link can land on any page: Supabase sends people to the Site URL when the
-// reset page isn't on its list of allowed redirects. Wherever it lands, go to the page that sets
-// the new password (Supabase has already signed them in from the link).
-supabase.auth.onAuthStateChange((event) => {
-  if (event !== 'PASSWORD_RECOVERY') return
-  markRecovery()
-  if (window.location.pathname !== '/staff/reset-password') void router.navigate('/staff/reset-password', { replace: true })
+// Password-reset and invitation links can land on any page (Supabase sends people to the Site URL
+// unless the page is on its allowed list). Once the link has signed them in, go to the page that
+// sets the password.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') markRecovery()
+  if (session && isRecovery() && window.location.pathname !== '/staff/reset-password') {
+    void router.navigate('/staff/reset-password', { replace: true })
+  }
 })
 
 const queryClient = new QueryClient({
