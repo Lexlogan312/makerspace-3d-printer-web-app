@@ -125,22 +125,22 @@ export default function AnalyticsPage() {
         <div className={`flex flex-col gap-4 transition-opacity ${dimmed ? 'opacity-60' : ''}`}>
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard
-              title="How busy the printers were"
-              subtitle="Each day, the share of time the printers spent printing (all printers together)"
-              figure={d.fleetUtil == null ? undefined : { value: pct(d.fleetUtil), caption: `of the time, ${Math.round(d.printingHours)} hours of printing in all` }}
+              title="Printer usage"
+              subtitle="Percent of the day spent printing, across all printers"
+              figure={d.fleetUtil == null ? undefined : { value: pct(d.fleetUtil), caption: `average, ${Math.round(d.printingHours)} printing hours in total` }}
               table={{ columns: ['Day', 'Utilization'], rows: d.fleetDays.map((r) => [dayLabel(r.x), pct(r.values.util)]) }}
             >
               <Columns data={d.fleetDays} series={[{ key: 'util', label: 'Utilization', color: 'var(--series-amber)' }]} xLabel={dayLabel} format={pct} />
             </ChartCard>
             <ChartCard
               title="Relay uptime"
-              subtitle="Minutes each day the board wasn't getting updates from the printers"
+              subtitle="Minutes per day the board was out of date"
               figure={
                 d.uptime == null
                   ? { value: 'No data yet' }
                   : {
                       value: `${fixed(d.uptime, d.uptime > 99.9 ? 2 : 1)}% up`,
-                      caption: d.worstP95 == null ? undefined : `almost every update reached the board within ${fixed(d.worstP95 / 1000)} s`,
+                      caption: d.worstP95 == null ? undefined : `updates reach the board within ${fixed(d.worstP95 / 1000)} s`,
                     }
               }
               table={{ columns: ['Day', 'Minutes down'], rows: d.downtimeDays.map((r) => [dayLabel(r.x), Math.round(r.values.down)]) }}
@@ -156,7 +156,7 @@ export default function AnalyticsPage() {
 
           <ChartCard
             title="Busiest times"
-            subtitle="How many printers were printing at each hour of the week, on average"
+            subtitle="Average printers in use, by day and hour"
             table={{
               columns: ['Day', ...Array.from({ length: 24 }, (_, h) => `${h}:00`)],
               rows: d.busy.map((row, i) => [WEEKDAYS[i], ...row.map((v) => fixed(v))]),
@@ -168,7 +168,7 @@ export default function AnalyticsPage() {
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartCard
               title="Print outcomes"
-              subtitle="Prints started each day, by how they ended"
+              subtitle="Prints per day, by result"
               figure={{
                 value: `${d.started} prints`,
                 caption: `${d.finished} finished, ${d.failed} failed, ${d.canceled} canceled${d.success == null ? '' : `: ${pct(d.success)} worked (a cancel isn't a failure)`}`,
