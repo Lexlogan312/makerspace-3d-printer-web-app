@@ -426,6 +426,7 @@ Native dialog elements over a cool 32% scrim with a 6px blur. Printer details op
 - **Quick status switch:** a three-option segmented control (In service, Reserved, Out of service) under each printer's status on the staff Printers page and in the printer details for staff. In service applies at once; the other two open a small dialog for an optional note.
 - **File names are public:** every printing card ends with a file line (file icon and name) under a hairline, kept even when empty so the cards stay level. A staff connection problem replaces it for signed-in staff.
 - The door-poster page is gone (QR codes weren't wanted).
+- **Request to reserve:** students (not staff) see a "Need this printer?" section at the bottom of the printer details with one full-width glass button. It opens a dialog in the Add printer style: Your name, then Date (native date picker) and Time (optional) side by side (stacked on phones), Class or project (optional), Message (optional), and a divided footer with Cancel / Open email. Name and date are required. Open email opens the student's email app with the request written out ("3D Printer Reservation Request: <printer>"); the footer then swaps to a one-line note ("Email app didn't open? Copy the message and send it to <address>.") and Copy address / Copy message chips, for computers with no email app, and Done. The address comes from VITE_RESERVATION_EMAIL; without it the section is hidden.
 
 ## Staff Printers table and icons
 

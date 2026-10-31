@@ -8,6 +8,7 @@ import type { StaffExtra } from '../../data/staffExtras'
 import { ago, clock, duration } from '../../lib/format'
 import { filamentText, isWorking, look } from '../../lib/phase'
 import { CameraSnapshot } from './CameraSnapshot'
+import { RequestPrinter } from './RequestPrinter'
 import { freshSnapshot, useWatchPrinter } from '../../lib/snapshots'
 import type { PrinterView } from '../../lib/printers'
 
@@ -131,6 +132,9 @@ export function PrinterSheet({
             <Row label="Model">Bambu Lab {view.printer.model}</Row>
             <Row label="Last update">{view.lastSeen ? ago(view.lastSeen, now) : 'Never'}</Row>
           </dl>
+
+          {/* Staff manage printers themselves, so they get the status switch instead. */}
+          {!canManage && <RequestPrinter printer={view.printer.label} />}
 
           {canManage && (
             <section aria-labelledby="sheet-staff" className="flex flex-col gap-2.5">

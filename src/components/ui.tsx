@@ -1,6 +1,6 @@
 import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon, XIcon } from '@phosphor-icons/react'
 import { PageControls } from './pageControls'
-import { useContext, useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react'
+import { useContext, useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 /*
   Staff-area controls. Corner rule: cards 20px, dialogs 24px, insets 12px, inputs 10px,
@@ -81,6 +81,10 @@ const control =
 
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${control} ${props.className ?? ''}`} />
+}
+
+export function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea {...props} className={`${control} h-auto min-h-24 resize-y py-2.5 leading-snug ${props.className ?? ''}`} />
 }
 
 export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
