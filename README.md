@@ -6,7 +6,7 @@ request a reservation. Staff sign in to manage printers and view usage analytics
 history.
 
 Live at **https://onu-3dprint.vercel.app**. The data is written to Supabase by the
-[printer relay](https://github.com/Lexlogan312/Makerspace-Printer-Relay-DRAFT) running in the
+[printer relay](https://github.com/Lexlogan312/Makerspace-Printer-Relay) running in the
 makerspace.
 
 ## Features
