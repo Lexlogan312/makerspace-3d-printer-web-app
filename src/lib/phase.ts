@@ -32,10 +32,10 @@ export function look(v: PrinterView, now: Date): PhaseLook {
     case 'paused':
       return {
         name: 'Paused', label: 'Paused', tone: 'busy', headline: 'Waiting to resume', minutesLeft: left,
-        detail: v.progress != null ? `Paused at ${Math.round(v.progress)}%` : null,
+        detail: v.error?.category === 'loading' ? v.error.label : v.progress != null ? `Paused at ${Math.round(v.progress)}%` : null,
       }
     case 'error':
-      return { name: 'Needs attention', label: 'Needs attention', tone: 'alert', headline: 'Stopped with an error', minutesLeft: null, detail: 'Ask makerspace staff' }
+      return { name: 'Needs attention', label: 'Needs attention', tone: 'alert', headline: 'Stopped with an error', minutesLeft: null, detail: v.error?.label ?? 'Ask makerspace staff' }
     case 'offline':
       return {
         name: 'Offline', label: 'Offline', tone: 'idle', headline: 'No signal',

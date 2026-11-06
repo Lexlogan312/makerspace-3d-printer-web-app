@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { localDay } from '../lib/format'
 import { explain, supabase } from '../lib/supabase'
 import type { DiscoveredPrinter, Heartbeat, MaintenanceStatus, PrintJob, PrinterStatusRow, StaffPrinter } from '../lib/types'
+import { loadErrorCodes } from './errorCodes'
 import { BACKUP_REFETCH_MS, FLEET_KEY } from './fleet'
 
 /* ---------- Printers ---------- */
@@ -17,6 +18,7 @@ async function fetchStaffFleet(): Promise<StaffPrinter[]> {
   const [printers, jobs] = await Promise.all([
     supabase.from('printers').select(STAFF_COLUMNS).order('label'),
     supabase.from('print_jobs').select('printer_id,job_name,started_at').is('ended_at', null),
+    loadErrorCodes(),
   ])
   if (printers.error) throw printers.error
   if (jobs.error) throw jobs.error
@@ -143,7 +145,7 @@ async function fetchJobs(filters: JobFilters, limit: number): Promise<PrintJob[]
   if (filters.printerId) q = q.eq('printer_id', filters.printerId)
   if (filters.outcome === 'in_progress') q = q.is('ended_at', null)
   else if (filters.outcome) q = q.eq('outcome', filters.outcome)
-  const { data, error } = await q
+  const [{ data, error }] = await Promise.all([q, loadErrorCodes()])
   if (error) throw error
   return data ?? []
 }
@@ -166,7 +168,7 @@ export interface AnalyticsData {
   busy: { day: string; weekday: number; hour: number; busy_printers: number }[]
   jobs: { day: string; printer_label: string; jobs_started: number; finished: number; failed: number; canceled: number; unknown: number; in_progress: number; avg_finished_minutes: number | null }[]
   filament: { day: string; filament_type: string; color_name: string; jobs: number; printing_hours: number }[]
-  reliability: { day: string; printer_label: string; offline_hours: number; errors: number }[]
+  reliability: { day: string; printer_label: string; offline_hours: number; errors: number; filament_problems: number }[]
 }
 
 function dayList(rangeDays: number, today = new Date()): string[] {
@@ -197,7 +199,7 @@ async function fetchAnalytics(rangeDays: number): Promise<AnalyticsData> {
     get('busy_hours_daily', 'day,weekday,hour,busy_printers'),
     get('print_jobs_daily', 'day,printer_label,jobs_started,finished,failed,canceled,unknown,in_progress,avg_finished_minutes'),
     get('filament_usage_daily', 'day,filament_type,color_name,jobs,printing_hours'),
-    get('printer_reliability_daily', 'day,printer_label,offline_hours,errors'),
+    get('printer_reliability_daily', 'day,printer_label,offline_hours,errors,filament_problems'),
   ])
   return {
     days,
@@ -224,7 +226,7 @@ async function fetchAnalytics(rangeDays: number): Promise<AnalyticsData> {
       avg_finished_minutes: numOrNull(r.avg_finished_minutes),
     })),
     filament: filament.map((r) => ({ day: String(r.day), filament_type: String(r.filament_type), color_name: String(r.color_name), jobs: num(r.jobs), printing_hours: num(r.printing_hours) })),
-    reliability: reliability.map((r) => ({ day: String(r.day), printer_label: String(r.printer_label), offline_hours: num(r.offline_hours), errors: num(r.errors) })),
+    reliability: reliability.map((r) => ({ day: String(r.day), printer_label: String(r.printer_label), offline_hours: num(r.offline_hours), errors: num(r.errors), filament_problems: num(r.filament_problems) })),
   }
 }
 

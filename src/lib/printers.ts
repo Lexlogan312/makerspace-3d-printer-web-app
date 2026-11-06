@@ -1,3 +1,4 @@
+import { errorInfo, type ErrorInfo } from './errors'
 import type { PublicPrinter } from './types'
 
 /**
@@ -22,11 +23,12 @@ export interface PrinterView {
   finishAt: Date | null
   progress: number | null // 0-100
   lastSeen: Date | null
+  /** Why a paused printer stopped (an error, or someone loading filament). */
+  error: ErrorInfo | null
 }
 
 /** The relay re-sends every printer at least every 30 s, so older than this means trouble. */
 export const STALE_AFTER_MS = 3 * 60 * 1000
-const CANCELED_ERROR = 0x0300400c // a canceled print, not a fault
 const ACTIVE = new Set(['PREPARE', 'SLICING', 'RUNNING'])
 
 export function describe(printer: PublicPrinter, now: Date): PrinterView {
@@ -39,6 +41,7 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
     finishAt: null,
     progress: null,
     lastSeen,
+    error: null,
   }
 
   if (printer.maintenance_status === 'reserved') return { ...base, phase: 'reserved' }
@@ -48,7 +51,7 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
   if (!s.is_online || stale) return base
 
   const state = (s.gcode_state ?? '').toUpperCase()
-  const error = s.print_error ?? 0
+  const error = errorInfo(s.print_error)
 
   if (state === 'RUNNING' || state === 'PREPARE' || state === 'SLICING' || state === 'PAUSE') {
     const elapsedMin = (now.getTime() - lastSeen.getTime()) / 60000
@@ -59,9 +62,11 @@ export function describe(printer: PublicPrinter, now: Date): PrinterView {
     const finishAt =
       remaining == null || state === 'PAUSE' ? null : new Date(lastSeen.getTime() + remaining * 60000)
     const progress = s.mc_percent == null ? null : Math.max(0, Math.min(100, s.mc_percent))
+    // A pause with an error needs attention, unless it's someone loading filament or a cancel.
+    const fault = state === 'PAUSE' && error != null && error.category !== 'loading' && error.category !== 'canceled'
     const phase: Phase =
-      state === 'PAUSE' ? (error && error !== CANCELED_ERROR ? 'error' : 'paused') : ACTIVE.has(state) && state !== 'RUNNING' ? 'preparing' : 'printing'
-    return { ...base, phase, minutesLeft, finishAt, progress }
+      state === 'PAUSE' ? (fault ? 'error' : 'paused') : ACTIVE.has(state) && state !== 'RUNNING' ? 'preparing' : 'printing'
+    return { ...base, phase, minutesLeft, finishAt, progress, error: state === 'PAUSE' ? error : null }
   }
 
   // Idle, finished, failed and canceled all mean the machine is free.

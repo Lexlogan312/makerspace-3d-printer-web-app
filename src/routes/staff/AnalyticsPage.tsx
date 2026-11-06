@@ -79,12 +79,22 @@ function derive(a: AnalyticsData) {
 
   const offline = sumBy(a.reliability, (r) => r.printer_label, (r) => r.offline_hours)
   const errors = sumBy(a.reliability, (r) => r.printer_label, (r) => r.errors)
-  const reliability = [...new Set([...offline.keys(), ...errors.keys()])]
-    .map((label) => ({ label, value: offline.get(label) ?? 0, errors: errors.get(label) ?? 0 }))
-    .filter((r) => r.value > 0 || r.errors > 0)
+  const filamentProblems = sumBy(a.reliability, (r) => r.printer_label, (r) => r.filament_problems)
+  const reliability = [...new Set([...offline.keys(), ...errors.keys(), ...filamentProblems.keys()])]
+    .map((label) => ({ label, value: offline.get(label) ?? 0, errors: errors.get(label) ?? 0, filament: filamentProblems.get(label) ?? 0 }))
+    .filter((r) => r.value > 0 || r.errors > 0 || r.filament > 0)
     .sort((x, y) => y.value - x.value || y.errors - x.errors)
 
   return { uptime, worstP95, fleetDays, downtimeDays, fleetUtil, printingHours, jobDays, started, finished, failed, canceled, busy, perPrinter, filament, reliability }
+}
+
+/** ", 2 errors, 1 filament problem" after a printer's offline hours. */
+function problemNote(errors: number, filament: number): string | undefined {
+  const parts = [
+    errors ? `${errors} error${errors === 1 ? '' : 's'}` : null,
+    filament ? `${filament} filament problem${filament === 1 ? '' : 's'}` : null,
+  ].filter(Boolean)
+  return parts.length ? `, ${parts.join(', ')}` : undefined
 }
 
 export default function AnalyticsPage() {
@@ -221,12 +231,12 @@ export default function AnalyticsPage() {
             </ChartCard>
             <ChartCard
               title="Printer problems"
-              subtitle="Hours each printer was offline, and how many errors it had"
-              table={{ columns: ['Printer', 'Hours offline', 'Errors'], rows: d.reliability.map((r) => [r.label, fixed(r.value), r.errors]) }}
+              subtitle="Hours each printer was offline, its errors, and filament that ran out or jammed"
+              table={{ columns: ['Printer', 'Hours offline', 'Printer errors', 'Filament problems'], rows: d.reliability.map((r) => [r.label, fixed(r.value), r.errors, r.filament]) }}
             >
               {d.reliability.length ? (
                 <HBars
-                  rows={d.reliability.map((r) => ({ label: r.label, value: r.value, note: r.errors ? `, ${r.errors} error${r.errors === 1 ? '' : 's'}` : undefined }))}
+                  rows={d.reliability.map((r) => ({ label: r.label, value: r.value, note: problemNote(r.errors, r.filament) }))}
                   format={hours}
                   color="var(--ink-3)"
                   limit={8}

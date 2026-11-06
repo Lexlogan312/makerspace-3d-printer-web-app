@@ -88,6 +88,13 @@ export function PrinterSheet({
                 {l.detail && <p className="text-sm text-ink-2">{l.detail}</p>}
               </>
             )}
+            {/* Staff get the printer's own explanation of the error, and its code. */}
+            {canManage && view.error && view.phase === 'error' && (
+              <p className="text-xs leading-5 text-ink-3">
+                <span className="font-mono">{view.error.code}</span>
+                {view.error.details && <> · {view.error.details}</>}
+              </p>
+            )}
           </div>
 
           {staff?.problem && (

@@ -3,6 +3,7 @@ import { Swatch } from '../../components/Swatch'
 import { Banner, Button, PageTitle, Select } from '../../components/ui'
 import { JOBS_PAGE, useJobs, useStaffFleet, type JobFilters } from '../../data/staff'
 import { filamentName } from '../../lib/filament'
+import { errorInfo } from '../../lib/errors'
 import { dateTime, duration } from '../../lib/format'
 import { useNow } from '../../lib/hooks'
 import { explain } from '../../lib/supabase'
@@ -15,18 +16,19 @@ const OUTCOME: Record<string, { label: string; className: string }> = {
   unknown: { label: 'Unknown', className: 'text-ink-3' },
 }
 
-function errorCode(code: number) {
-  const hex = code.toString(16).toUpperCase().padStart(8, '0')
-  return `${hex.slice(0, 4)}-${hex.slice(4)}`
-}
-
 function Outcome({ job }: { job: PrintJob }) {
   if (!job.ended_at) return <span className="font-medium text-busy-ink">Printing</span>
   const o = OUTCOME[job.outcome ?? 'unknown']
+  // Why a failed print stopped, with Bambu's full explanation on hover.
+  const why = job.outcome === 'failed' ? errorInfo(job.print_error) : null
   return (
     <span className={o.className}>
       {o.label}
-      {job.outcome === 'failed' && job.print_error ? <span className="ml-1 font-mono text-xs text-ink-3">{errorCode(job.print_error)}</span> : null}
+      {why && (
+        <span className="block text-xs font-normal text-ink-3" title={[why.code, why.details].filter(Boolean).join(': ')}>
+          {why.label}
+        </span>
+      )}
     </span>
   )
 }

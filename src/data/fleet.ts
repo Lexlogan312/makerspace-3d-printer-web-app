@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { supabase } from '../lib/supabase'
+import { loadErrorCodes } from './errorCodes'
 import type { PrinterStatusRow, PublicPrinter } from '../lib/types'
 
 export const FLEET_KEY = ['fleet'] as const
@@ -18,11 +19,10 @@ const PUBLIC_COLUMNS =
   'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at,job_name)'
 
 async function fetchFleet(): Promise<PublicPrinter[]> {
-  const { data, error } = await supabase
-    .from('printers')
-    .select(PUBLIC_COLUMNS)
-    .neq('maintenance_status', 'offline_permanent')
-    .order('label')
+  const [{ data, error }] = await Promise.all([
+    supabase.from('printers').select(PUBLIC_COLUMNS).neq('maintenance_status', 'offline_permanent').order('label'),
+    loadErrorCodes(),
+  ])
   if (error) throw error
   return (data ?? []).map((row) => {
     const r = row as unknown as PublicPrinter & { status: PrinterStatusRow | PrinterStatusRow[] | null }
