@@ -1,0 +1,22 @@
+# Checks every push and pull request: types, tests, lint and a production build. A red ✗ on
+# GitHub means a change broke something. (Vercel deploys separately; this doesn't block it.)
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

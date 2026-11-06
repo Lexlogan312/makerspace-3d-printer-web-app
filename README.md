@@ -1,89 +1,97 @@
 # ONU Makerspace 3D Printer Dashboard
 
-The live printer board for the ONU Makerspace. Students open it on their phones to see which 3D
-printers are open, when prints finish, what filament is loaded, and the latest camera photo, and
-can ask staff to reserve a printer. Staff sign in to manage printers and see usage analytics.
+A web app showing the live state of the ONU Makerspace's 3D printers. Students see which
+printers are open, when prints finish, the loaded filament and recent camera photos, and can
+request a reservation. Staff sign in to manage printers and view usage analytics and print
+history.
 
-- **Public board** (`/`): no login, phone-first, updates live.
-- **Staff area** (`/staff`): Printers (add, rename, reserve, out of service, retire, access
-  codes, connection problems), Analytics and History. Signed-in staff also see the board with
-  file-name and connection details, and quick status buttons.
+Live at **https://onu-3dprint.vercel.app**. The data is written to Supabase by the
+[printer relay](https://github.com/Lexlogan312/Makerspace-Printer-Relay-DRAFT) running in the
+makerspace.
 
-The data comes from Supabase, written by the
-[printer relay](https://github.com/Lexlogan312/Makerspace-Printer-Relay-DRAFT) running on the
-Raspberry Pi in the makerspace. This app only ever uses the **publishable** key; the database's
-access rules decide what the public and staff can read and change.
+## Features
 
-## Run it locally
+**Public board** (`/`, no sign-in)
+- Printers grouped as Open, Printing and Unavailable, with time left, progress and file name
+- Filters by status and filament color, and search
+- Printer details with the latest camera photo
+- Reservation requests, sent to staff by email from the student's mail app
+
+**Staff area** (`/staff`, sign-in required)
+- **Printers:** add, rename, change access codes, retire or delete; set In service, Reserved or
+  Out of service with a note for students; see connection problems
+- **Analytics:** printer usage, busy hours, prints by outcome, relay uptime (up to 90 days)
+- **History:** every print, filterable by printer and outcome
+
+## Tech stack
+
+React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, and Supabase
+(database, authentication, Realtime). Hosted on Vercel.
+
+## Getting started
+
+Requires Node.js 22.12 or later.
 
 ```bash
 npm install
-cp .env.example .env.local     # then fill in the values
-npm run dev                    # http://localhost:5173
+cp .env.example .env.local   # fill in the values below
+npm run dev                  # http://localhost:5173
 ```
 
-The app always shows the real printers from Supabase. Without the Supabase values it shows a "Not
-connected yet" page instead of the board.
-
-| Command | What it does |
+| Command | Description |
 |---|---|
-| `npm run dev` | Development server with hot reload |
-| `npm test` | Unit tests (Vitest): the printer state rules and formatting |
+| `npm run dev` | Development server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm test` | Unit tests (Vitest) |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | Lint (oxlint) |
-| `npm run build` | Production build into `dist/` |
 
-## Deploy on Vercel
+## Configuration
 
-1. Import this repository into Vercel. It detects Vite. `vercel.json` adds the single-page-app
-   rewrite, security headers, and long caching for built files.
-2. In **Project Settings > Environment Variables**, add:
-   - `VITE_SUPABASE_URL`: Supabase > Project Settings > Data API > Project URL
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`: Supabase > Project Settings > API Keys > **Publishable** key
-     (`sb_publishable_...`). Never the secret key; the app refuses to start with one.
-   - `VITE_SITE_URL`: the site's public address, e.g. `https://onu-3dprint.vercel.app`
-   - `VITE_RESERVATION_EMAIL`: where students' reservation requests go. Leave it out to hide
-     the Request to reserve button.
+Set these in `.env.local` for development and in Vercel under **Settings → Environment
+Variables** for production.
 
-   Vercel only reads these when it builds, so redeploy after changing one.
-3. In **Supabase > Authentication > URL Configuration**, set the **Site URL** to the same
-   address and add `https://<your-site>/staff/reset-password` to **Redirect URLs**, so
-   invitation and password-reset emails work.
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_SUPABASE_URL` | Yes | Supabase → Project Settings → Data API → Project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes | The **publishable** key (`sb_publishable_…`) |
+| `VITE_SITE_URL` | Yes | The site's public address, used in password emails |
+| `VITE_RESERVATION_EMAIL` | No | Where reservation requests go. If unset, the request button is hidden. |
 
-## Database
+## Deployment
 
-Run the relay repo's `sql/schema.sql` in the Supabase SQL Editor; it sets up everything this app
-needs. The relay's `docs/database.md` lists every table and who can read and write it.
+1. Import the repository into Vercel.
+2. Add the environment variables above.
+3. In Supabase → **Authentication → URL Configuration**, set the **Site URL** to the site's
+   address and add `https://<site>/staff/reset-password` to **Redirect URLs**.
 
-**Staff accounts:** invite the person under Supabase **Authentication > Users**. The invitation
-link takes them straight to choosing a password. Then make them staff in the SQL Editor:
+Every push to `main` deploys automatically.
+
+## Database and access
+
+The database is created by the relay repository's `sql/schema.sql`; its `docs/database.md`
+describes each table. This app uses only the publishable key, and Supabase row-level security
+enforces what the public and staff can read and change.
+
+**Adding a staff member:** invite them in Supabase under **Authentication → Users** (the email
+link takes them straight to choosing a password), then run in the SQL Editor:
 
 ```sql
 insert into public.admins (user_id) select id from auth.users where email = '<their email>';
 ```
 
-Signed-in staff can change their password from the account menu (it asks for the current one);
-"Forgot password" on the sign-in page emails a reset link.
+Staff can change their password from the account menu; **Forgot password** on the sign-in page
+sends a reset link.
 
-## How it's organized
+## Project structure
 
-| Path | What it is |
-|---|---|
-| `src/lib/printers.ts` | The rules: what state each printer is in (open, printing, paused, offline…), ordering, counts |
-| `src/lib/phase.ts` | How each state is shown: the label, the detail line, what screen readers hear |
-| `src/lib/filament.ts` | Filament color names; keep in step with the relay's `FILAMENT_COLORS` |
-| `src/lib/snapshots.ts` | Camera photos, and telling the relay who's watching (Realtime Presence) |
-| `src/lib/hooks.ts` | Small shared hooks (current time, closing menus, dialogs) |
-| `src/data/fleet.ts` | Loads the public board and keeps it live with Supabase Realtime |
-| `src/data/staff*.ts` | Staff data and changes, kept live with Realtime |
-| `src/data/auth.ts` | Sign-in state and who's staff |
-| `src/routes/board/` | The public board: summary, filters, printer cards, details sheet, reservation requests |
-| `src/routes/staff/` | Staff pages: Printers, Analytics, History, sign in, password |
-| `src/components/` | Shared pieces: cards, status, buttons and fields (`ui.tsx`), charts, sheets, menus |
-| `src/index.css` | Design tokens (light and dark), fonts and shared effects |
-
-`DESIGN.md` explains the look and its rules; read it before changing the UI.
-
-## Fonts
-
-Geist and Geist Mono (SIL Open Font License), bundled from npm.
+```
+src/
+  routes/board/     public board, printer details, reservation request
+  routes/staff/     Printers, Analytics, History, sign-in and password pages
+  components/       shared UI (cards, status, buttons and fields, charts, dialogs)
+  data/             Supabase queries and Realtime subscriptions
+  lib/              printer state rules, formatting, Supabase client, configuration
+  index.css         design tokens for light and dark themes
+DESIGN.md           visual design rules; read before changing the UI
+```
