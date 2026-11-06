@@ -2,16 +2,15 @@ import { ArrowClockwiseIcon, UserCircleIcon } from '@phosphor-icons/react'
 import { LayoutGroup } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
-import { DataModeToggle } from '../../components/DataModeToggle'
 import { AppWindow, Panel, TopBar } from '../../components/AppWindow'
-import { cameFromDemoStaff, SignOutButton, StaffNav } from '../../components/StaffNav'
-import { ThemeButton } from '../../components/SiteHeader'
+import { PrinterTile, TileSkeleton } from '../../components/PrinterTile'
+import { StaffControls, StaffNav } from '../../components/StaffNav'
+import { ThemeButton } from '../../components/ThemeButton'
 import { useIsAdmin, useSession } from '../../data/auth'
+import { useFleet } from '../../data/fleet'
 import { useStaffExtras } from '../../data/staffExtras'
 import { useStaffLive } from '../../data/staffLive'
-import { useFleet, useNow } from '../../data/fleet'
-import { env, SHOW_DEMO_NOTICE } from '../../lib/env'
+import { useNow } from '../../lib/hooks'
 import {
   describe,
   filterViews,
@@ -24,10 +23,10 @@ import {
   summarize,
   type StatusFilter,
 } from '../../lib/printers'
+import { usePhotosPresence } from '../../lib/snapshots'
 import { FilamentPanel, Schedule, Summary } from './Dashboard'
 import { Filters } from './Filters'
 import { PrinterSheet } from './PrinterSheet'
-import { usePhotosPresence } from '../../lib/snapshots'
 
 function readPref<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -39,7 +38,7 @@ function readPref<T extends string>(key: string, allowed: readonly T[], fallback
 }
 
 export default function BoardPage() {
-  const { data, error, isPending, refetch, isFetching, live } = useFleet()
+  const { data, error, isPending, refetch, isFetching } = useFleet()
   const now = useNow(15_000)
   const [params, setParams] = useSearchParams()
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -60,12 +59,9 @@ export default function BoardPage() {
 
   // Signed-in staff see the same board, plus file names and connection problems.
   const { userId } = useSession()
-  const isAdmin = useIsAdmin(userId).data === true
-  // The staff tabs follow staff onto the board; the extras need the live database.
-  const staffNav = isAdmin && (live !== 'demo' || cameFromDemoStaff())
-  const admin = isAdmin && live !== 'demo'
-  const extras = useStaffExtras(admin).data
-  useStaffLive(admin)
+  const staffNav = useIsAdmin(userId).data === true
+  const extras = useStaffExtras(staffNav).data
+  useStaffLive(staffNav)
 
   const views = useMemo(() => (data ?? []).map((p) => describe(p, now)), [data, now])
   const summary = useMemo(() => summarize(views), [views])
@@ -74,7 +70,7 @@ export default function BoardPage() {
   const color = chosenColor && colors.some((c) => c.name === chosenColor) ? chosenColor : null
   const shown = useMemo(() => searchViews(filterViews(views, status, color), query), [views, status, color, query])
   const groups = useMemo(() => groupViews(shown), [shown])
-  const fleetOrder = useMemo(() => sortViews(views, 'available'), [views])
+  const fleetOrder = useMemo(() => sortViews(views), [views])
   const counts = { all: views.length, available: views.filter(isAvailable).length, busy: views.filter(isBusy).length }
 
   const selectedId = params.get('printer')
@@ -99,20 +95,14 @@ export default function BoardPage() {
       { preventScrollReset: true, replace: true },
     )
 
-  const demo = live === 'demo'
-
-
   const showsSummary = !(error && !data) && !isPending && views.length > 0
   // The theme and sign-in (or sign-out for staff), tucked into the summary card's corner. Staff on
   // wide screens have them in the top bar instead.
   const corner = staffNav ? (
-    <>
-      <ThemeButton tone="ground" />
-      <SignOutButton />
-    </>
+    <StaffControls />
   ) : (
     <>
-      <ThemeButton tone="ground" />
+      <ThemeButton />
       {/* Straight to sign-in (not /staff), so staff come back to the board afterwards. */}
       <Link
         to="/staff/login"
@@ -131,31 +121,9 @@ export default function BoardPage() {
         {/* No summary cards to hold the controls (loading, an error, no printers): give them a row. */}
         {!staffNav && !showsSummary && <div className="-my-1 flex justify-end">{corner}</div>}
         {staffNav && (
-          <TopBar
-            nav={<StaffNav />}
-            rightOnPhones={!showsSummary}
-            right={
-              <>
-                <ThemeButton tone="ground" />
-                <SignOutButton />
-              </>
-            }
-          />
+          <TopBar nav={<StaffNav />} rightOnPhones={!showsSummary} right={<StaffControls />} />
         )}
 
-        {demo && SHOW_DEMO_NOTICE && (
-          <p className="rounded-2xl border border-dashed border-line-strong px-4 py-2.5 text-sm text-ink-2">
-            <strong className="font-semibold text-ink">Demo data.</strong> These aren't the printers' real states.
-            {env.configured && (
-              <>
-                {' '}
-                <a href="/" className="font-medium text-ink underline">
-                  Show live printers
-                </a>
-              </>
-            )}
-          </p>
-        )}
 
         {error && !data ? (
           <Panel>
@@ -263,10 +231,6 @@ export default function BoardPage() {
             </div>
           </>
         )}
-
-        <footer className="flex justify-end px-2 pb-1 text-sm">
-          <DataModeToggle />
-        </footer>
       </AppWindow>
 
       <PrinterSheet view={selected} now={now} staff={selected ? extras?.get(selected.printer.id) : undefined} canManage={staffNav} onClose={closePrinter} />

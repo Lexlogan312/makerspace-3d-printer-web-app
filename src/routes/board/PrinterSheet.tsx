@@ -7,10 +7,10 @@ import { Swatch } from '../../components/Swatch'
 import type { StaffExtra } from '../../data/staffExtras'
 import { ago, clock, duration } from '../../lib/format'
 import { filamentText, isWorking, look } from '../../lib/phase'
+import type { PrinterView } from '../../lib/printers'
+import { freshSnapshot, useWatchPrinter } from '../../lib/snapshots'
 import { CameraSnapshot } from './CameraSnapshot'
 import { RequestPrinter } from './RequestPrinter'
-import { freshSnapshot, useWatchPrinter } from '../../lib/snapshots'
-import type { PrinterView } from '../../lib/printers'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -50,9 +50,9 @@ export function PrinterSheet({
       open={Boolean(view)}
       onClose={onClose}
       title={
-        view ? (
+        view && l ? (
           <span className="flex flex-col items-start gap-2">
-            <StatusLine phase={view.phase} label={look(view, now).label} size="md" />
+            <StatusLine phase={view.phase} label={l.label} size="md" />
             {view.printer.label}
           </span>
         ) : (
@@ -142,7 +142,6 @@ export function PrinterSheet({
               <PrinterStatusControls printer={view.printer} />
             </section>
           )}
-
         </div>
       )}
     </Sheet>

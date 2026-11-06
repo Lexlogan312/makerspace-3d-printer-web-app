@@ -2,6 +2,7 @@ import { CalendarPlusIcon, CheckIcon, CopyIcon, EnvelopeSimpleIcon } from '@phos
 import { useEffect, useState, type FormEvent } from 'react'
 import { Button, Dialog, Field, TextArea, TextInput } from '../../components/ui'
 import { env } from '../../lib/env'
+import { localDay } from '../../lib/format'
 
 type Request = { name: string; date: string; time: string; purpose: string; message: string }
 const EMPTY: Request = { name: '', date: '', time: '', purpose: '', message: '' }
@@ -93,7 +94,7 @@ function RequestDialog({ open, printer, to, onClose }: { open: boolean; printer:
         </Field>
         <div className="grid gap-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
           <Field label="Date" error={dateError}>
-            {(p) => <TextInput {...p} type="date" value={r.date} onChange={set('date')} min={today()} />}
+            {(p) => <TextInput {...p} type="date" value={r.date} onChange={set('date')} min={localDay()} />}
           </Field>
           <Field label="Time (optional)">
             {(p) => <TextInput {...p} value={r.time} onChange={set('time')} placeholder="2–5 PM" maxLength={40} />}
@@ -131,11 +132,6 @@ function RequestDialog({ open, printer, to, onClose }: { open: boolean; printer:
       </form>
     </Dialog>
   )
-}
-
-function today() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 function CopyButton({ label, text }: { label: string; text: string }) {

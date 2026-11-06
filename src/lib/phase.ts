@@ -1,16 +1,9 @@
+import { filamentName } from './filament'
 import { clock, duration } from './format'
-import type { Phase, PrinterView } from './printers'
+import type { PrinterView } from './printers'
 
 /** Color family for a state: open (green), busy (amber), alert (red), idle (gray). */
 export type Tone = 'open' | 'busy' | 'alert' | 'idle'
-
-/** A state's color as a CSS variable, for washes and bars (the --spill variable). */
-export const TONE_COLOR: Record<Tone, string> = {
-  open: 'var(--open)',
-  busy: 'var(--busy)',
-  alert: 'var(--alert)',
-  idle: 'transparent',
-}
 
 export interface PhaseLook {
   /** What a screen reader says for the state. */
@@ -84,18 +77,5 @@ export function spoken(v: PrinterView, now: Date): string {
 }
 
 export function filamentText(v: PrinterView): string | null {
-  const { filament_color_name: name, filament_type: type } = v.printer
-  if (!name && !type) return null
-  return [name, type].filter(Boolean).join(' ')
-}
-
-export const PHASE_FILTER_LABEL: Record<Phase, string> = {
-  open: 'Open',
-  preparing: 'Printing',
-  printing: 'Printing',
-  paused: 'Paused',
-  error: 'Needs attention',
-  offline: 'Offline',
-  maintenance: 'Out of service',
-  reserved: 'Reserved',
+  return filamentName(v.printer.filament_color_name, v.printer.filament_type)
 }

@@ -20,7 +20,7 @@ function resolve(choice: ThemeChoice): 'light' | 'dark' {
 function apply(choice: ThemeChoice) {
   const resolved = resolve(choice)
   document.documentElement.dataset.theme = resolved
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#090b0e' : '#eef1f0')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#0b0c0f' : '#eef0f3')
 }
 
 /** Light, dark, or follow the device. Remembered per browser. */

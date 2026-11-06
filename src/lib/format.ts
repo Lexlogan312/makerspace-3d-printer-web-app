@@ -16,7 +16,6 @@ export function duration(minutes: number): string {
 
 const clockFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
 const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short' })
-const dateFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })
 const dateTimeFmt = new Intl.DateTimeFormat(undefined, {
   month: 'short',
   day: 'numeric',
@@ -24,7 +23,7 @@ const dateTimeFmt = new Intl.DateTimeFormat(undefined, {
   minute: '2-digit',
 })
 
-/** "3:42 PM", or "Tue 9:10 AM" when it isn't today. */
+/** "3:42 PM" today, "tomorrow 1:15 AM", or "Tue 9:10 AM" on another day. */
 export function clock(date: Date, now = new Date()): string {
   const sameDay = date.toDateString() === now.toDateString()
   const tomorrow = new Date(now)
@@ -34,7 +33,6 @@ export function clock(date: Date, now = new Date()): string {
   return `${dayFmt.format(date)} ${clockFmt.format(date)}`
 }
 
-export const shortDate = (date: Date) => dateFmt.format(date)
 export const dateTime = (date: Date) => dateTimeFmt.format(date)
 
 /** "just now", "40 s ago", "12 min ago", "3 h ago", or a date. */
@@ -53,6 +51,7 @@ export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`
 }
 
-export function percent(value: number, digits = 0): string {
-  return `${value.toFixed(digits)}%`
+/** A local calendar day (today by default) as "2026-11-06", not the UTC date. */
+export function localDay(d = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }

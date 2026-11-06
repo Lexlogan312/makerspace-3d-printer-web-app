@@ -1,19 +1,18 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
-import { isDemo } from '../lib/env'
 import { supabase } from '../lib/supabase'
 import type { Heartbeat, PrinterStatusRow, StaffPrinter } from '../lib/types'
 
 /**
  * Live updates for staff data, the same way the board gets its own: Supabase Realtime sends each
- * change the relay writes (tables added in the relay repo's sql/10_staff_realtime.sql), and only
- * staff receive them (row-level security). Small, frequent changes are patched straight into the
+ * change the relay writes (turned on for these tables in the relay repo's sql/schema.sql), and
+ * only staff receive them (row-level security). Small, frequent changes are patched straight into the
  * cache; rarer ones (a job starting or ending, a connection problem) trigger a re-download.
  */
 export function useStaffLive(enabled: boolean) {
   const qc = useQueryClient()
   useEffect(() => {
-    if (!enabled || isDemo()) return
+    if (!enabled) return
     const refresh = (...keys: string[]) => {
       for (const key of keys) void qc.invalidateQueries({ queryKey: [key] })
     }

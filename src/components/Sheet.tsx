@@ -1,5 +1,6 @@
 import { XIcon } from '@phosphor-icons/react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useModalDialog } from '../lib/hooks'
 
 /**
  * A native <dialog> shown as a bottom sheet on phones and a side drawer from tablet width up.
@@ -16,14 +17,7 @@ export function Sheet({
   title: ReactNode
   children: ReactNode
 }) {
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    if (open && !d.open) d.showModal()
-    if (!open && d.open) d.close()
-  }, [open])
+  const ref = useModalDialog(open)
 
   return (
     <dialog

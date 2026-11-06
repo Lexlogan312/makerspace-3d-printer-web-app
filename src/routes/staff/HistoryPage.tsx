@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Swatch } from '../../components/Swatch'
 import { Banner, Button, PageTitle, Select } from '../../components/ui'
-import { useNow } from '../../data/fleet'
 import { JOBS_PAGE, useJobs, useStaffFleet, type JobFilters } from '../../data/staff'
+import { filamentName } from '../../lib/filament'
 import { dateTime, duration } from '../../lib/format'
+import { useNow } from '../../lib/hooks'
 import { explain } from '../../lib/supabase'
 import type { PrintJob } from '../../lib/types'
 
@@ -106,7 +107,7 @@ export default function HistoryPage() {
                 <span className="tabular">{length(j)}</span>
                 <span className="flex items-center gap-1.5">
                   <Swatch hex={j.filament_color} />
-                  {[j.filament_color_name, j.filament_type].filter(Boolean).join(' ') || 'Unknown'}
+                  {filamentName(j.filament_color_name, j.filament_type) ?? 'Unknown'}
                 </span>
               </div>
             </li>
@@ -137,7 +138,7 @@ export default function HistoryPage() {
                   <td className="whitespace-nowrap px-4 py-2.5 text-ink-2">
                     <span className="flex items-center gap-2">
                       <Swatch hex={j.filament_color} />
-                      {[j.filament_color_name, j.filament_type].filter(Boolean).join(' ') || 'Unknown'}
+                      {filamentName(j.filament_color_name, j.filament_type) ?? 'Unknown'}
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-2.5"><Outcome job={j} /></td>

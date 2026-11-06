@@ -1,17 +1,15 @@
 import { CalendarCheckIcon, CaretDownIcon, CheckCircleIcon, CheckIcon, WrenchIcon, type Icon } from '@phosphor-icons/react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { DemoWriteError, useSetPrinterStatus } from '../data/staff'
-import { explain } from '../lib/supabase'
+import { useRef, useState, type FormEvent } from 'react'
+import { errorText, useSetPrinterStatus } from '../data/staff'
+import { useDismiss } from '../lib/hooks'
 import type { MaintenanceStatus, PublicPrinter } from '../lib/types'
 import { Button, Dialog, Field, TextInput } from './ui'
 
 const OPTIONS: { status: MaintenanceStatus; label: string; icon: Icon; placeholder?: string }[] = [
   { status: 'operational', label: 'In service', icon: CheckCircleIcon },
-  { status: 'reserved', label: 'Reserved', icon: CalendarCheckIcon, placeholder: 'ENGR 1050, Tue/Thu' },
+  { status: 'reserved', label: 'Reserved', icon: CalendarCheckIcon, placeholder: 'ENGR 4011' },
   { status: 'maintenance', label: 'Out of service', icon: WrenchIcon, placeholder: 'Nozzle replacement, back Friday' },
 ]
-
-const errorText = (e: unknown) => (e instanceof DemoWriteError ? e.message : explain(e as { message?: string; code?: string }))
 
 /**
  * Staff's quick status switch for one printer. In service applies at once; Reserved and Out of
@@ -103,7 +101,6 @@ export function PrinterStatusControls({
         })}
       </div>
       {set.isError && !asking && <p role="alert" className="text-xs font-medium text-alert-ink">{errorText(set.error)}</p>}
-
       {dialog}
     </div>
   )
@@ -126,18 +123,7 @@ function StatusMenu({
   const now = OPTIONS.find((o) => o.status === current) ?? OPTIONS[0]
   const NowIcon = now.icon
 
-  useEffect(() => {
-    if (!open) return
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !root.current?.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    document.addEventListener('keydown', close)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('keydown', close)
-    }
-  }, [open])
+  useDismiss(open, setOpen, root)
 
   return (
     <div ref={root} className="relative">

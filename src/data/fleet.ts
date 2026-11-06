@@ -1,9 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { isDemo } from '../lib/env'
+import { useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import type { PrinterStatusRow, PublicPrinter } from '../lib/types'
-import { demoFleet } from './demo'
 
 export const FLEET_KEY = ['fleet'] as const
 
@@ -20,7 +18,6 @@ const PUBLIC_COLUMNS =
   'total_layer_num,nozzle_temper,bed_temper,wifi_signal,is_online,last_seen,print_error,snapshot_at,job_name)'
 
 async function fetchFleet(): Promise<PublicPrinter[]> {
-  if (isDemo()) return demoFleet()
   const { data, error } = await supabase
     .from('printers')
     .select(PUBLIC_COLUMNS)
@@ -35,28 +32,23 @@ async function fetchFleet(): Promise<PublicPrinter[]> {
   })
 }
 
-export type LiveState = 'connecting' | 'live' | 'reconnecting' | 'demo'
-
 /**
  * The fleet, kept live: one fetch, then Supabase Realtime patches each printer as the relay
  * writes it. A slow background refetch (BACKUP_REFETCH_MS) covers anything Realtime missed.
  */
 export function useFleet() {
   const qc = useQueryClient()
-  const demo = isDemo()
-  const [live, setLive] = useState<LiveState>(demo ? 'demo' : 'connecting')
 
   const query = useQuery({
     queryKey: FLEET_KEY,
     queryFn: fetchFleet,
-    refetchInterval: demo ? 5000 : BACKUP_REFETCH_MS,
+    refetchInterval: BACKUP_REFETCH_MS,
     refetchOnWindowFocus: true,
     retry: (count) => count < 6,
     retryDelay: (attempt) => Math.min(30_000, 1000 * 2 ** attempt),
   })
 
   useEffect(() => {
-    if (demo) return
     const channel = supabase
       .channel('fleet-status')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'printer_status' }, (payload) => {
@@ -70,29 +62,11 @@ export function useFleet() {
         // Renames, maintenance changes, filament swaps: refetch the list.
         void qc.invalidateQueries({ queryKey: FLEET_KEY })
       })
-      .subscribe((status) => {
-        if (status === 'SUBSCRIBED') setLive('live')
-        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') setLive('reconnecting')
-      })
+      .subscribe()
     return () => {
       void supabase.removeChannel(channel)
     }
-  }, [demo, qc])
+  }, [qc])
 
-  return { ...query, live }
-}
-
-/** Re-render on an interval so countdowns and "x min ago" stay current between updates. */
-export function useNow(intervalMs = 15_000): Date {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), intervalMs)
-    const onVisible = () => document.visibilityState === 'visible' && setNow(new Date())
-    document.addEventListener('visibilitychange', onVisible)
-    return () => {
-      window.clearInterval(id)
-      document.removeEventListener('visibilitychange', onVisible)
-    }
-  }, [intervalMs])
-  return now
+  return query
 }

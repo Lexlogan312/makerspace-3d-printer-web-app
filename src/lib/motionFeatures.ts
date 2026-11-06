@@ -1,2 +1,2 @@
-// Layout animation (tiles sliding when the board re-sorts) needs the full feature set.
+// Layout animation (tiles sliding to their new place when a printer changes section) needs the full feature set.
 export { domMax as default } from 'motion/react'

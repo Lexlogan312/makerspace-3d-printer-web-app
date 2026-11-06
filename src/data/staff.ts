@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { isDemo } from '../lib/env'
-import { supabase } from '../lib/supabase'
+import { localDay } from '../lib/format'
+import { explain, supabase } from '../lib/supabase'
 import type { DiscoveredPrinter, Heartbeat, MaintenanceStatus, PrintJob, PrinterStatusRow, StaffPrinter } from '../lib/types'
 import { BACKUP_REFETCH_MS, FLEET_KEY } from './fleet'
-import * as demo from './demoStaff'
 
 /* ---------- Printers ---------- */
 
@@ -15,7 +14,6 @@ const STAFF_COLUMNS =
 const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v)
 
 async function fetchStaffFleet(): Promise<StaffPrinter[]> {
-  if (isDemo()) return demo.staffFleet()
   const [printers, jobs] = await Promise.all([
     supabase.from('printers').select(STAFF_COLUMNS).order('label'),
     supabase.from('print_jobs').select('printer_id,job_name,started_at').is('ended_at', null),
@@ -39,19 +37,17 @@ async function fetchStaffFleet(): Promise<StaffPrinter[]> {
 }
 
 export const useStaffFleet = () =>
-  useQuery({ queryKey: ['staff-fleet'], queryFn: fetchStaffFleet, refetchInterval: isDemo() ? 20_000 : BACKUP_REFETCH_MS })
+  useQuery({ queryKey: ['staff-fleet'], queryFn: fetchStaffFleet, refetchInterval: BACKUP_REFETCH_MS })
 
 async function fetchDiscovered(): Promise<DiscoveredPrinter[]> {
-  if (isDemo()) return demo.discovered()
   const { data, error } = await supabase.from('discovered_printers').select('*').order('last_seen', { ascending: false })
   if (error) throw error
   return data ?? []
 }
 
-export const useDiscovered = () => useQuery({ queryKey: ['discovered'], queryFn: fetchDiscovered, refetchInterval: isDemo() ? 20_000 : BACKUP_REFETCH_MS })
+export const useDiscovered = () => useQuery({ queryKey: ['discovered'], queryFn: fetchDiscovered, refetchInterval: BACKUP_REFETCH_MS })
 
 async function fetchLatestHeartbeat(): Promise<Heartbeat | null> {
-  if (isDemo()) return demo.heartbeat()
   const { data, error } = await supabase
     .from('relay_heartbeats')
     .select('ts,printers_online,max_push_latency_ms')
@@ -61,23 +57,17 @@ async function fetchLatestHeartbeat(): Promise<Heartbeat | null> {
   return data?.[0] ?? null
 }
 
-export const useHeartbeat = () => useQuery({ queryKey: ['heartbeat'], queryFn: fetchLatestHeartbeat, refetchInterval: isDemo() ? 30_000 : BACKUP_REFETCH_MS })
+export const useHeartbeat = () => useQuery({ queryKey: ['heartbeat'], queryFn: fetchLatestHeartbeat, refetchInterval: BACKUP_REFETCH_MS })
 
 /* ---------- Printer changes ---------- */
 
-export class DemoWriteError extends Error {
-  constructor() {
-    super("Demo mode: changes aren't saved.")
-  }
-}
+/** What to tell staff when a change fails. */
+export const errorText = (e: unknown) => explain(e as { message?: string; code?: string })
 
 function useInvalidating<T>(fn: (input: T) => Promise<void>) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (input: T) => {
-      if (isDemo()) throw new DemoWriteError()
-      await fn(input)
-    },
+    mutationFn: fn,
     onSettled: () => {
       void qc.invalidateQueries({ queryKey: ['staff-fleet'] })
       void qc.invalidateQueries({ queryKey: ['discovered'] })
@@ -149,7 +139,6 @@ export interface JobFilters {
 export const JOBS_PAGE = 50
 
 async function fetchJobs(filters: JobFilters, limit: number): Promise<PrintJob[]> {
-  if (isDemo()) return demo.jobs(filters, limit)
   let q = supabase.from('print_jobs').select('*').order('started_at', { ascending: false }).limit(limit)
   if (filters.printerId) q = q.eq('printer_id', filters.printerId)
   if (filters.outcome === 'in_progress') q = q.is('ended_at', null)
@@ -164,10 +153,10 @@ export const useJobs = (filters: JobFilters, limit: number) =>
     queryKey: ['jobs', filters, limit],
     queryFn: () => fetchJobs(filters, limit),
     placeholderData: (prev) => prev,
-    refetchInterval: isDemo() ? 30_000 : BACKUP_REFETCH_MS,
+    refetchInterval: BACKUP_REFETCH_MS,
   })
 
-/* ---------- Analytics (the admin-only views from migration 02) ---------- */
+/* ---------- Analytics (the staff-only views in the relay's sql/schema.sql) ---------- */
 
 export interface AnalyticsData {
   days: string[] // every day in the range, oldest first (YYYY-MM-DD)
@@ -180,7 +169,7 @@ export interface AnalyticsData {
   reliability: { day: string; printer_label: string; offline_hours: number; errors: number }[]
 }
 
-export function dayList(rangeDays: number, today = new Date()): string[] {
+function dayList(rangeDays: number, today = new Date()): string[] {
   const out: string[] = []
   for (let i = rangeDays - 1; i >= 0; i--) {
     const d = new Date(today)
@@ -190,16 +179,11 @@ export function dayList(rangeDays: number, today = new Date()): string[] {
   return out
 }
 
-export function localDay(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
 const num = (v: unknown) => (v == null ? 0 : Number(v))
 const numOrNull = (v: unknown) => (v == null ? null : Number(v))
 
 async function fetchAnalytics(rangeDays: number): Promise<AnalyticsData> {
   const days = dayList(rangeDays)
-  if (isDemo()) return demo.analytics(days)
   const since = days[0]
   const get = async (view: string, columns: string) => {
     const { data, error } = await supabase.from(view).select(columns).gte('day', since).order('day')

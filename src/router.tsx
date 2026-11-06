@@ -1,7 +1,8 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, isRouteErrorResponse, Link, useRouteError } from 'react-router'
-import { CircleNotchIcon } from '@phosphor-icons/react'
 import { AuthShell } from './components/AuthShell'
+import { LoadingScreen } from './components/LoadingScreen'
+import { env } from './lib/env'
 import BoardPage from './routes/board/BoardPage'
 
 // The staff area is a separate chunk, so students never download it.
@@ -13,20 +14,7 @@ const AnalyticsPage = lazy(() => import('./routes/staff/AnalyticsPage'))
 const HistoryPage = lazy(() => import('./routes/staff/HistoryPage'))
 
 function Lazy({ children }: { children: ReactNode }) {
-  return (
-    <Suspense
-      fallback={
-        <div className="grid min-h-[100dvh] place-items-center" role="status">
-          <span className="glass glass-strong flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm text-ink-2">
-            <CircleNotchIcon size={16} className="animate-spin" />
-            Loading
-          </span>
-        </div>
-      }
-    >
-      {children}
-    </Suspense>
-  )
+  return <Suspense fallback={<LoadingScreen label="Loading" />}>{children}</Suspense>
 }
 
 function ErrorPage({ notFound: forced = false }: { notFound?: boolean }) {
@@ -51,8 +39,18 @@ function ErrorPage({ notFound: forced = false }: { notFound?: boolean }) {
   )
 }
 
+/** Shown instead of the board when the Supabase settings are missing from the build. */
+function NotSetUp() {
+  return (
+    <AuthShell
+      title="Not connected yet"
+      subtitle="This site needs its Supabase settings (VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY). See the README."
+    />
+  )
+}
+
 export const router = createBrowserRouter([
-  { path: '/', element: <BoardPage />, errorElement: <ErrorPage /> },
+  { path: '/', element: env.configured ? <BoardPage /> : <NotSetUp />, errorElement: <ErrorPage /> },
   { path: '/staff/login', element: <Lazy><LoginPage /></Lazy>, errorElement: <ErrorPage /> },
   { path: '/staff/reset-password', element: <Lazy><ResetPasswordPage /></Lazy>, errorElement: <ErrorPage /> },
   {

@@ -6,7 +6,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
-  World: modern glass. A cool neutral backdrop with two faint color glows, so the frosted panels
+  World: modern glass. A cool neutral backdrop with three faint color glows, so the frosted panels
   have something to frost. Geist with tabular figures. Color only says state: green open, ONU
   orange printing, red needs attention, gray unavailable; each has a darker "ink" for text (AA).
   Dark mode is a true neutral near-black, not tinted.
@@ -109,9 +109,6 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --color-ground: var(--ground);
-  --color-panel: var(--panel);
-  --color-panel-strong: var(--panel-strong);
   --color-panel-2: var(--panel-2);
   --color-tint-1: var(--tint-1);
   --color-tint-2: var(--tint-2);
@@ -132,14 +129,10 @@
   --color-idle-ink: var(--idle-ink);
   --color-select: var(--select);
   --color-select-ink: var(--select-ink);
-  --color-series-1: var(--series-1);
-  --color-series-fail: var(--series-fail);
-  --color-series-cancel: var(--series-cancel);
 
   --radius-tile: 20px;
   --radius-inset: 12px;
   --shadow-tile: var(--shadow);
-  --shadow-tile-hover: var(--shadow-hover);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -233,14 +226,10 @@ textarea {
     display: none;
   }
 }
-/* A card's state color, as a faint wash from its top corner. */
-.spill {
-  background-image: radial-gradient(90% 75% at 100% 0%, color-mix(in oklab, var(--spill, transparent) 11%, transparent), transparent 70%);
-}
 .glass-lift:hover {
   box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow-hover);
 }
-/* Live dot: pulses only while the realtime connection is up (it means something). */
+/* Live dot (the camera's live view, the relay running): a slow pulse, so it reads as live. */
 @keyframes live-pulse {
   0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--open) 55%, transparent); }
   70% { box-shadow: 0 0 0 7px transparent; }

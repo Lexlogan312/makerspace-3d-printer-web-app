@@ -6,7 +6,7 @@ import type { PublicPrinter } from './types'
  */
 export type Phase =
   | 'open' //          idle, finished or stopped: free to use
-  | 'preparing' //     heating, levelling, about to print
+  | 'preparing' //     heating, leveling, about to print
   | 'printing'
   | 'paused'
   | 'error' //         stopped and needs staff
@@ -87,13 +87,9 @@ const PHASE_ORDER: Record<Phase, number> = {
 const byLabel = (a: PrinterView, b: PrinterView) =>
   a.printer.label.localeCompare(b.printer.label, undefined, { numeric: true, sensitivity: 'base' })
 
-export type SortMode = 'available' | 'name'
-
 /** Open machines first, then whatever frees up soonest; out-of-service last. */
-export function sortViews(views: PrinterView[], mode: SortMode): PrinterView[] {
-  const copy = [...views]
-  if (mode === 'name') return copy.sort(byLabel)
-  return copy.sort((a, b) => {
+export function sortViews(views: PrinterView[]): PrinterView[] {
+  return [...views].sort((a, b) => {
     const p = PHASE_ORDER[a.phase] - PHASE_ORDER[b.phase]
     if (p !== 0) return p
     if (a.minutesLeft != null && b.minutesLeft != null && a.minutesLeft !== b.minutesLeft) {
@@ -114,11 +110,10 @@ export interface ViewGroup {
  * first), unavailable (faults first).
  */
 export function groupViews(views: PrinterView[]): ViewGroup[] {
-  const mode: SortMode = 'available'
   const groups: ViewGroup[] = [
-    { id: 'open', label: 'Open', views: sortViews(views.filter(isAvailable), mode) },
-    { id: 'busy', label: 'Printing', views: sortViews(views.filter(isBusy), mode) },
-    { id: 'out', label: 'Unavailable', views: sortViews(views.filter((v) => !isAvailable(v) && !isBusy(v)), mode) },
+    { id: 'open', label: 'Open', views: sortViews(views.filter(isAvailable)) },
+    { id: 'busy', label: 'Printing', views: sortViews(views.filter(isBusy)) },
+    { id: 'out', label: 'Unavailable', views: sortViews(views.filter((v) => !isAvailable(v) && !isBusy(v))) },
   ]
   return groups.filter((g) => g.views.length > 0)
 }

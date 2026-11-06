@@ -4,18 +4,21 @@ import { PrinterStatusControls } from '../../components/PrinterStatusControls'
 import { StatusLine, TimeLeft } from '../../components/Status'
 import { Swatch } from '../../components/Swatch'
 import { Banner, Button, Dialog, Field, PageTitle, TextInput } from '../../components/ui'
-import { useNow } from '../../data/fleet'
-import { DemoWriteError, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useSetPrinterStatus, useStaffFleet, useUpdatePrinter } from '../../data/staff'
+import { errorText, useAddPrinter, useDeletePrinter, useDiscovered, useHeartbeat, useSetPrinterStatus, useStaffFleet, useUpdatePrinter } from '../../data/staff'
+import { filamentName } from '../../lib/filament'
 import { ago, clock, plural } from '../../lib/format'
-import { describe } from '../../lib/printers'
+import { useNow } from '../../lib/hooks'
 import { isWorking, look } from '../../lib/phase'
+import { describe } from '../../lib/printers'
 import { explain } from '../../lib/supabase'
 import type { DiscoveredPrinter, StaffPrinter } from '../../lib/types'
 
 /** In service or reserved: either way the relay keeps it connected. */
 const inUse = (p: StaffPrinter) => p.maintenance_status === 'operational' || p.maintenance_status === 'reserved'
 
-const errorText = (e: unknown) => (e instanceof DemoWriteError ? e.message : explain(e as { message?: string; code?: string }))
+/** What the printer accepts: the serial on its back, and the 8-character LAN access code. */
+const SERIAL = /^[0-9A-Z]{10,20}$/i
+const ACCESS_CODE = /^[0-9a-zA-Z]{8}$/
 
 /* ---------- Relay health ---------- */
 
@@ -92,14 +95,14 @@ function AddPrinterDialog({ open, onClose, prefill }: { open: boolean; onClose: 
     add.reset()
   }
 
-  const serialError = touched && !/^[0-9A-Z]{10,20}$/i.test(serial.trim()) ? 'Enter the full serial number (letters and digits).' : null
+  const serialError = touched && !SERIAL.test(serial.trim()) ? 'Enter the full serial number (letters and digits).' : null
   const labelError = touched && !label.trim() ? 'Enter the name on its label.' : null
-  const codeError = touched && !/^[0-9a-zA-Z]{8}$/.test(code.trim()) ? 'It\u2019s 8 characters.' : null
+  const codeError = touched && !ACCESS_CODE.test(code.trim()) ? 'It\u2019s 8 characters.' : null
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setTouched(true)
-    if (!/^[0-9A-Z]{10,20}$/i.test(serial.trim()) || !label.trim() || !/^[0-9a-zA-Z]{8}$/.test(code.trim())) return
+    if (!SERIAL.test(serial.trim()) || !label.trim() || !ACCESS_CODE.test(code.trim())) return
     add.mutate({ serial: serial.trim().toUpperCase(), label, access_code: code }, { onSuccess: onClose })
   }
 
@@ -163,7 +166,7 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
   }
 
   const labelError = !state.label.trim() ? 'The name can’t be empty.' : null
-  const codeError = state.code && !/^[0-9a-zA-Z]{8}$/.test(state.code.trim()) ? 'The access code is 8 characters.' : null
+  const codeError = state.code && !ACCESS_CODE.test(state.code.trim()) ? 'The access code is 8 characters.' : null
   const retired = printer?.maintenance_status === 'offline_permanent'
   const failure = update.error ?? retire.error ?? del.error
 
@@ -184,7 +187,6 @@ function EditPrinterDialog({ printer, onClose }: { printer: StaffPrinter | null;
     <Dialog open={Boolean(printer)} onClose={onClose} title={printer ? `Edit ${printer.label}` : 'Edit printer'}>
       {printer && (
         <form onSubmit={save} className="flex flex-col gap-4" noValidate>
-
           <DetailStrip
             items={[
               ['Model', `Bambu Lab ${printer.model}`, false],
@@ -345,7 +347,7 @@ function JobCell({ p, now }: { p: StaffPrinter; now: Date }) {
 }
 
 function FilamentCell({ p }: { p: StaffPrinter }) {
-  const text = [p.filament_color_name, p.filament_type].filter(Boolean).join(' ') || 'Unknown'
+  const text = filamentName(p.filament_color_name, p.filament_type) ?? 'Unknown'
   return (
     <span className="flex min-w-0 items-center gap-2 text-sm text-ink-2" title={text}>
       <Swatch hex={p.filament_color} />

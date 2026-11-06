@@ -1,8 +1,7 @@
 import { CameraIcon, PlayIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
-import { useNow } from '../../data/fleet'
-import { isDemo } from '../../lib/env'
 import { ago } from '../../lib/format'
+import { useNow } from '../../lib/hooks'
 import { snapshotUrl } from '../../lib/snapshots'
 
 /** Photos this recent come from the fast refresh while someone watches. */
@@ -47,7 +46,7 @@ export function CameraSnapshot({
 
   if (failed && !shown) return null
   const age = now.getTime() - new Date(takenAt).getTime()
-  const live = !isDemo() && !paused && age < LIVE_WITHIN_MS // the demo photo is a still illustration
+  const live = !paused && age < LIVE_WITHIN_MS
 
   return (
     <figure className="flex flex-col gap-2">
@@ -67,13 +66,11 @@ export function CameraSnapshot({
       <figcaption className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-ink-3" aria-live="off">
         <span className="flex items-center gap-1.5">
           <CameraIcon size={14} />
-          {isDemo()
-            ? 'Demo picture, not a real camera photo'
-            : paused
-              ? `Live view paused. Photo from ${ago(new Date(takenAt), now)}`
-              : live
-                ? 'Updating every few seconds while you watch'
-                : `Camera photo from ${ago(new Date(takenAt), now)}`}
+          {paused
+            ? `Live view paused. Photo from ${ago(new Date(takenAt), now)}`
+            : live
+              ? 'Updating every few seconds while you watch'
+              : `Camera photo from ${ago(new Date(takenAt), now)}`}
         </span>
         {paused && onResume && (
           <button

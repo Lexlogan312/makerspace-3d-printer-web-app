@@ -4,7 +4,7 @@ import { AuthShell } from '../../components/AuthShell'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { Banner, Button, Field, TextInput } from '../../components/ui'
 import { useSession } from '../../data/auth'
-import { env, isDemo } from '../../lib/env'
+import { env } from '../../lib/env'
 import { supabase } from '../../lib/supabase'
 
 export default function LoginPage() {
@@ -19,7 +19,7 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false)
   const [mode, setMode] = useState<'signin' | 'reset' | 'reset-sent'>('signin')
 
-  if (staff && !isDemo()) return <Navigate to={from} replace />
+  if (staff) return <Navigate to={from} replace />
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -63,10 +63,7 @@ export default function LoginPage() {
     >
       {!env.configured && (
         <Banner inset tone="warning" title="Not connected to the database">
-          Sign-in needs the Supabase settings (see the README).{' '}
-          <Link to="/staff?demo" className="font-medium text-ink underline">
-            Open the demo instead
-          </Link>
+          Sign-in needs the Supabase settings (see the README).
         </Banner>
       )}
 

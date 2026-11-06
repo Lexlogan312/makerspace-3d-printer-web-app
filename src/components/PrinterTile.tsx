@@ -20,9 +20,8 @@ const STATE: Partial<Record<Phase, { icon: Icon; tint: string; word: string }>> 
 /**
  * One printer. The board shows them in sections, so each section can use the card it needs:
  * printing printers get the full card (name and filament; time left; progress; when it's done;
- * the file name),
- * every other state a short one (name and filament; an icon and the state; a detail line when
- * there is one). Cards within a section always match, so rows stay level.
+ * the file name), every other state a short one (name and filament; an icon and the state; a
+ * detail line when there is one). Cards within a section always match, so rows stay level.
  */
 export const PrinterTile = memo(function PrinterTile({
   view,
@@ -95,7 +94,7 @@ export const PrinterTile = memo(function PrinterTile({
         </span>
         {l.detail && <span className="block truncate text-xs leading-4 text-ink-3">{l.detail}</span>}
         {problem}
-        {showPhoto && photoEl}
+        {photoEl}
       </Shell>
     )
   }

@@ -1,6 +1,5 @@
 import { CameraIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
-import { SearchField } from '../../components/AppWindow'
 import { Lamp } from '../../components/Lamp'
 import { Swatch } from '../../components/Swatch'
 import type { ColorOption, Phase, StatusFilter } from '../../lib/printers'
@@ -13,7 +12,7 @@ const STATUS: { id: StatusFilter; label: string; lamp?: Phase }[] = [
 
 /**
  * The board's controls: which machines (a frosted segmented switch, each option wearing
- * its lamp), the search, and which filament color. Sticks to the top while the
+ * its lamp), the search, the Photos switch, and which filament color. Sticks to the top while the
  * board scrolls, so a phone never has to scroll back up to change it.
  */
 export function Filters({
@@ -104,31 +103,30 @@ export function Filters({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
-          aria-expanded={showSearch}
-          onClick={() => {
-            if (showSearch) onQuery('')
-            setSearching(!showSearch)
-          }}
-          aria-label={showSearch ? 'Close search' : 'Search printers'}
-          className={`grid size-11 place-items-center rounded-full sm:hidden ${showSearch ? 'bg-raise text-ink ring-2 ring-inset ring-ink/50' : 'glass text-ink-2'}`}
-        >
-          {showSearch ? <XIcon size={17} weight="bold" /> : <MagnifyingGlassIcon size={18} />}
-        </button>
-        <button
-          type="button"
-          aria-pressed={photos}
-          onClick={() => onPhotos(!photos)}
-          title={photos ? 'Hide camera photos' : 'Show camera photos of printing printers'}
-          className={`flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors sm:h-10 sm:px-3.5 ${
-            photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)] ring-2 ring-inset ring-ink/50' : 'glass text-ink-2 hover:text-ink'
-          }`}
-        >
-          <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-ink' : ''} />
-          <span className="sr-only sm:not-sr-only">Photos</span>
-        </button>
-
+          <button
+            type="button"
+            aria-expanded={showSearch}
+            onClick={() => {
+              if (showSearch) onQuery('')
+              setSearching(!showSearch)
+            }}
+            aria-label={showSearch ? 'Close search' : 'Search printers'}
+            className={`grid size-11 place-items-center rounded-full sm:hidden ${showSearch ? 'bg-raise text-ink ring-2 ring-inset ring-ink/50' : 'glass text-ink-2'}`}
+          >
+            {showSearch ? <XIcon size={17} weight="bold" /> : <MagnifyingGlassIcon size={18} />}
+          </button>
+          <button
+            type="button"
+            aria-pressed={photos}
+            onClick={() => onPhotos(!photos)}
+            title={photos ? 'Hide camera photos' : 'Show camera photos of printing printers'}
+            className={`flex h-11 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors sm:h-10 sm:px-3.5 ${
+              photos ? 'bg-raise text-ink shadow-[0_1px_3px_rgb(15_23_42/0.12)] ring-2 ring-inset ring-ink/50' : 'glass text-ink-2 hover:text-ink'
+            }`}
+          >
+            <CameraIcon size={18} weight={photos ? 'fill' : 'regular'} className={photos ? 'text-ink' : ''} />
+            <span className="sr-only sm:not-sr-only">Photos</span>
+          </button>
         </div>
       </div>
 
@@ -174,5 +172,40 @@ export function Filters({
         </div>
       )}
     </div>
+  )
+}
+
+/** A search field: a recessed pill with a clear button. */
+function SearchField({
+  value,
+  onChange,
+  placeholder,
+  className = '',
+  autoFocus = false,
+}: {
+  value: string
+  onChange: (v: string) => void
+  placeholder: string
+  className?: string
+  autoFocus?: boolean
+}) {
+  return (
+    <label className={`flex h-10 items-center gap-2.5 rounded-full bg-tint-1 px-3.5 text-ink-3 ring-1 ring-inset ring-hair focus-within:ring-2 focus-within:ring-ink/50 ${className}`}>
+      <MagnifyingGlassIcon size={17} className="shrink-0" />
+      <span className="sr-only">{placeholder}</span>
+      <input
+        type="search"
+        autoFocus={autoFocus}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+      />
+      {value && (
+        <button type="button" onClick={() => onChange('')} aria-label="Clear search" className="grid size-6 place-items-center rounded-full bg-tint-2 text-ink-2 hover:text-ink">
+          <XIcon size={12} weight="bold" />
+        </button>
+      )}
+    </label>
   )
 }

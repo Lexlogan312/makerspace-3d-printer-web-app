@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChartCard, Columns, HBars, Heatmap, LegendKey } from '../../charts/charts'
+import { ChartCard, Columns, HBars, Heatmap, LegendKey } from '../../components/charts'
 import { Swatch } from '../../components/Swatch'
 import { Banner, PageTitle } from '../../components/ui'
 import { useAnalytics, type AnalyticsData } from '../../data/staff'

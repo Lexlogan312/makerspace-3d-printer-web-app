@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { isDemo } from '../lib/env'
 import { supabase } from '../lib/supabase'
 import { BACKUP_REFETCH_MS } from './fleet'
 
@@ -16,13 +15,13 @@ async function fetchExtras(): Promise<Map<string, StaffExtra>> {
 
 /**
  * Staff extras for the board, only for signed-in admins (row-level security decides; students get
- * nothing). Not in demo mode, so the demo board stays exactly what students see.
+ * nothing).
  */
 export function useStaffExtras(enabled: boolean) {
   return useQuery({
     queryKey: ['staff-extras'],
     queryFn: fetchExtras,
-    enabled: enabled && !isDemo(),
+    enabled,
     refetchInterval: BACKUP_REFETCH_MS, // changes arrive through useStaffLive
     staleTime: 15_000,
   })

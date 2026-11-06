@@ -1,4 +1,3 @@
-import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 
 /**
@@ -41,41 +40,6 @@ export function TopBar({
       </div>
       {nav && <div className="min-w-0 lg:order-1">{nav}</div>}
     </header>
-  )
-}
-
-/** A search field: a recessed pill with a clear button. */
-export function SearchField({
-  value,
-  onChange,
-  placeholder,
-  className = '',
-  autoFocus = false,
-}: {
-  value: string
-  onChange: (v: string) => void
-  placeholder: string
-  className?: string
-  autoFocus?: boolean
-}) {
-  return (
-    <label className={`flex h-10 items-center gap-2.5 rounded-full bg-tint-1 px-3.5 text-ink-3 ring-1 ring-inset ring-hair focus-within:ring-2 focus-within:ring-ink/50 ${className}`}>
-      <MagnifyingGlassIcon size={17} className="shrink-0" />
-      <span className="sr-only">{placeholder}</span>
-      <input
-        type="search"
-        autoFocus={autoFocus}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink placeholder:text-ink-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-      />
-      {value && (
-        <button type="button" onClick={() => onChange('')} aria-label="Clear search" className="grid size-6 place-items-center rounded-full bg-tint-2 text-ink-2 hover:text-ink">
-          <XIcon size={12} weight="bold" />
-        </button>
-      )}
-    </label>
   )
 }
 

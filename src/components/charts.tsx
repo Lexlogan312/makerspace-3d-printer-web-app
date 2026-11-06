@@ -1,4 +1,4 @@
-import { TableIcon, ChartBarIcon } from '@phosphor-icons/react'
+import { ChartBarIcon, TableIcon } from '@phosphor-icons/react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 /*
@@ -8,7 +8,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
   hover AND keyboard focus, and a table view for every chart.
 */
 
-export function useWidth<T extends HTMLElement>() {
+function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null)
   const [width, setWidth] = useState(0)
   useLayoutEffect(() => {
@@ -23,7 +23,7 @@ export function useWidth<T extends HTMLElement>() {
 }
 
 /** "Nice" tick values from 0 to at least `max`. */
-export function niceTicks(max: number, count = 4): number[] {
+function niceTicks(max: number, count = 4): number[] {
   if (max <= 0) return [0, 1]
   const raw = max / count
   const mag = 10 ** Math.floor(Math.log10(raw))
@@ -41,7 +41,7 @@ function barPath(x: number, y: number, w: number, h: number, r = 4) {
   return `M${x},${y + h} V${y + rr} Q${x},${y} ${x + rr},${y} H${x + w - rr} Q${x + w},${y} ${x + w},${y + rr} V${y + h} Z`
 }
 
-export interface ChartCardProps {
+interface ChartCardProps {
   title: string
   subtitle?: string
   /** The one number this chart summarizes, shown in its header. */
@@ -134,7 +134,7 @@ function Tooltip({ x, y, width, children }: { x: number; y: number; width: numbe
 
 /* ---------- Columns over time (single series or stacked) ---------- */
 
-export interface ColumnSeries {
+interface ColumnSeries {
   key: string
   label: string
   color: string
@@ -321,9 +321,8 @@ export function Heatmap({
   rowLabels: string[]
   format: (v: number) => string
 }) {
-  const ramp = RAMP
   const max = Math.max(1e-9, ...cells.flat())
-  const step = (v: number) => (v <= 0 ? 0 : Math.min(ramp.length - 1, 1 + Math.floor((v / max) * (ramp.length - 1))))
+  const step = (v: number) => (v <= 0 ? 0 : Math.min(RAMP.length - 1, 1 + Math.floor((v / max) * (RAMP.length - 1))))
   const [hover, setHover] = useState<{ r: number; h: number } | null>(null)
   const hourLabel = (h: number) => (h === 0 ? '12a' : h < 12 ? `${h}a` : h === 12 ? '12p' : `${h - 12}p`)
 
@@ -348,7 +347,7 @@ export function Heatmap({
                   onFocus={() => setHover({ r, h })}
                   onBlur={() => setHover(null)}
                   className={`h-[22px] rounded-[3px] outline-none ${hover?.r === r && hover?.h === h ? 'ring-2 ring-[var(--focus)]' : ''}`}
-                  style={{ background: ramp[step(v)] }}
+                  style={{ background: RAMP[step(v)] }}
                 />
               ))}
             </div>
@@ -368,7 +367,7 @@ export function Heatmap({
         <span className="flex items-center gap-2">
           Fewer
           <span className="flex gap-[2px]" aria-hidden="true">
-            {ramp.slice(1).map((c) => (
+            {RAMP.slice(1).map((c) => (
               <span key={c} className="h-2.5 w-5 rounded-[2px]" style={{ background: c }} />
             ))}
           </span>

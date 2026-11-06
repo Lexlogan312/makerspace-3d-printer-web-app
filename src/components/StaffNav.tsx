@@ -1,7 +1,9 @@
 import { ChartBarIcon, ClockCounterClockwiseIcon, KeyIcon, PrinterIcon, SignOutIcon, SquaresFourIcon, UserCircleIcon } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { signOut, useSession } from '../data/auth'
+import { useDismiss } from '../lib/hooks'
+import { ThemeButton } from './ThemeButton'
 
 const NAV = [
   // The board students see, with staff extras (file names, connection problems) while signed in.
@@ -10,23 +12,6 @@ const NAV = [
   { to: '/staff/analytics', label: 'Analytics', icon: ChartBarIcon, end: false },
   { to: '/staff/history', label: 'History', icon: ClockCounterClockwiseIcon, end: false },
 ]
-
-/** In the demo everyone is staff; the board only shows the tabs after someone opens the staff area. */
-const DEMO_STAFF_KEY = 'demo-staff'
-export function rememberDemoStaff() {
-  try {
-    sessionStorage.setItem(DEMO_STAFF_KEY, '1')
-  } catch {
-    /* the board just won't show the tabs */
-  }
-}
-export function cameFromDemoStaff() {
-  try {
-    return sessionStorage.getItem(DEMO_STAFF_KEY) === '1'
-  } catch {
-    return false
-  }
-}
 
 /** The staff tabs, shown in the top bar on every page (the board included) while signed in as staff. */
 export function StaffNav() {
@@ -58,28 +43,24 @@ export function StaffNav() {
   )
 }
 
-/**
- * The signed-in staff member's menu: who's signed in, Change password, and Sign out. (Exported
- * under its old name, so every place that showed a Sign out button now shows this.)
- */
-export function SignOutButton() {
+/** The theme button and account menu, at the right of the staff top bar (and where pages place them on phones). */
+export function StaffControls() {
+  return (
+    <>
+      <ThemeButton />
+      <AccountMenu />
+    </>
+  )
+}
+
+/** The signed-in staff member's menu: who's signed in, Change password, and Sign out. */
+function AccountMenu() {
   const navigate = useNavigate()
   const { staff } = useSession()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!open) return
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !root.current?.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    document.addEventListener('keydown', close)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('keydown', close)
-    }
-  }, [open])
+  useDismiss(open, setOpen, root)
 
   const item = 'flex h-10 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-sm text-ink hover:bg-tint-1'
   return (
@@ -104,12 +85,10 @@ export function SignOutButton() {
             </p>
           )}
           <div className="flex flex-col pt-1">
-            {!staff?.demo && (
-              <Link to="/staff/reset-password" role="menuitem" onClick={() => setOpen(false)} className={item}>
-                <KeyIcon size={17} className="text-ink-2" />
-                Change password
-              </Link>
-            )}
+            <Link to="/staff/reset-password" role="menuitem" onClick={() => setOpen(false)} className={item}>
+              <KeyIcon size={17} className="text-ink-2" />
+              Change password
+            </Link>
             <button
               type="button"
               role="menuitem"

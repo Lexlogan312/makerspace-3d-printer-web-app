@@ -91,12 +91,11 @@ suite('board ordering and counts', () => {
   ].map((p) => describe(p, NOW))
 
   it('puts open printers first, then whatever finishes soonest', () => {
-    expect(sortViews(views, 'available').map((v) => v.printer.label)).toEqual(['Bob', 'Cal', 'Amy', 'Zed', 'Dee'])
-    expect(sortViews(views, 'name').map((v) => v.printer.label)).toEqual(['Amy', 'Bob', 'Cal', 'Dee', 'Zed'])
+    expect(sortViews(views).map((v) => v.printer.label)).toEqual(['Bob', 'Cal', 'Amy', 'Zed', 'Dee'])
     // Sections: open first, then printing, then unavailable; the order inside follows the board sort.
     const groups = groupViews(views)
     expect(groups[0].id).toBe('open')
-    expect(groups.flatMap((g) => g.views.map((v) => v.printer.label))).toEqual(sortViews(views, 'available').map((v) => v.printer.label))
+    expect(groups.flatMap((g) => g.views.map((v) => v.printer.label))).toEqual(sortViews(views).map((v) => v.printer.label))
   })
 
   it('summarizes availability and the next print to finish', () => {

@@ -23,6 +23,7 @@ export const FILAMENT_COLORS: Record<string, string> = {
   Beige: '#F4E0B8',
 }
 
-export function swatchHex(name: string | null, hex: string | null): string | null {
-  return hex ?? (name ? (FILAMENT_COLORS[name] ?? null) : null)
+/** "White PLA", "White" or "PLA"; null when neither is known. */
+export function filamentName(color: string | null, type: string | null): string | null {
+  return [color, type].filter(Boolean).join(' ') || null
 }

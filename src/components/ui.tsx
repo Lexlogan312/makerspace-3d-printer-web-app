@@ -1,20 +1,19 @@
-import { CircleNotchIcon, WarningCircleIcon, CheckCircleIcon, InfoIcon, XIcon } from '@phosphor-icons/react'
+import { CheckCircleIcon, CircleNotchIcon, InfoIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { useContext, useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { useModalDialog } from '../lib/hooks'
 import { PageControls } from './pageControls'
-import { useContext, useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 /*
   Staff-area controls. Corner rule: cards 20px, dialogs 24px, insets 12px, inputs 10px,
   buttons and chips fully round. One vocabulary everywhere.
 */
 
-type Variant = 'primary' | 'secondary' | 'quiet' | 'glass' | 'danger'
+type Variant = 'primary' | 'secondary' | 'quiet' | 'danger'
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-select text-select-ink hover:opacity-90',
   secondary: 'glass text-ink hover:bg-raise',
   quiet: 'text-ink-2 hover:bg-panel-2 hover:text-ink',
-  // Quiet controls that sit on glass.
-  glass: 'text-ink-2 hover:bg-tint-2 hover:text-ink',
   // Destructive actions stay outlined until someone means it.
   danger: 'text-alert-ink ring-1 ring-alert/60 hover:bg-alert hover:text-white focus-visible:bg-alert focus-visible:text-white',
 }
@@ -128,13 +127,7 @@ export function Banner({
 
 /** Centered native dialog for staff forms (focus trap and Escape come from the browser). */
 export function Dialog({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    if (open && !d.open) d.showModal()
-    if (!open && d.open) d.close()
-  }, [open])
+  const ref = useModalDialog(open)
   return (
     <dialog ref={ref} className="panel-dialog" aria-labelledby="dialog-title" onClose={onClose}>
       <div className="flex max-h-[calc(100dvh-32px)] flex-col overflow-y-auto glass glass-strong glass-blur rounded-[24px] p-5 sm:p-6">
@@ -158,7 +151,7 @@ export function Dialog({ open, onClose, title, children }: { open: boolean; onCl
 }
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
-  // On phones the theme and sign-out sit at the end of this row (the top bar holds them on wide screens).
+  // On phones the theme button and account menu sit at the end of this row (the top bar holds them on wide screens).
   const controls = useContext(PageControls)
   return (
     <div className="flex min-h-9 flex-col gap-3 px-1.5 sm:flex-row sm:items-center sm:justify-between">

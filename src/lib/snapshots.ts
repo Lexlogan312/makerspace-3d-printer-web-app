@@ -1,6 +1,5 @@
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
-import { isDemo } from './env'
 import { supabase } from './supabase'
 
 const BUCKET = 'printer-snapshots'
@@ -10,9 +9,9 @@ const BUCKET = 'printer-snapshots'
  * than this means the camera or relay stopped.
  */
 const FRESH_FOR_MS = 22 * 60_000
+
 /** Public URL of a printer's latest photo. `?v=` makes every new photo a new URL, so no cache shows an old one. */
 export function snapshotUrl(printerId: string, takenAt: string): string {
-  if (isDemo()) return '/demo-snapshot.jpg' // an illustration, not a real camera photo
   const { data } = supabase.storage.from(BUCKET).getPublicUrl(`${printerId}.jpg`)
   return `${data.publicUrl}?v=${encodeURIComponent(takenAt)}`
 }
@@ -39,7 +38,6 @@ let channel: RealtimeChannel | null = null
 let subscribed = false
 
 function syncPresence() {
-  if (isDemo()) return
   const wanted = want.printer != null || want.photos
   if (!wanted) {
     if (channel) void supabase.removeChannel(channel)
@@ -105,7 +103,7 @@ export function useWatchPrinter(printerId: string | null): { paused: boolean; re
   }, [printerId, paused, round])
 
   return {
-    paused: paused && !isDemo(),
+    paused,
     resume: () => {
       setPausedId(null)
       setRound((r) => r + 1)
