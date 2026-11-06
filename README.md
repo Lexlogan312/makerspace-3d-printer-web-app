@@ -42,7 +42,7 @@ npm run dev                  # http://localhost:5173
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` | Type-check and build to `dist/` |
-| `npm test` | Unit tests (Vitest) |
+| `npm test` | Unit and property-based tests (Vitest, fast-check) |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | Lint (oxlint) |
 
