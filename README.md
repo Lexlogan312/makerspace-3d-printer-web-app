@@ -15,7 +15,7 @@ makerspace.
 - Printers grouped as Open, Printing and Unavailable, with time left, progress and file name
 - Filters by status and filament color, and search
 - Printer details with the latest camera photo
-- Reservation requests, sent to staff by email from the student's mail app
+- Reservation requests: students fill in a short form, staff get it by email and reply to the student
 
 **Staff area** (`/staff`, sign-in required)
 - **Printers:** add, rename, change access codes, retire or delete; set In service, Reserved or
@@ -56,7 +56,6 @@ Variables** for production.
 | `VITE_SUPABASE_URL` | Yes | Supabase → Project Settings → Data API → Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes | The **publishable** key (`sb_publishable_…`) |
 | `VITE_SITE_URL` | Yes | The site's public address, used in password emails |
-| `VITE_RESERVATION_EMAIL` | No | Where reservation requests go. If unset, the request button is hidden. |
 
 ## Deployment
 
@@ -66,6 +65,39 @@ Variables** for production.
    address and add `https://<site>/staff/reset-password` to **Redirect URLs**.
 
 Every push to `main` deploys automatically.
+
+## Reservation emails
+
+Students' reservation requests are emailed to staff by a Supabase Edge Function,
+[`supabase/functions/request-reservation`](supabase/functions/request-reservation/), which sends
+through a makerspace Gmail account. The student's ONU address is the Reply-To, so staff answer by
+replying. It accepts only `@onu.edu` addresses, at most 3 requests per student a day and 20 from
+everyone an hour, and keeps each request in the `reservation_requests` table (staff only, deleted
+after 92 days).
+
+One-time setup:
+
+1. **Gmail account.** Create one for the makerspace (not a personal account). Turn on
+   **2-Step Verification** (Google Account → Security), then create an **app password**
+   (Security → App passwords). Store both in the makerspace password manager.
+2. **Secrets.** In Supabase → **Edge Functions → Secrets**, add:
+
+   | Name | Value |
+   |---|---|
+   | `GMAIL_USER` | the Gmail address |
+   | `GMAIL_APP_PASSWORD` | the 16-character app password (not the account password) |
+   | `RESERVATION_EMAIL` | where requests go, e.g. the technician's ONU address |
+
+3. **Deploy the function** from this folder (the project ref is the part before `.supabase.co`
+   in the Project URL):
+   ```bash
+   npx supabase login
+   npx supabase functions deploy request-reservation --project-ref <project-ref>
+   ```
+   Deploy again whenever the files in `supabase/functions/` change. Changing a secret doesn't need
+   a redeploy.
+
+The database table it uses is created by the relay repository's `sql/schema.sql`.
 
 ## Database and access
 

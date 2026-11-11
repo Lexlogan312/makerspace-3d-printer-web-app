@@ -1,0 +1,8 @@
+# Supabase CLI settings, used only to deploy the Edge Function in supabase/functions/.
+
+project_id = "makerspace-3d-printer-web-app"
+
+# Students aren't signed in, so the reservation request function accepts calls without a login.
+# It checks every request itself (see supabase/functions/request-reservation/handler.ts).
+[functions.request-reservation]
+verify_jwt = false

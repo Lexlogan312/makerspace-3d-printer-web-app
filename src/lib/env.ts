@@ -13,6 +13,4 @@ export const env = {
   supabaseKey: key ?? '',
   siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? window.location.origin).replace(/\/$/, ''),
   configured: Boolean(url && key),
-  /** Where students' "Request to reserve" emails go. The button is hidden when it's not set. */
-  reservationEmail: (import.meta.env.VITE_RESERVATION_EMAIL as string | undefined)?.trim() || '',
 }

@@ -141,7 +141,7 @@ export function PrinterSheet({
           </dl>
 
           {/* Staff manage printers themselves, so they get the status switch instead. */}
-          {!canManage && <RequestPrinter printer={view.printer.label} />}
+          {!canManage && <RequestPrinter printerId={view.printer.id} printer={view.printer.label} />}
 
           {canManage && (
             <section aria-labelledby="sheet-staff" className="flex flex-col gap-2.5">

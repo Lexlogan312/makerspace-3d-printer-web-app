@@ -63,9 +63,10 @@ state**. Dark mode is the same layout with the lights down: a neutral near-black
 - **Printer details** open as a sheet: a bottom sheet on phones, a 440px drawer from `md`. It
   leads with the time left, then a list of details and the live photo. Staff get the quick
   status switch; students get **Request to reserve**.
-- **Request to reserve** opens a dialog (name, date, optional time, class or project, message)
-  that writes the email and opens the student's email app, addressed to `VITE_RESERVATION_EMAIL`.
-  Afterwards it offers Copy address / Copy message for computers with no email app.
+- **Request to reserve** opens a dialog: name and ONU email side by side, date and optional time,
+  class or project, message, then Cancel / Send request. Fields check themselves on submit; a
+  failure shows the server's reason above the buttons. Once sent, the dialog becomes "Request
+  sent" with a green check and the address staff will reply to.
 - **Quick status switch** (staff): In service, Reserved, Out of service. In service applies at
   once; the other two ask for an optional note students will see. In the staff table it's a
   compact menu button; in the printer details, a three-part switch.
