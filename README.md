@@ -64,7 +64,9 @@ Variables** for production.
 3. In Supabase → **Authentication → URL Configuration**, set the **Site URL** to the site's
    address and add `https://<site>/staff/reset-password` to **Redirect URLs**.
 
-Every push to `main` deploys automatically.
+Every push to `main` deploys automatically. Vercel runs the tests before building
+(`buildCommand` in `vercel.json`), so a change that fails a test or the type check is never
+deployed: the previous version stays live, and the failed build is listed under **Deployments**.
 
 ## Reservation emails
 
@@ -125,5 +127,9 @@ src/
   data/             Supabase queries and Realtime subscriptions
   lib/              printer state rules, formatting, Supabase client, configuration
   index.css         design tokens for light and dark themes
+supabase/
+  functions/request-reservation/   the server function that emails reservation requests;
+                                   request.ts holds the form rules and email text it shares with the site
+  config.toml       lets the function accept requests from students who aren't signed in
 DESIGN.md           visual design rules; read before changing the UI
 ```

@@ -106,7 +106,7 @@ function RequestDialog({ open, printerId, printer, onClose }: { open: boolean; p
                 autoComplete="email"
                 inputMode="email"
                 maxLength={LIMITS.email}
-                placeholder={`you@${EMAIL_DOMAIN}`}
+                placeholder={`email@${EMAIL_DOMAIN}`}
               />
             )}
           </Field>
@@ -116,7 +116,7 @@ function RequestDialog({ open, printerId, printer, onClose }: { open: boolean; p
             {(p) => <TextInput {...p} type="date" value={r.date} onChange={set('date')} min={localDay()} />}
           </Field>
           <Field label="Time (optional)" error={errors.time}>
-            {(p) => <TextInput {...p} value={r.time} onChange={set('time')} placeholder="2–5 PM" maxLength={LIMITS.time} />}
+            {(p) => <TextInput {...p} value={r.time} onChange={set('time')} placeholder="2-5 PM" maxLength={LIMITS.time} />}
           </Field>
         </div>
         <Field label="Class or project (optional)" error={errors.purpose}>
