@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Set up your staff account</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Matches the dashboard's sign-in pane. Email apps that ignore this still get the inline styles. */
+  body { margin: 0; padding: 0; }
+  a.button:hover { opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    .bg { background-color: #0b0c0f !important; }
+    .pane { background-color: #17191d !important; border-color: rgba(255,255,255,0.08) !important; }
+    .ink { color: #f3f4f6 !important; }
+    .ink-2 { color: #b3b9c4 !important; }
+    .ink-3 { color: #8b929f !important; }
+    .inset { background-color: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.08) !important; }
+    .button-cell { background-color: #f3f4f6 !important; }
+    .button { color: #0b0c0f !important; }
+    .link { color: #ffab70 !important; }
+  }
+  @media (max-width: 520px) {
+    .pane-pad { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+</style>
+</head>
+<body class="bg" style="margin:0; padding:0; background-color:#eef0f3;">
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">Choose a password to start managing the makerspace printers.</div>
+<table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef0f3;">
+  <tr>
+    <td align="center" style="padding:48px 12px;">
+      <table role="presentation" class="pane" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:416px; background-color:#ffffff; border:1px solid rgba(15,23,42,0.08); border-radius:28px; box-shadow:0 1px 2px rgba(15,23,42,0.05), 0 10px 30px -14px rgba(15,23,42,0.18);">
+        <tr>
+          <td class="pane-pad" style="padding:32px 32px 0; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+            <a href="https://onu-3dprint.vercel.app" style="text-decoration:none;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="40" style="padding-right:10px; vertical-align:middle;"><img src="https://onu-3dprint.vercel.app/icon-192.png" width="40" height="40" alt="" style="display:block; width:40px; height:40px; border:0;"></td>
+                  <td style="vertical-align:middle; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height:1.25;">
+                    <span class="ink" style="display:block; font-size:14px; font-weight:600; color:#0f1218;">Makerspace 3D Printer Dashboard</span>
+                    <span class="ink-3" style="display:block; font-size:12px; color:#636b7a;">Ohio Northern University</span>
+                  </td>
+                </tr>
+              </table>
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="pane-pad" style="padding:24px 32px 0; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+            <h1 class="ink" style="margin:0; font-size:26px; line-height:1.2; font-weight:600; letter-spacing:-0.025em; color:#0f1218;">Set up your staff account</h1>
+            <p class="ink-2" style="margin:8px 0 0; font-size:14px; line-height:1.6; color:#485060;">You've been invited to help run the makerspace's 3D printers. Choose a password to sign in as <span class="ink" style="font-weight:500; color:#0f1218; white-space:nowrap;">{{ .Email }}</span>.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="pane-pad" style="padding:24px 32px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td class="button-cell" align="center" bgcolor="#0f1218" style="border-radius:999px; background-color:#0f1218;">
+                  <a class="button" href="{{ .ConfirmationURL }}" style="display:block; padding:13px 20px; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:15px; font-weight:500; line-height:18px; color:#ffffff; text-decoration:none; border-radius:999px;">Choose a password</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="pane-pad" style="padding:16px 32px 0; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+            <p class="ink-3" style="margin:0; font-size:13px; line-height:1.55; color:#636b7a; text-align:center;">This link works once. If it has expired, ask whoever invited you to send a new one.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="pane-pad" style="padding:24px 32px 32px; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+            <table role="presentation" class="inset" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f5f7; border:1px solid rgba(15,23,42,0.08); border-radius:16px;">
+              <tr>
+                <td style="padding:14px 16px; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+                  <p class="ink-3" style="margin:0 0 4px; font-size:12px; line-height:1.5; color:#636b7a;">Button not working? Open this link instead:</p>
+                  <p style="margin:0; font-size:12px; line-height:1.5; word-break:break-all;"><a class="link" href="{{ .ConfirmationURL }}" style="color:#a8470c; text-decoration:underline;">{{ .ConfirmationURL }}</a></p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:416px;">
+        <tr>
+          <td align="center" class="ink-3" style="padding:20px 16px 0; font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:12px; line-height:1.6; color:#636b7a;">You're getting this because a makerspace staff member invited you.<br><a class="ink-3" href="https://onu-3dprint.vercel.app" style="color:#636b7a; text-decoration:underline;">onu-3dprint.vercel.app</a></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

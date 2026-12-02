@@ -115,7 +115,9 @@ insert into public.admins (user_id) select id from auth.users where email = '<th
 ```
 
 Staff can change their password from the account menu; **Forgot password** on the sign-in page
-sends a reset link.
+sends a reset link. The invitation and reset emails use the templates in
+[`supabase/templates/`](supabase/templates/), pasted into Supabase under **Authentication →
+Emails → Templates**.
 
 ## Project structure
 
@@ -130,6 +132,7 @@ src/
 supabase/
   functions/request-reservation/   the server function that emails reservation requests;
                                    request.ts holds the form rules and email text it shares with the site
+  templates/        the staff invitation and password-reset emails (pasted into Supabase)
   config.toml       lets the function accept requests from students who aren't signed in
 DESIGN.md           visual design rules; read before changing the UI
 ```
